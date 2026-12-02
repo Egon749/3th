@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "mode": "light",
+  "leaf_parameters_recomputed": true,
+  "paired_intervals_recomputed": true,
+  "company_risk_sets_and_forest_scoring_recomputed": false,
+  "reason": "Company records/routes retained in private; full mode requires original private inputs",
+  "slurm_job": 2890,
+  "archive_bytes": 10151642,
+  "archive_sha256": "09e6843f7634fcd61c083e8728a5a9270e2ea6a09308b296e5c3d6e1789a7dcc"
+}

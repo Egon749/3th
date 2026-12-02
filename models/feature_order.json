@@ -1,0 +1,470 @@
+{
+  "n_features": 79,
+  "features": [
+    {
+      "column": 0,
+      "name": "gross_margin",
+      "label": "毛利率",
+      "source_feature_id": 0
+    },
+    {
+      "column": 1,
+      "name": "operating_margin",
+      "label": "营业利润率",
+      "source_feature_id": 1
+    },
+    {
+      "column": 2,
+      "name": "roa",
+      "label": "ROA",
+      "source_feature_id": 3
+    },
+    {
+      "column": 3,
+      "name": "financial_expense_to_revenue",
+      "label": "财务费用/营业收入",
+      "source_feature_id": 6
+    },
+    {
+      "column": 4,
+      "name": "loss_flag",
+      "label": "亏损标记",
+      "source_feature_id": 7
+    },
+    {
+      "column": 5,
+      "name": "asset_impairment_loss_to_assets",
+      "label": "资产减值损失/总资产",
+      "source_feature_id": 8
+    },
+    {
+      "column": 6,
+      "name": "current_ratio",
+      "label": "流动比率",
+      "source_feature_id": 9
+    },
+    {
+      "column": 7,
+      "name": "quick_ratio",
+      "label": "速动比率",
+      "source_feature_id": 10
+    },
+    {
+      "column": 8,
+      "name": "cash_ratio",
+      "label": "现金比率",
+      "source_feature_id": 11
+    },
+    {
+      "column": 9,
+      "name": "asset_liability_ratio",
+      "label": "资产负债率",
+      "source_feature_id": 12
+    },
+    {
+      "column": 10,
+      "name": "net_debt_to_assets",
+      "label": "净债务/总资产",
+      "source_feature_id": 13
+    },
+    {
+      "column": 11,
+      "name": "cash_to_assets",
+      "label": "现金/总资产",
+      "source_feature_id": 14
+    },
+    {
+      "column": 12,
+      "name": "short_debt_to_assets",
+      "label": "短期债务/总资产",
+      "source_feature_id": 15
+    },
+    {
+      "column": 13,
+      "name": "long_debt_to_assets",
+      "label": "长期债务/总资产",
+      "source_feature_id": 16
+    },
+    {
+      "column": 14,
+      "name": "log_cash_to_short_debt",
+      "label": "现金/短债（对数）",
+      "source_feature_id": 17
+    },
+    {
+      "column": 15,
+      "name": "interest_coverage",
+      "label": "利息保障倍数",
+      "source_feature_id": 18
+    },
+    {
+      "column": 16,
+      "name": "cfo_to_assets",
+      "label": "经营现金流/总资产",
+      "source_feature_id": 19
+    },
+    {
+      "column": 17,
+      "name": "cfo_to_net_income",
+      "label": "经营现金流/净利润",
+      "source_feature_id": 21
+    },
+    {
+      "column": 18,
+      "name": "negative_equity_flag",
+      "label": "净资产为负标记",
+      "source_feature_id": 22
+    },
+    {
+      "column": 19,
+      "name": "negative_cfo_flag",
+      "label": "经营现金流为负标记",
+      "source_feature_id": 23
+    },
+    {
+      "column": 20,
+      "name": "ar_to_current_assets",
+      "label": "应收账款/流动资产",
+      "source_feature_id": 24
+    },
+    {
+      "column": 21,
+      "name": "inventory_to_current_assets",
+      "label": "存货/流动资产",
+      "source_feature_id": 25
+    },
+    {
+      "column": 22,
+      "name": "total_asset_turnover",
+      "label": "总资产周转率",
+      "source_feature_id": 27
+    },
+    {
+      "column": 23,
+      "name": "ar_turnover",
+      "label": "应收账款周转率",
+      "source_feature_id": 28
+    },
+    {
+      "column": 24,
+      "name": "inventory_turnover",
+      "label": "存货周转率",
+      "source_feature_id": 29
+    },
+    {
+      "column": 25,
+      "name": "cfo_to_revenue",
+      "label": "经营现金流/营业收入",
+      "source_feature_id": 30
+    },
+    {
+      "column": 26,
+      "name": "accrual_intensity",
+      "label": "应计强度",
+      "source_feature_id": 31
+    },
+    {
+      "column": 27,
+      "name": "ap_to_assets",
+      "label": "应付账款/总资产",
+      "source_feature_id": 32
+    },
+    {
+      "column": 28,
+      "name": "noncurrent_assets_to_assets",
+      "label": "非流动资产/总资产",
+      "source_feature_id": 33
+    },
+    {
+      "column": 29,
+      "name": "fixed_assets_to_assets",
+      "label": "固定资产/总资产",
+      "source_feature_id": 34
+    },
+    {
+      "column": 30,
+      "name": "revenue_growth",
+      "label": "营业收入增长",
+      "source_feature_id": 35
+    },
+    {
+      "column": 31,
+      "name": "total_assets_growth",
+      "label": "总资产增长",
+      "source_feature_id": 36
+    },
+    {
+      "column": 32,
+      "name": "operating_profit_growth",
+      "label": "营业利润增长",
+      "source_feature_id": 37
+    },
+    {
+      "column": 33,
+      "name": "net_profit_growth",
+      "label": "净利润增长",
+      "source_feature_id": 38
+    },
+    {
+      "column": 34,
+      "name": "cfo_growth",
+      "label": "经营现金流增长",
+      "source_feature_id": 40
+    },
+    {
+      "column": 35,
+      "name": "investing_cf_growth",
+      "label": "投资现金流增长",
+      "source_feature_id": 41
+    },
+    {
+      "column": 36,
+      "name": "financing_cf_growth",
+      "label": "筹资现金流增长",
+      "source_feature_id": 42
+    },
+    {
+      "column": 37,
+      "name": "gross_margin_change",
+      "label": "毛利率变化",
+      "source_feature_id": 43
+    },
+    {
+      "column": 38,
+      "name": "leverage_change",
+      "label": "杠杆变化",
+      "source_feature_id": 44
+    },
+    {
+      "column": 39,
+      "name": "investing_cf_to_assets",
+      "label": "投资现金流/总资产",
+      "source_feature_id": 45
+    },
+    {
+      "column": 40,
+      "name": "financing_cf_to_assets",
+      "label": "筹资现金流/总资产",
+      "source_feature_id": 46
+    },
+    {
+      "column": 41,
+      "name": "ln_total_assets",
+      "label": "总资产（对数）",
+      "source_feature_id": 47
+    },
+    {
+      "column": 42,
+      "name": "log_price_last",
+      "label": "最近股价（对数）",
+      "source_feature_id": 48
+    },
+    {
+      "column": 43,
+      "name": "log_total_mktcap_last",
+      "label": "总市值（对数）",
+      "source_feature_id": 49
+    },
+    {
+      "column": 44,
+      "name": "log_float_mktcap_last",
+      "label": "流通市值（对数）",
+      "source_feature_id": 50
+    },
+    {
+      "column": 45,
+      "name": "ret_cum_1m",
+      "label": "近1个月累计收益率",
+      "source_feature_id": 51
+    },
+    {
+      "column": 46,
+      "name": "ret_vol_1m",
+      "label": "近1个月收益波动率",
+      "source_feature_id": 52
+    },
+    {
+      "column": 47,
+      "name": "max_drawdown_1m",
+      "label": "近1个月最大回撤",
+      "source_feature_id": 53
+    },
+    {
+      "column": 48,
+      "name": "log_amihud_illiq_1m",
+      "label": "近1个月非流动性（对数）",
+      "source_feature_id": 54
+    },
+    {
+      "column": 49,
+      "name": "ret_cum_3m",
+      "label": "近3个月累计收益率",
+      "source_feature_id": 55
+    },
+    {
+      "column": 50,
+      "name": "ret_vol_3m",
+      "label": "近3个月收益波动率",
+      "source_feature_id": 56
+    },
+    {
+      "column": 51,
+      "name": "max_drawdown_3m",
+      "label": "近3个月最大回撤",
+      "source_feature_id": 57
+    },
+    {
+      "column": 52,
+      "name": "log_amihud_illiq_3m",
+      "label": "近3个月非流动性（对数）",
+      "source_feature_id": 59
+    },
+    {
+      "column": 53,
+      "name": "var_5pct_3m",
+      "label": "近3个月收益5%分位",
+      "source_feature_id": 61
+    },
+    {
+      "column": 54,
+      "name": "es_5pct_3m",
+      "label": "近3个月尾部平均收益",
+      "source_feature_id": 62
+    },
+    {
+      "column": 55,
+      "name": "extreme_negative_days_3m",
+      "label": "近3个月极端下跌天数",
+      "source_feature_id": 63
+    },
+    {
+      "column": 56,
+      "name": "turnover_mean_3m",
+      "label": "近3个月平均换手率",
+      "source_feature_id": 64
+    },
+    {
+      "column": 57,
+      "name": "log_amount_mean_3m",
+      "label": "近3个月成交额均值（对数）",
+      "source_feature_id": 65
+    },
+    {
+      "column": 58,
+      "name": "intraday_range_mean_3m",
+      "label": "近3个月平均日内振幅",
+      "source_feature_id": 66
+    },
+    {
+      "column": 59,
+      "name": "zero_amount_ratio_3m",
+      "label": "近3个月零成交额占比",
+      "source_feature_id": 67
+    },
+    {
+      "column": 60,
+      "name": "ret_cum_12m",
+      "label": "近12个月累计收益率",
+      "source_feature_id": 68
+    },
+    {
+      "column": 61,
+      "name": "ret_vol_12m",
+      "label": "近12个月收益波动率",
+      "source_feature_id": 69
+    },
+    {
+      "column": 62,
+      "name": "max_drawdown_12m",
+      "label": "近12个月最大回撤",
+      "source_feature_id": 70
+    },
+    {
+      "column": 63,
+      "name": "fin_period_age_scaled",
+      "label": "财报期末陈旧度（缩放）",
+      "source_feature_id": 72
+    },
+    {
+      "column": 64,
+      "name": "fin_publication_age_scaled",
+      "label": "财报披露陈旧度（缩放）",
+      "source_feature_id": 73
+    },
+    {
+      "column": 65,
+      "name": "market_missing_coverage",
+      "label": "市场数据缺失覆盖",
+      "source_feature_id": 74
+    },
+    {
+      "column": 66,
+      "name": "entry_is_star_st",
+      "label": "入组时为*ST标记",
+      "source_feature_id": 75
+    },
+    {
+      "column": 67,
+      "name": "prior_audit_standard",
+      "label": "标准无保留意见标记",
+      "source_feature_id": 76
+    },
+    {
+      "column": 68,
+      "name": "prior_audit_qualified",
+      "label": "保留意见标记",
+      "source_feature_id": 77
+    },
+    {
+      "column": 69,
+      "name": "prior_audit_adverse",
+      "label": "否定意见标记",
+      "source_feature_id": 78
+    },
+    {
+      "column": 70,
+      "name": "prior_audit_disclaimer",
+      "label": "无法表示意见标记",
+      "source_feature_id": 79
+    },
+    {
+      "column": 71,
+      "name": "prior_audit_explanatory",
+      "label": "解释性无保留意见标记",
+      "source_feature_id": 80
+    },
+    {
+      "column": 72,
+      "name": "prior_audit_qualified_matter",
+      "label": "保留意见加事项段标记",
+      "source_feature_id": 81
+    },
+    {
+      "column": 73,
+      "name": "prior_audit_going_concern",
+      "label": "持续经营疑虑标记",
+      "source_feature_id": 82
+    },
+    {
+      "column": 74,
+      "name": "elapsed_days"
+    },
+    {
+      "column": 75,
+      "name": "price_to_floor"
+    },
+    {
+      "column": 76,
+      "name": "below_price_days"
+    },
+    {
+      "column": 77,
+      "name": "marketcap_to_floor"
+    },
+    {
+      "column": 78,
+      "name": "below_marketcap_days"
+    }
+  ],
+  "missing": "NaN; preserve original feature transformations and observation timing"
+}

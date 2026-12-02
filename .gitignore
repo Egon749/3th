@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+private/
+**/private/
+validation_full/
+replay_light/
+replay_*/
+*.log
+predictions_*.npz

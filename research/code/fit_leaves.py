@@ -1,0 +1,64 @@
+from core import *
+import sys,time
+
+def run(out,year):
+    out=Path(out);v=out/'private/input_v1';cfg=json.loads((out/'config/protocol.json').read_text());r=cfg['rho'][str(year)]
+    rows=pd.read_parquet(v/f'baseline/data/{year}_train_rows.parquet',columns=['row_id','code','entry_year','observed_at','annual_event','annual_time','label_cutoff'])
+    X=loadnp(v/f'baseline/data/{year}_train.npz')['X_B'];Xt=loadnp(v/f'baseline/data/{year}_test.npz')['X_B']
+    pred=loadnp(v/f'predictions/{year}_B-grid.npz');edges=pred['grid'];H=len(edges);N=len(pred['leaf_point'])
+    assert set(rows.label_cutoff)=={f'{year}-01-01T00:00:00'} and (rows.annual_time>0).all()
+    cap=(pd.Timestamp(f'{year}-01-01',tz='Asia/Shanghai')-pd.to_datetime(rows.observed_at)).dt.total_seconds().to_numpy()/86400
+    assert np.all(rows.annual_time.to_numpy()<=cap+1e-8)
+    assert np.all(rows.annual_time[rows.annual_event>0].to_numpy()<cap[rows.annual_event>0])
+    rates=np.zeros((4,N,H,2));tau=np.zeros(N);fallback=np.zeros(N,bool);reason=np.zeros(N,np.int8)
+    E=np.zeros((N,H,2));d=np.zeros((N,H,2,2),int);nstart=np.zeros((N,H,2),int)
+    aa=np.full((N,H),np.nan);cohorts=[];checks=[];ident=[];solver=[];offset=0;route_parts=[];train_parts=[]
+    for seed in cfg['seeds']:
+        cache=loadnp(v/f'cache/{year}_final_seed{seed}.npz');model=loadnp(v/f'baseline/models/{year}_B_{seed}.npz');meta=json.loads(str(model['metadata']))
+        assert np.array_equal(rows.row_id,cache['row_ids']) and np.array_equal(rows.annual_time,cache['time']) and np.array_equal(rows.annual_event,cache['event'])
+        assert np.array_equal(model['bootstrap_counts'],cache['bootstrap_counts'])
+        assert np.array_equal(model['company_ids'][cache['company_index']],rows.code)
+        train_route=route_metadata(X,meta,cache['locations']);assert np.array_equal(train_route,cache['train_routes'])
+        route=route_metadata(Xt,meta,cache['locations'],offset);route_parts.append(route);train_parts.append(train_route+offset)
+        for li,(tree,node) in enumerate(cache['locations']):
+            g=offset+li;keep=(cache['train_routes'][:,tree]==li)&(cache['bootstrap_counts'][tree,cache['company_index']]>0)
+            cohort=rows.loc[keep].copy();cohort['input_index']=np.flatnonzero(keep)
+            cohort=cohort.sort_values(['code','observed_at','row_id'],kind='stable').drop_duplicates('code')
+            cohort['source']=(cohort.entry_year>=year-3).astype(int);cohort['leaf']=g;cohort['seed']=seed;cohort['tree']=tree
+            assert cohort.code.is_unique;cohorts.append(cohort)
+            recent=cohort[cohort.source==1];tau[g]=recent.annual_time.max() if len(recent) else 0.
+            bt=pred['leaf_point'][g,max(0,np.searchsorted(edges,tau[g],side='right')-1)].copy()
+            if tau[g]<30:bt=np.array([1.,0.,0.])
+            if not len(recent):fallback[g]=True;reason[g]=1
+            elif bt[0]==0:fallback[g]=True;reason[g]=2
+            ident.append(dict(year=year,leaf=g,seed=seed,tree=int(tree),node=int(node),companies=len(cohort),old_companies=int((cohort.source==0).sum()),recent_companies=len(recent),tau=tau[g],fallback=bool(fallback[g]),fallback_reason=int(reason[g])))
+            for source in [0,1]:
+                cc=cohort[cohort.source==source];tt=cc.annual_time.to_numpy();jj=cc.annual_event.to_numpy()
+                for h,b in enumerate(edges):
+                    a=b-30;b=min(b,tau[g])
+                    if b<=a:continue
+                    inside=(tt>a)&(tt<=b)
+                    E[g,h,source]=np.maximum(0,np.minimum(tt,b)-a).sum()
+                    d[g,h,source]=[(inside&(jj==k)).sum() for k in [1,2]]
+                    nstart[g,h,source]=(tt>a).sum()
+            if fallback[g]:continue
+            for h in range(H):
+                eo,en=E[g,h];do,dn=d[g,h];
+                if en==0:
+                    assert edges[h]-30>=tau[g];continue
+                rates[0,g,h]=dn/en;rates[1,g,h]=(do+dn)/(eo+en);rates[2,g,h]=(dn+r*do)/(en+r*eo)
+                fit=continuous(eo,do,en,dn,r,check_scan=((g*H+h)%701==0))
+                rates[3,g,h]=fit['lam'];aa[g,h]=fit['a']
+                solver.append(dict(year=year,leaf=g,atom=h+1,a=fit['a'],J=fit['J'],roots=fit['roots'],critical=fit['critical'],self_error=fit['self_error'],scan_gap=fit['scan_gap'],kind=fit['kind']))
+        offset+=len(cache['locations']);print('Leaf estimates',year,seed,offset,flush=True)
+    routes=np.concatenate(route_parts,axis=1);train_routes=np.concatenate(train_parts,axis=1)
+    assert np.array_equal(routes,pred['routes']) and routes.shape[1]==96 and offset==N
+    model=dict(rates=rates,tau=tau,fallback=fallback,fallback_reason=reason,edges=edges,reference=pred['leaf_point'],a=aa,E=E,d=d,nstart=nstart,rho=np.array(r))
+    np.savez_compressed(out/f'private/model_{year}.npz',**model)
+    np.savez_compressed(out/f'private/routes_{year}.npz',routes=routes,train_routes=train_routes,row_ids=pred['row_ids'],company_ids=pred['company_ids'])
+    pd.concat(cohorts,ignore_index=True).to_parquet(out/f'private/cohorts_{year}.parquet',index=False)
+    csv(out/f'private/solver_{year}.csv',solver);csv(out/f'private/leaves_{year}.csv',ident)
+    savejson(out/f'audit/fit_{year}.json',dict(status='passed',leaves=N,trees=96,training_rows=len(rows),test_rows=len(routes),identical_train_and_test_routes=True,
+        max_self_error=max(x['self_error'] for x in solver),max_scan_gap=max(x['scan_gap'] for x in solver),multiple_stationary_intervals=sum(x['roots']>1 for x in solver),fallback_leaves=int(fallback.sum()),support_intervals=len(solver)))
+
+if __name__=='__main__':run(sys.argv[1],int(sys.argv[2]))

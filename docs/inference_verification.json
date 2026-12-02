@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "model_files": 36,
+  "evaluation_rows": 8812,
+  "method_year_combinations": 12,
+  "evaluation_outcomes_used": false,
+  "private_inputs_unchanged": true,
+  "all_export_hashes_match_original": true,
+  "prediction_tolerance": 1e-12,
+  "time_checks": "All 30-day boundaries, just before each boundary, all leaf support endpoints, just after each endpoint, additional continuous times and beyond final grid",
+  "checks": [
+    {
+      "year": 2023,
+      "method": "Recent",
+      "rows": 2861,
+      "times": 339,
+      "routes_exact": true,
+      "max_prediction_error": 1.6653345369377348e-15,
+      "max_probability_sum_error": 4.440892098500626e-16,
+      "min_probability": 0.0,
+      "min_CIF_increment": -2.7755575615628914e-17
+    },
+    {
+      "year": 2023,
+      "method": "Pooled",
+      "rows": 2861,
+      "times": 339,
+      "routes_exact": true,
+      "max_prediction_error": 1.5543122344752192e-15,
+      "max_probability_sum_error": 4.440892098500626e-16,
+      "min_probability": 0.0,
+      "min_CIF_increment": -2.7755575615628914e-17
+    },
+    {
+      "year": 2023,
+      "method": "Fixed",
+      "rows": 2861,
+      "times": 339,
+      "routes_exact": true,
+      "max_prediction_error": 1.6653345369377348e-15,
+      "max_probability_sum_error": 4.440892098500626e-16,
+      "min_probability": 0.0,
+      "min_CIF_increment": -1.3877787807814457e-17
+    },
+    {
+      "year": 2023,
+      "method": "Evidence_param",
+      "rows": 2861,
+      "times": 339,
+      "routes_exact": true,
+      "max_prediction_error": 1.6653345369377348e-15,
+      "max_probability_sum_error": 4.440892098500626e-16,
+      "min_probability": 0.0,
+      "min_CIF_increment": -2.7755575615628914e-17
+    },
+    {
+      "year": 2024,
+      "method": "Recent",
+      "rows": 2541,
+      "times": 385,
+      "routes_exact": true,
+      "max_prediction_error": 1.6653345369377348e-15,
+      "max_probability_sum_error": 4.440892098500626e-16,
+      "min_probability": 0.0,
+      "min_CIF_increment": -6.938893903907228e-18
+    },
+    {
+      "year": 2024,
+      "method": "Pooled",
+      "rows": 2541,
+      "times": 385,
+      "routes_exact": true,
+      "max_prediction_error": 1.7763568394002505e-15,
+      "max_probability_sum_error": 4.440892098500626e-16,
+      "min_probability": 0.0,
+      "min_CIF_increment": -1.3877787807814457e-17
+    },
+    {
+      "year": 2024,
+      "method": "Fixed",
+      "rows": 2541,
+      "times": 385,
+      "routes_exact": true,
+      "max_prediction_error": 1.6653345369377348e-15,
+      "max_probability_sum_error": 4.440892098500626e-16,
+      "min_probability": 0.0,
+      "min_CIF_increment": -3.469446951953614e-18
+    },
+    {
+      "year": 2024,
+      "method": "Evidence_param",
+      "rows": 2541,
+      "times": 385,
+      "routes_exact": true,
+      "max_prediction_error": 1.887379141862766e-15,
+      "max_probability_sum_error": 4.440892098500626e-16,
+      "min_probability": 0.0,
+      "min_CIF_increment": -5.551115123125783e-17
+    },
+    {
+      "year": 2025,
+      "method": "Recent",
+      "rows": 3410,
+      "times": 391,
+      "routes_exact": true,
+      "max_prediction_error": 1.6653345369377348e-15,
+      "max_probability_sum_error": 4.440892098500626e-16,
+      "min_probability": 0.0,
+      "min_CIF_increment": 0.0
+    },
+    {
+      "year": 2025,
+      "method": "Pooled",
+      "rows": 3410,
+      "times": 391,
+      "routes_exact": true,
+      "max_prediction_error": 1.6653345369377348e-15,
+      "max_probability_sum_error": 4.440892098500626e-16,
+      "min_probability": 0.0,
+      "min_CIF_increment": 0.0
+    },
+    {
+      "year": 2025,
+      "method": "Fixed",
+      "rows": 3410,
+      "times": 391,
+      "routes_exact": true,
+      "max_prediction_error": 1.5543122344752192e-15,
+      "max_probability_sum_error": 4.440892098500626e-16,
+      "min_probability": 0.0,
+      "min_CIF_increment": -1.3877787807814457e-17
+    },
+    {
+      "year": 2025,
+      "method": "Evidence_param",
+      "rows": 3410,
+      "times": 391,
+      "routes_exact": true,
+      "max_prediction_error": 1.6653345369377348e-15,
+      "max_probability_sum_error": 4.440892098500626e-16,
+      "min_probability": 0.0,
+      "min_CIF_increment": 0.0
+    }
+  ]
+}
