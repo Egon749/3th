@@ -1,0 +1,17 @@
+{
+  "integration_breaks": 503,
+  "quadrature_order": 8,
+  "check_order": 16,
+  "max_integral_difference": 1.7053025658242404e-13,
+  "max_IBS_difference": 7.851300947625416e-16,
+  "status": "passed",
+  "year": 2025,
+  "method": "Recent",
+  "all_evaluation_weeks": 3410,
+  "mature": {
+    "6": 2807,
+    "12": 1627,
+    "18": 201,
+    "24": 0
+  }
+}

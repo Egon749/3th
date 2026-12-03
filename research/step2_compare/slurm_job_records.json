@@ -1,0 +1,51 @@
+{
+  "jobs": [
+    {
+      "variant": "leaf",
+      "job_id": "2910",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "00:01:59",
+      "start_UTC": "2026-12-03T09:14:55",
+      "end_UTC": "2026-12-03T09:16:54",
+      "start_New_York": "2026-12-03T04:14:55-05:00",
+      "end_New_York": "2026-12-03T04:16:54-05:00"
+    },
+    {
+      "variant": "shift",
+      "job_id": "2911",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "00:01:59",
+      "start_UTC": "2026-12-03T09:16:54",
+      "end_UTC": "2026-12-03T09:18:53",
+      "start_New_York": "2026-12-03T04:16:54-05:00",
+      "end_New_York": "2026-12-03T04:18:53-05:00"
+    },
+    {
+      "variant": "season",
+      "job_id": "2912",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "00:05:02",
+      "start_UTC": "2026-12-03T09:18:53",
+      "end_UTC": "2026-12-03T09:23:55",
+      "start_New_York": "2026-12-03T04:18:53-05:00",
+      "end_New_York": "2026-12-03T04:23:55-05:00"
+    },
+    {
+      "variant": "compare",
+      "job_id": "2913",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "00:03:05",
+      "start_UTC": "2026-12-03T09:23:55",
+      "end_UTC": "2026-12-03T09:27:00",
+      "start_New_York": "2026-12-03T04:23:55-05:00",
+      "end_New_York": "2026-12-03T04:27:00-05:00"
+    }
+  ],
+  "failures": [],
+  "reruns": [],
+  "deviations": []
+}

@@ -1,0 +1,163 @@
+Additional publication formatting check; not a prespecified scientific assertion.
+Command: git diff --cached --check
+Exit code: 2
+Original patch and generated phase reports are preserved byte for byte.
+
+research/patches/fdrsf_step2.patch:19: trailing whitespace.
++ 
+research/patches/fdrsf_step2.patch:113: trailing whitespace.
++ 
+research/patches/fdrsf_step2.patch:323: trailing whitespace.
++ 
+research/patches/fdrsf_step2.patch:416: trailing whitespace.
++ 
+research/patches/fdrsf_step2.patch:425: trailing whitespace.
++ 
+research/patches/fdrsf_step2.patch:467: trailing whitespace.
++ 
+research/patches/fdrsf_step2.patch:486: trailing whitespace.
++ 
+research/patches/fdrsf_step2.patch:504: trailing whitespace.
++ 
+research/patches/fdrsf_step2.patch:587: trailing whitespace.
++ 
+research/patches/fdrsf_step2.patch:719: trailing whitespace.
++ 
+research/patches/fdrsf_step2.patch:792: trailing whitespace.
++ 
+research/patches/fdrsf_step2.patch:798: trailing whitespace.
++ 
+research/patches/fdrsf_step2.patch:824: trailing whitespace.
++ 
+research/step2_compare/phase_summary.md:64: trailing whitespace.
++method                                                       
+research/step2_compare/phase_summary.md:90: trailing whitespace.
++method                                                   
+research/step2_compare/phase_summary.md:115: trailing whitespace.
++method                                             
+research/step2_compare/phase_summary.md:141: trailing whitespace.
++method                                             
+research/step2_compare/phase_summary.md:167: trailing whitespace.
++method                                                       
+research/step2_compare/phase_summary.md:193: trailing whitespace.
++method                                                  
+research/step2_compare/phase_summary.md:218: trailing whitespace.
++method                                             
+research/step2_compare/phase_summary.md:244: trailing whitespace.
++method                                             
+research/step2_compare/phase_summary.md:270: trailing whitespace.
++method                                                       
+research/step2_compare/phase_summary.md:296: trailing whitespace.
++method                                                  
+research/step2_compare/phase_summary.md:321: trailing whitespace.
++method                                             
+research/step2_compare/phase_summary.md:347: trailing whitespace.
++method                                             
+research/step2_compare/phase_summary.md:373: trailing whitespace.
++method                                                       
+research/step2_compare/phase_summary.md:399: trailing whitespace.
++method                                                  
+research/step2_compare/phase_summary.md:424: trailing whitespace.
++method                                             
+research/step2_compare/phase_summary.md:450: trailing whitespace.
++method                                             
+research/step2_compare/phase_summary.md:471: new blank line at EOF.
+research/step2_results/leaf/results/phase/phase_summary.md:26: trailing whitespace.
++method                                                
+research/step2_results/leaf/results/phase/phase_summary.md:40: trailing whitespace.
++method                                           
+research/step2_results/leaf/results/phase/phase_summary.md:53: trailing whitespace.
++method                                      
+research/step2_results/leaf/results/phase/phase_summary.md:67: trailing whitespace.
++method                                      
+research/step2_results/leaf/results/phase/phase_summary.md:81: trailing whitespace.
++method                                                
+research/step2_results/leaf/results/phase/phase_summary.md:95: trailing whitespace.
++method                                          
+research/step2_results/leaf/results/phase/phase_summary.md:108: trailing whitespace.
++method                                      
+research/step2_results/leaf/results/phase/phase_summary.md:122: trailing whitespace.
++method                                      
+research/step2_results/leaf/results/phase/phase_summary.md:136: trailing whitespace.
++method                                                
+research/step2_results/leaf/results/phase/phase_summary.md:150: trailing whitespace.
++method                                           
+research/step2_results/leaf/results/phase/phase_summary.md:163: trailing whitespace.
++method                                      
+research/step2_results/leaf/results/phase/phase_summary.md:177: trailing whitespace.
++method                                      
+research/step2_results/leaf/results/phase/phase_summary.md:191: trailing whitespace.
++method                                                
+research/step2_results/leaf/results/phase/phase_summary.md:205: trailing whitespace.
++method                                           
+research/step2_results/leaf/results/phase/phase_summary.md:218: trailing whitespace.
++method                                      
+research/step2_results/leaf/results/phase/phase_summary.md:232: trailing whitespace.
++method                                      
+research/step2_results/leaf/results/phase/phase_summary.md:241: new blank line at EOF.
+research/step2_results/season/results/phase/phase_summary.md:26: trailing whitespace.
++method                                                
+research/step2_results/season/results/phase/phase_summary.md:40: trailing whitespace.
++method                                            
+research/step2_results/season/results/phase/phase_summary.md:53: trailing whitespace.
++method                                      
+research/step2_results/season/results/phase/phase_summary.md:67: trailing whitespace.
++method                                      
+research/step2_results/season/results/phase/phase_summary.md:81: trailing whitespace.
++method                                                
+research/step2_results/season/results/phase/phase_summary.md:95: trailing whitespace.
++method                                           
+research/step2_results/season/results/phase/phase_summary.md:108: trailing whitespace.
++method                                      
+research/step2_results/season/results/phase/phase_summary.md:122: trailing whitespace.
++method                                      
+research/step2_results/season/results/phase/phase_summary.md:136: trailing whitespace.
++method                                                
+research/step2_results/season/results/phase/phase_summary.md:150: trailing whitespace.
++method                                           
+research/step2_results/season/results/phase/phase_summary.md:163: trailing whitespace.
++method                                      
+research/step2_results/season/results/phase/phase_summary.md:177: trailing whitespace.
++method                                      
+research/step2_results/season/results/phase/phase_summary.md:191: trailing whitespace.
++method                                                
+research/step2_results/season/results/phase/phase_summary.md:205: trailing whitespace.
++method                                           
+research/step2_results/season/results/phase/phase_summary.md:218: trailing whitespace.
++method                                      
+research/step2_results/season/results/phase/phase_summary.md:232: trailing whitespace.
++method                                      
+research/step2_results/season/results/phase/phase_summary.md:241: new blank line at EOF.
+research/step2_results/shift/results/phase/phase_summary.md:26: trailing whitespace.
++method                                                
+research/step2_results/shift/results/phase/phase_summary.md:40: trailing whitespace.
++method                                           
+research/step2_results/shift/results/phase/phase_summary.md:53: trailing whitespace.
++method                                      
+research/step2_results/shift/results/phase/phase_summary.md:67: trailing whitespace.
++method                                      
+research/step2_results/shift/results/phase/phase_summary.md:81: trailing whitespace.
++method                                                
+research/step2_results/shift/results/phase/phase_summary.md:95: trailing whitespace.
++method                                          
+research/step2_results/shift/results/phase/phase_summary.md:108: trailing whitespace.
++method                                      
+research/step2_results/shift/results/phase/phase_summary.md:122: trailing whitespace.
++method                                      
+research/step2_results/shift/results/phase/phase_summary.md:136: trailing whitespace.
++method                                                
+research/step2_results/shift/results/phase/phase_summary.md:150: trailing whitespace.
++method                                           
+research/step2_results/shift/results/phase/phase_summary.md:163: trailing whitespace.
++method                                      
+research/step2_results/shift/results/phase/phase_summary.md:177: trailing whitespace.
++method                                      
+research/step2_results/shift/results/phase/phase_summary.md:191: trailing whitespace.
++method                                                
+research/step2_results/shift/results/phase/phase_summary.md:205: trailing whitespace.
++method                                           
+research/step2_results/shift/results/phase/phase_summary.md:218: trailing whitespace.
++method                                      
+research/step2_results/shift/results/phase/phase_summary.md:232: trailing whitespace.
++method                                      
+research/step2_results/shift/results/phase/phase_summary.md:241: new blank line at EOF.

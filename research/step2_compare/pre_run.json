@@ -1,0 +1,20 @@
+{
+  "base_commit": "0b80ecd58fbd6972fec91c27518b2e15fdc44388",
+  "patch_sha256": "2cc2099800e2311a2a05b4700ae94f61689cb4214697ddb9fa199ad9bb45904a",
+  "patch_bytes": 66378,
+  "git_apply_check": "passed",
+  "python_AST": "passed",
+  "rules_file": "research/README_ZH.md",
+  "rules_sha256": "63986c37a3b0b94d57fcbe3ce146ac34eeea0c59b6e46989ea99282d7f766a33",
+  "pre_registered_variants": [
+    "leaf",
+    "shift",
+    "season"
+  ],
+  "sampling": "all_global",
+  "rho_refit": false,
+  "season_floor": 0.01,
+  "ratios_per_cause": 1,
+  "stop_on_assertion": true,
+  "recorded_at_utc": "2026-12-03T09:13:41.664464+00:00"
+}

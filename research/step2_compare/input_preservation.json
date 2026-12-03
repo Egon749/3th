@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "source_files": 67,
+  "protected_files": 677,
+  "changed_files": [],
+  "no_forest_training": true,
+  "no_rho_search": true
+}

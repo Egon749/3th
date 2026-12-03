@@ -5,13 +5,12 @@ from numpy.polynomial.legendre import leggauss
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'vendor'))
 from frozen_scoring import losses,primitive
 
-def native_integrals(model,method,W,stops,q):
+def native_integrals(model,method,W,stops,q,phases=None):
     n=W.shape[0];z,w=leggauss(q);I=np.zeros((n,len(stops),3));I2=np.zeros_like(I)
     for start in range(0,len(stops)-1,24):
         end=min(start+24,len(stops)-1);a=stops[start:end];b=stops[start+1:end+1]
         x=((a+b)[:,None]/2+(b-a)[:,None]/2*z).ravel()
-        leaf=leaf_predict(model,method,x)
-        p=(W@leaf.reshape(len(leaf),-1)).reshape(n,end-start,q,3)
+        p=row_predict(model,method,W,x,phases).reshape(n,end-start,q,3)
         val=np.einsum('nbqk,q,b->nbk',p,w,(b-a)/2)
         val2=np.einsum('nbqk,nbqk,q,b->nbk',p,p,w,(b-a)/2)
         I[:,start+1:end+1]=I[:,start,None]+np.cumsum(val,axis=1)
@@ -23,6 +22,7 @@ def run(out,year,method):
     d=pd.read_parquet(v/f'baseline/data/{year}_test_rows.parquet')
     rt=loadnp(out/f'private/routes_{year}.npz');assert np.array_equal(d.row_id,rt['row_ids']) and np.array_equal(d.code,rt['company_ids'])
     model=loadnp(out/f'private/model_{year}.npz');W=routing_matrix(rt['routes'],len(model['tau']))
+    phases=landmark_phase(d.landmark) if 'season' in model else None  # seasonal models: landmark month
     tm=d.annual_time.to_numpy(float);event=d.annual_event.to_numpy(int);obs=pd.to_datetime(d.landmark)+pd.Timedelta(hours=15)
     end=pd.to_datetime(d.administrative_cutoff)+pd.Timedelta(hours=23,minutes=59,seconds=59)
     hs={m:((pd.to_datetime(d.landmark)+pd.DateOffset(months=m))-pd.to_datetime(d.landmark)).dt.days.to_numpy(float) for m in cfg['months']}
@@ -31,9 +31,9 @@ def run(out,year,method):
     checks={};maxerr=0.;scores={};predictions={}
     if method in METHODS:
         maxh=max(h.max() for h in hs.values());stops=np.unique(np.r_[0,model['edges'][model['edges']<maxh],model['tau'][model['tau']<maxh],tm[(event>0)&(tm<maxh)],*[np.unique(h) for h in hs.values()],maxh])
-        I,I2=native_integrals(model,method,W,stops,8)
+        I,I2=native_integrals(model,method,W,stops,8,phases)
         uniqueh=np.unique(np.concatenate(list(hs.values())))
-        l=leaf_predict(model,method,uniqueh);ph=(W@l.reshape(len(l),-1)).reshape(len(d),len(uniqueh),3)
+        ph=row_predict(model,method,W,uniqueh,phases)
         def at(t):
             ix=np.searchsorted(stops,t);assert np.allclose(stops[ix],t,rtol=0,atol=1e-10)
             # loss() requests predictions only at h; event-time values are unused.
@@ -41,7 +41,7 @@ def run(out,year,method):
             return ph[np.arange(len(d)),hix],I[np.arange(len(d)),ix],I2[np.arange(len(d)),ix]
         for m,h in hs.items():scores[m]=losses(at,h,tm,event)
         # Repeat native integration at predefined double precision quadrature order.
-        Ihi,I2hi=native_integrals(model,method,W,stops,16)
+        Ihi,I2hi=native_integrals(model,method,W,stops,16,phases)
         maxerr=max(float(abs(Ihi-I).max()),float(abs(I2hi-I2).max()))
         delta_score=0.
         for m,h in hs.items():
@@ -51,8 +51,8 @@ def run(out,year,method):
             delta_score=max(delta_score,float(abs(dd/h[:,None]).max()))
         assert delta_score<1e-8,(year,method,delta_score)
         checks.update(integration_breaks=len(stops),quadrature_order=8,check_order=16,max_integral_difference=maxerr,max_IBS_difference=delta_score)
-        fullgrid=np.unique(np.r_[0.,model['edges']]);l=leaf_predict(model,method,fullgrid);full=(W@l.reshape(len(l),-1)).reshape(len(d),len(fullgrid),3)
-        np.savez_compressed(out/f'private/predictions_{year}_{method}.npz',grid=fullgrid,states=full,row_ids=rt['row_ids'],company_ids=rt['company_ids'],native_model=f'model_{year}.npz',native_routes=f'routes_{year}.npz',interpolation='use code/core.py leaf_predict; sampled states are not a step curve')
+        fullgrid=np.unique(np.r_[0.,model['edges']]);full=row_predict(model,method,W,fullgrid,phases)
+        np.savez_compressed(out/f'private/predictions_{year}_{method}.npz',grid=fullgrid,states=full,row_ids=rt['row_ids'],company_ids=rt['company_ids'],native_model=f'model_{year}.npz',native_routes=f'routes_{year}.npz',interpolation='use code/core.py leaf_predict; sampled states are not a step curve',**({} if phases is None else {'landmark_phase':phases}))
     else:
         old='Evidence' if method=='V1_Evidence' else method
         pack=loadnp(v/f'predictions/{year}_{old}.npz');assert np.array_equal(pack['routes'],rt['routes'])
@@ -91,9 +91,9 @@ def run(out,year,method):
     mask=eligible[18];h=hs[18];ii=np.flatnonzero(mask);codes=d.code.to_numpy()[mask]
     for fraction in np.linspace(0,1,37):
         tt=fraction*h;unique=np.unique(tt)
-        if method in METHODS:leaf=leaf_predict(model,method,unique)
-        else:leaf=step(pack['leaf_point'],pack['grid'],unique)
-        pp=(W@leaf.reshape(len(leaf),-1)).reshape(len(d),len(unique),3)[np.arange(len(d)),np.searchsorted(unique,tt)]
+        if method in METHODS:pp=row_predict(model,method,W,unique,phases)
+        else:leaf=step(pack['leaf_point'],pack['grid'],unique);pp=(W@leaf.reshape(len(leaf),-1)).reshape(len(d),len(unique),3)
+        pp=pp[np.arange(len(d)),np.searchsorted(unique,tt)]
         yy=np.eye(3)[np.where((event>0)&(tm<=tt),event,0)]
         for k,s in enumerate(STATES[:3]):
             pm=pd.Series(pp[mask,k],index=codes).groupby(level=0).mean();om=pd.Series(yy[mask,k],index=codes).groupby(level=0).mean()

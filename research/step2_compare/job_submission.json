@@ -1,0 +1,68 @@
+{
+  "timestamp_utc": "2026-12-03T09:14:54.935669+00:00",
+  "cwd": "/home/lemon/LLMworkspace/fdrsf_step2_20261203/repo/research",
+  "environment": {
+    "FROZEN_RUN": "/home/lemon/LLMworkspace/fdrsf_parameter_evidence_full_comparison_v1_20261202/validation_full",
+    "V1_ROOT": "/home/lemon/LLMworkspace/fdrsf_parameter_evidence_full_comparison_v1_20261202/validation_full/private/input_v1",
+    "ALLG_RUN": "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/repo/research/allweeks_all_global"
+  },
+  "jobs": [
+    {
+      "variant": "leaf",
+      "job_id": "2910",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "s2_leaf",
+        "run_step2.slurm",
+        "leaf"
+      ],
+      "stdout": "2910\n",
+      "stderr": ""
+    },
+    {
+      "variant": "shift",
+      "job_id": "2911",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "s2_shift",
+        "run_step2.slurm",
+        "shift"
+      ],
+      "stdout": "2911\n",
+      "stderr": ""
+    },
+    {
+      "variant": "season",
+      "job_id": "2912",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "s2_season",
+        "run_step2.slurm",
+        "season"
+      ],
+      "stdout": "2912\n",
+      "stderr": ""
+    },
+    {
+      "variant": "compare",
+      "job_id": "2913",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "s2_compare",
+        "--dependency=afterok:2910:2911:2912",
+        "run_step2.slurm",
+        "compare"
+      ],
+      "stdout": "2913\n",
+      "stderr": ""
+    }
+  ]
+}

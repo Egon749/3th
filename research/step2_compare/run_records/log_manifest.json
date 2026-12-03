@@ -1,0 +1,22 @@
+[
+  {
+    "file": "run_records/step2_s2_compare_2913.txt",
+    "bytes": 573,
+    "sha256": "3f1e702f2ac0d1d31b677479adff22b0782949b1a73514780361d8edc51ab19c"
+  },
+  {
+    "file": "run_records/step2_s2_leaf_2910.txt",
+    "bytes": 8697,
+    "sha256": "71b8aef70af68a73a7f0bffd3a49915200060ee23a30f817f62b77c1b9e2b1a7"
+  },
+  {
+    "file": "run_records/step2_s2_season_2912.txt",
+    "bytes": 8723,
+    "sha256": "69ccb0db8055cc7af729443b4cf0f4cc669283c136a0f271800ca16f11706cee"
+  },
+  {
+    "file": "run_records/step2_s2_shift_2911.txt",
+    "bytes": 8719,
+    "sha256": "ccbea966a54633635958b9d501d54e3998307dde60370f32ae6e03227f5f552c"
+  }
+]

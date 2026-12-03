@@ -1,0 +1,17 @@
+{
+  "integration_breaks": 725,
+  "quadrature_order": 8,
+  "check_order": 16,
+  "max_integral_difference": 2.8421709430404007e-13,
+  "max_IBS_difference": 7.851300947625416e-16,
+  "status": "passed",
+  "year": 2023,
+  "method": "Fixed",
+  "all_evaluation_weeks": 2861,
+  "mature": {
+    "6": 2772,
+    "12": 2630,
+    "18": 2462,
+    "24": 2167
+  }
+}

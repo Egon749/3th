@@ -1,0 +1,4 @@
+year,companies,weeks,mean_tail_time_weight,sampled_same_four_method_time_fraction,mean_max_method_spread,similarity_grid
+2023,36,2462,0.025505397099476437,0,0.03189657729405871,"72 midpoint times per row over its own 18-calendar-month horizon; descriptive, not integral"
+2024,45,1850,0.026312196918674334,0,0.044714934491206067,"72 midpoint times per row over its own 18-calendar-month horizon; descriptive, not integral"
+2025,52,201,0.044535401480588072,0,0.055877688663852711,"72 midpoint times per row over its own 18-calendar-month horizon; descriptive, not integral"

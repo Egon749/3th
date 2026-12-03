@@ -1,0 +1,13 @@
+{
+  "integration": "frozen exact step primitive",
+  "status": "passed",
+  "year": 2023,
+  "method": "B-native",
+  "all_evaluation_weeks": 2861,
+  "mature": {
+    "6": 2772,
+    "12": 2630,
+    "18": 2462,
+    "24": 2167
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "runs": [
+    [
+      "allg",
+      "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/repo/research/allweeks_all_global"
+    ],
+    [
+      "leaf",
+      "/home/lemon/LLMworkspace/fdrsf_step2_20261203/repo/research/step2_leaf"
+    ],
+    [
+      "shift",
+      "/home/lemon/LLMworkspace/fdrsf_step2_20261203/repo/research/step2_shift"
+    ],
+    [
+      "season",
+      "/home/lemon/LLMworkspace/fdrsf_step2_20261203/repo/research/step2_season"
+    ]
+  ],
+  "reference": "B-grid",
+  "bootstrap_reps": 1000,
+  "bootstrap_seed": 20261202,
+  "compare": [
+    [
+      "leaf:Evidence_param",
+      "allg:Recent"
+    ],
+    [
+      "leaf:Evidence_param",
+      "allg:Pooled"
+    ],
+    [
+      "shift:Pooled",
+      "allg:Pooled"
+    ],
+    [
+      "shift:Evidence_param",
+      "allg:Recent"
+    ],
+    [
+      "shift:Evidence_param",
+      "leaf:Evidence_param"
+    ],
+    [
+      "season:Pooled",
+      "allg:Pooled"
+    ],
+    [
+      "season:Recent",
+      "allg:Recent"
+    ],
+    [
+      "season:Evidence_param",
+      "allg:Evidence_param"
+    ]
+  ],
+  "deadline": "04-30",
+  "phase_bins_months": [
+    "0-3",
+    "3-6",
+    "6-9",
+    "9-12"
+  ],
+  "methods": [
+    "allg:Recent",
+    "allg:Pooled",
+    "allg:Fixed",
+    "allg:Evidence_param",
+    "B-grid",
+    "B-native",
+    "V1_Evidence",
+    "leaf:Recent",
+    "leaf:Pooled",
+    "leaf:Fixed",
+    "leaf:Evidence_param",
+    "shift:Recent",
+    "shift:Pooled",
+    "shift:Fixed",
+    "shift:Evidence_param",
+    "season:Recent",
+    "season:Pooled",
+    "season:Fixed",
+    "season:Evidence_param"
+  ],
+  "weeks": 420983
+}

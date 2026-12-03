@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "runs": [
+    [
+      "run",
+      "/home/lemon/LLMworkspace/fdrsf_step2_20261203/repo/research/step2_season"
+    ]
+  ],
+  "reference": "B-grid",
+  "bootstrap_reps": 1000,
+  "bootstrap_seed": 20261202,
+  "deadline": "04-30",
+  "phase_bins_months": [
+    "0-3",
+    "3-6",
+    "6-9",
+    "9-12"
+  ],
+  "methods": [
+    "Recent",
+    "Pooled",
+    "Fixed",
+    "Evidence_param",
+    "B-grid",
+    "B-native",
+    "V1_Evidence"
+  ],
+  "weeks": 155099
+}

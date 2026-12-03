@@ -1,0 +1,60 @@
+{
+  "A1": false,
+  "A2": true,
+  "both": false,
+  "A1_by_horizon": [
+    {
+      "months": 6,
+      "lower_IBS_reference": "allg:Pooled",
+      "reference_IBS": 0.3643851069746469,
+      "difference": 0.0011790168479988,
+      "CI_low": -0.0017934619375025,
+      "CI_high": 0.0044910071550285,
+      "passed": true
+    },
+    {
+      "months": 12,
+      "lower_IBS_reference": "allg:Recent",
+      "reference_IBS": 0.4416474265590432,
+      "difference": 0.0050926225771939,
+      "CI_low": 0.0026418560007078,
+      "CI_high": 0.0074950286532923,
+      "passed": false
+    },
+    {
+      "months": 18,
+      "lower_IBS_reference": "allg:Recent",
+      "reference_IBS": 0.4881976044974293,
+      "difference": 0.0098075454950467,
+      "CI_low": 0.0067399139674975,
+      "CI_high": 0.0128134757422512,
+      "passed": false
+    }
+  ],
+  "A2_by_horizon": [
+    {
+      "months": 12,
+      "difference": -0.0110769024312368,
+      "CI_low": -0.0169451008443564,
+      "CI_high": -0.0043958004819153,
+      "passed": true
+    },
+    {
+      "months": 18,
+      "difference": -0.0182257190064716,
+      "CI_low": -0.0266045457690075,
+      "CI_high": -0.0095136602632033,
+      "passed": true
+    }
+  ],
+  "season_primary_passed": false,
+  "season_primary": {
+    "difference": -0.0119368959742714,
+    "relative": -0.0327590116769014,
+    "CI_low": -0.0234938812486659,
+    "CI_high": 0.0009750029754685
+  },
+  "scope": "pre-specified pooled years, all phases, joint company-equal IBS",
+  "additional_methods": false,
+  "rho_search": false
+}

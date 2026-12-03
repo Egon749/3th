@@ -11,6 +11,20 @@ import sys,time
 # total weight equals the number of distinct companies in the leaf. Ratios (Recent/Pooled/Fixed) are
 # unchanged; the evidence likelihood is kept on the scale of independent companies.
 SAMPLINGS=['first','all_global','all_leaf']
+# Step 2 variants (require an all_* sampling). Defaults reproduce the earlier runs bit for bit.
+#   evidence interval   : per 30-day interval compatibility (frozen rule)
+#   evidence leaf       : one compatibility per leaf from all supported intervals (core.leaf_evidence)
+#   evidence shift_leaf : old source first rescaled by one recent/old rate ratio per cause, estimated over
+#                         all leaves and intervals; Pooled/Fixed borrow the shifted old data too; leaf evidence
+#   season calendar     : hazard = leaf rate(h) x global calendar-month factor of the interval (core.seasonal_profile);
+#                         all four methods use the seasonal effective exposures; interval evidence
+EVIDENCE=['interval','leaf','shift_leaf'];SEASONS=['none','calendar']
+
+def phase_exposure(tt,w,ph,edges,tau):
+    """Weighted exposure per interval and landmark phase (H x 12), same truncation at tau as exposure()."""
+    left=edges-30;width=np.maximum(0,np.minimum(edges,tau)-left)
+    expo=np.clip(np.minimum(tt[:,None],np.minimum(edges,tau)[None,:])-left[None,:],0,width[None,:])*w[:,None]
+    out=np.zeros((12,len(edges)));np.add.at(out,ph,expo);return out.T
 
 def exposure(tt,jj,w,edges,tau):
     """Weighted piecewise exposure, cause-specific events and number at start per 30-day interval."""
@@ -27,6 +41,8 @@ def exposure(tt,jj,w,edges,tau):
 def run(out,year):
     out=Path(out);v=out/'private/input_v1';cfg=json.loads((out/'config/protocol.json').read_text());r=cfg['rho'][str(year)]
     sampling=cfg.get('sampling','first');assert sampling in SAMPLINGS,sampling
+    evidence=cfg.get('evidence','interval');season=cfg.get('season','none');assert evidence in EVIDENCE and season in SEASONS
+    variant=evidence!='interval' or season!='none';assert not (variant and sampling=='first'),'step 2 variants need all_* sampling'
     rows=pd.read_parquet(v/f'baseline/data/{year}_train_rows.parquet',columns=['row_id','code','entry_year','observed_at','annual_event','annual_time','label_cutoff'])
     X=loadnp(v/f'baseline/data/{year}_train.npz')['X_B'];Xt=loadnp(v/f'baseline/data/{year}_test.npz')['X_B']
     pred=loadnp(v/f'predictions/{year}_B-grid.npz');edges=pred['grid'];H=len(edges);N=len(pred['leaf_point'])
@@ -39,6 +55,10 @@ def run(out,year):
     count=int if sampling=='first' else float
     E=np.zeros((N,H,2));d=np.zeros((N,H,2,2),count);nstart=np.zeros((N,H,2),count);scale=np.ones(N)
     aa=np.full((N,H),np.nan);cohorts=[];checks=[];ident=[];solver=[];offset=0;route_parts=[];train_parts=[]
+    if season=='calendar':
+        phase_rows=landmark_phase(rows.observed_at)
+        g_season,s_profile,alpha=seasonal_profile(rows.annual_time.to_numpy(),rows.annual_event.to_numpy(),1/rows.code.map(weeks_per_company).to_numpy(float),phase_rows,edges)
+        Ephase=np.zeros((N,H,2,12))
     for seed in cfg['seeds']:
         cache=loadnp(v/f'cache/{year}_final_seed{seed}.npz');model=loadnp(v/f'baseline/models/{year}_B_{seed}.npz');meta=json.loads(str(model['metadata']))
         assert np.array_equal(rows.row_id,cache['row_ids']) and np.array_equal(rows.annual_time,cache['time']) and np.array_equal(rows.annual_event,cache['event'])
@@ -80,20 +100,50 @@ def run(out,year):
                 else:
                     e,dd,n=exposure(tt,jj,w_all[cc],edges,tau[g])
                     E[g,:,source]=scale[g]*e;d[g,:,source]=scale[g]*dd;nstart[g,:,source]=scale[g]*n
-            if fallback[g]:continue
-            for h in range(H):
-                eo,en=E[g,h];do,dn=d[g,h];
-                if en==0:
-                    assert edges[h]-30>=tau[g];continue
+                    if season=='calendar':Ephase[g,:,source]=scale[g]*phase_exposure(tt,w_all[cc],phase_rows[cohort.input_index.to_numpy()[cc]],edges,tau[g])
+        offset+=len(cache['locations']);print('Leaf statistics',year,seed,offset,sampling,flush=True)
+    # Effective cause-specific exposures (season, shift); plain E stays the observed weighted exposure.
+    extra={}
+    if variant:
+        Ek=np.repeat(E[...,None],2,axis=-1)
+        if season=='calendar':Ek=np.einsum('ghsm,mhk->ghsk',Ephase,g_season);extra.update(season=g_season,season_profile=s_profile,season_alpha=alpha,E_phase=Ephase)
+        if evidence=='shift_leaf':
+            ok=~fallback[:,None]&(E[:,:,1]>0)
+            ratio=np.array([common_rate_ratio(d[:,:,0,k][ok],Ek[:,:,0,k][ok],d[:,:,1,k][ok],Ek[:,:,1,k][ok]) for k in range(2)])
+            assert np.isfinite(ratio).all() and (ratio>0).all(),ratio
+            Ek[:,:,0,:]=Ek[:,:,0,:]/ratio;extra.update(shift_ratio=ratio)
+        extra.update(Ek=Ek)
+    a_leaf=np.full(N,np.nan)
+    for g in range(N):
+        if fallback[g]:continue
+        if evidence in ('leaf','shift_leaf'):
+            S=np.flatnonzero(E[g,:,1]>0);assert np.all(edges[E[g,:,1]==0]-30>=tau[g])
+            eo,en=Ek[g,S,0],Ek[g,S,1];do,dn=d[g,S,0],d[g,S,1]
+            rates[0,g,S]=dn/en;rates[1,g,S]=(do+dn)/(eo+en);rates[2,g,S]=(dn+r*do)/(en+r*eo)
+            fit=leaf_evidence(eo,do,en,dn,r);rates[3,g,S]=fit['lam'];aa[g,S]=fit['a'];a_leaf[g]=fit['a']
+            solver.append(dict(year=year,leaf=g,atom=0,a=fit['a'],J=fit['J'],roots=fit['roots'],critical=0,self_error=fit['self_error'],scan_gap=fit['scan_gap'],kind=fit['kind']))
+            continue
+        for h in range(H):
+            eo,en=E[g,h];do,dn=d[g,h];
+            if en==0:
+                assert edges[h]-30>=tau[g];continue
+            if variant:
+                eo,en=Ek[g,h,0],Ek[g,h,1]
+                rates[0,g,h]=dn/en;rates[1,g,h]=(do+dn)/(eo+en);rates[2,g,h]=(dn+r*do)/(en+r*eo)
+                fit=continuous_vec(eo,do,en,dn,r,check_scan=((g*H+h)%701==0))
+            else:
                 rates[0,g,h]=dn/en;rates[1,g,h]=(do+dn)/(eo+en);rates[2,g,h]=(dn+r*do)/(en+r*eo)
                 fit=continuous(eo,do,en,dn,r,check_scan=((g*H+h)%701==0))
-                rates[3,g,h]=fit['lam'];aa[g,h]=fit['a']
-                solver.append(dict(year=year,leaf=g,atom=h+1,a=fit['a'],J=fit['J'],roots=fit['roots'],critical=fit['critical'],self_error=fit['self_error'],scan_gap=fit['scan_gap'],kind=fit['kind']))
-        offset+=len(cache['locations']);print('Leaf estimates',year,seed,offset,sampling,flush=True)
+            rates[3,g,h]=fit['lam'];aa[g,h]=fit['a']
+            solver.append(dict(year=year,leaf=g,atom=h+1,a=fit['a'],J=fit['J'],roots=fit['roots'],critical=fit['critical'],self_error=fit['self_error'],scan_gap=fit['scan_gap'],kind=fit['kind']))
+    print('Leaf estimates',year,N,sampling,evidence,season,flush=True)
     routes=np.concatenate(route_parts,axis=1);train_routes=np.concatenate(train_parts,axis=1)
     assert np.array_equal(routes,pred['routes']) and routes.shape[1]==96 and offset==N
     model=dict(rates=rates,tau=tau,fallback=fallback,fallback_reason=reason,edges=edges,reference=pred['leaf_point'],a=aa,E=E,d=d,nstart=nstart,rho=np.array(r))
     if sampling!='first':model.update(scale=scale,sampling=np.array(sampling))
+    if variant:
+        model.update(evidence=np.array(evidence),season_mode=np.array(season),**extra)
+        if evidence!='interval':model.update(a_leaf=a_leaf)
     np.savez_compressed(out/f'private/model_{year}.npz',**model)
     np.savez_compressed(out/f'private/routes_{year}.npz',routes=routes,train_routes=train_routes,row_ids=pred['row_ids'],company_ids=pred['company_ids'])
     pd.concat(cohorts,ignore_index=True).to_parquet(out/f'private/cohorts_{year}.parquet',index=False)
@@ -104,6 +154,12 @@ def run(out,year):
     audit=dict(status='passed',leaves=N,trees=96,training_rows=len(rows),test_rows=len(routes),identical_train_and_test_routes=True,
         max_self_error=max(x['self_error'] for x in solver),max_scan_gap=max(x['scan_gap'] for x in solver),multiple_stationary_intervals=sum(x['roots']>1 for x in solver),fallback_leaves=int(fallback.sum()),support_intervals=len(solver))
     if sampling!='first':audit.update(sampling=sampling,leaf_scale_min=float(scale.min()),leaf_scale_median=float(np.median(scale)),leaf_scale_max=float(scale.max()))
+    if variant:
+        audit.update(evidence=evidence,season=season)
+        if evidence!='interval':
+            al=a_leaf[np.isfinite(a_leaf)];audit.update(leaf_a_mean=float(al.mean()),leaf_a_median=float(np.median(al)),leaf_a_below_half_rho=float((al<r/2).mean()),leaf_a_zero=float((al<1e-12).mean()),leaf_a_at_rho=float((abs(al-r)<1e-10).mean()))
+        if evidence=='shift_leaf':audit.update(recent_over_old_rate_ratio_delisting=float(extra['shift_ratio'][0]),recent_over_old_rate_ratio_recovery=float(extra['shift_ratio'][1]))
+        if season=='calendar':audit.update(season_factor_delisting=[float(x) for x in s_profile[0]],season_factor_recovery=[float(x) for x in s_profile[1]],season_floor=0.01)
     savejson(out/f'audit/fit_{year}.json',audit)
 
 if __name__=='__main__':run(sys.argv[1],int(sys.argv[2]))

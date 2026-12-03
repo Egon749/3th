@@ -1,0 +1,44 @@
+{
+  "year": 2024,
+  "fit": {
+    "first": {
+      "reference": "/home/lemon/LLMworkspace/fdrsf_parameter_evidence_full_comparison_v1_20261202/validation_full",
+      "issues": {}
+    },
+    "all_global": {
+      "reference": "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/repo/research/allweeks_all_global",
+      "issues": {}
+    }
+  },
+  "scores": {
+    "step2_leaf": {
+      "methods": [
+        "Recent",
+        "Pooled",
+        "Fixed",
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    },
+    "step2_shift": {
+      "methods": [
+        "Recent",
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    },
+    "step2_season": {
+      "methods": [
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    }
+  },
+  "status": "passed"
+}

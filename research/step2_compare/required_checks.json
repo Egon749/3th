@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "selftest": "passed",
+  "regression": "passed",
+  "checks": [
+    {
+      "variant": "leaf",
+      "status": "passed",
+      "min_objective_advantage": -4.440892098500625e-16,
+      "max_reconstruction_error": 2.2204460492503127e-15,
+      "max_probability_sum_error": 1.1102230246251563e-15,
+      "min_probability": -1.3544720900426911e-14,
+      "min_CIF_increment": -1.1102230246251563e-16,
+      "q_max": 2
+    },
+    {
+      "variant": "shift",
+      "status": "passed",
+      "min_objective_advantage": 0.0,
+      "max_reconstruction_error": 2.7755575615628917e-15,
+      "max_probability_sum_error": 1.1102230246251563e-15,
+      "min_probability": -1.3544720900426911e-14,
+      "min_CIF_increment": -1.1102230246251563e-16,
+      "q_max": 2
+    },
+    {
+      "variant": "season",
+      "status": "passed",
+      "min_objective_advantage": -6.418476861114185e-16,
+      "max_reconstruction_error": 3.1086244689504387e-15,
+      "max_probability_sum_error": 4.218847493575595e-15,
+      "min_probability": -4.11892742135933e-14,
+      "min_CIF_increment": -1.1102230246251563e-16,
+      "q_max": 2
+    }
+  ],
+  "frozen_inputs_unchanged": 67,
+  "protected_files_unchanged": 677,
+  "oracle_check_used": false
+}

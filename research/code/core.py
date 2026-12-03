@@ -111,10 +111,14 @@ def step(values,grid,times):
     out=values[:,np.maximum(ix,0)].copy();out[:,ix<0]=[1.,0.,0.]
     return out
 
-def leaf_predict(model,method,times):
+def leaf_predict(model,method,times,phase=None):
+    """Leaf CIFs at times. Seasonal models need the landmark phase (0=January ... 11=December)."""
     times=np.asarray(times,float);ref=step(model['reference'],model['edges'],times)
     if method=='B-grid':return ref
     rates=model['rates'][METHODS.index(method)];n,H,_=rates.shape
+    if 'season' in model:
+        if phase is None:raise ValueError('Seasonal model: landmark phase required')
+        rates=rates*model['season'][int(phase)][None]
     tau=model['tau'];fallback=model['fallback'];edges=model['edges'];left=np.r_[0.,edges[:-1]]
     dt=np.clip(tau[:,None]-left[None,:],0,30)
     total=rates.sum(-1);surv=np.exp(-total*dt)
@@ -136,3 +140,174 @@ def leaf_predict(model,method,times):
         out[:,:,k]=np.where(times[None,:]>tau[:,None],continued,out[:,:,k])
     out[fallback]=ref[fallback]
     return out
+
+
+# ---------------------------------------------------------------------------------------------
+# Step 2 variants. Nothing above this line changes behaviour for models without 'season'.
+
+def landmark_phase(dates):
+    """Calendar month of the landmark, 0=January ... 11=December (Asia/Shanghai local date)."""
+    t=pd.to_datetime(pd.Series(dates))
+    if getattr(t.dt,'tz',None) is not None:t=t.dt.tz_convert('Asia/Shanghai')
+    return (t.dt.month-1).to_numpy(np.int64)
+
+def calendar_map(edges):
+    """Calendar month (0-11) of the midpoint of each 30-day interval, for a landmark on the 15th of each month."""
+    mid=np.asarray(edges,float)-15
+    return np.array([[(pd.Timestamp(2001,m+1,15)+pd.Timedelta(days=float(x))).month-1 for x in mid] for m in range(12)])
+
+def row_predict(model,method,W,times,phases=None):
+    """Routed row CIFs (rows x times x 3); seasonal models use each row's landmark phase."""
+    times=np.asarray(times,float);n,N=W.shape
+    if 'season' not in model or method not in METHODS:
+        l=leaf_predict(model,method,times);return (W@l.reshape(len(l),-1)).reshape(n,len(times),3)
+    out=np.empty((n,len(times),3))
+    for m in np.unique(phases):
+        idx=np.flatnonzero(phases==m);l=leaf_predict(model,method,times,int(m))
+        out[idx]=(W[idx]@l.reshape(N,-1)).reshape(len(idx),len(times),3)
+    return out
+
+def seasonal_profile(times,events,weights,phases,edges,floor=0.01,iters=2000,tol=1e-13):
+    """Poisson model lambda_k(h,c) = alpha_k(h) * s_k(c): duration interval h, calendar month c of the interval.
+    Fitted by alternating exact updates on company-weighted training weeks. s_k is normalised to an
+    exposure-weighted mean of 1 and floored at `floor` (pre-specified 1%). Returns g[phase,h,k]=s_k(c(phase,h))."""
+    t=np.asarray(times,float);e=np.asarray(events,int);w=np.asarray(weights,float);ph=np.asarray(phases,int)
+    edges=np.asarray(edges,float);H=len(edges);left=edges-30;cmap=calendar_map(edges)
+    expo=np.clip(np.minimum(t[:,None],edges[None,:])-left[None,:],0,30)*w[:,None]
+    E=np.zeros((H,12));np.add.at(E.T,ph,expo)
+    hix=np.ceil(t/30).astype(int)-1;ok=(e>0)&(hix<H)
+    D=np.zeros((H,12,2));np.add.at(D,(hix[ok],ph[ok],e[ok]-1),w[ok])
+    C=np.zeros((H*12,12));C[np.arange(H*12),cmap.T.ravel()]=1  # (h,m) cell -> calendar month
+    s=np.ones((2,12));alpha=np.zeros((H,2));total=E.sum()
+    for k in range(2):
+        Dk=D[:,:,k]
+        if Dk.sum()==0:continue
+        for it in range(iters):
+            g=s[k][cmap.T]                                         # H x 12
+            alpha[:,k]=np.divide(Dk.sum(1),(E*g).sum(1),out=np.zeros(H),where=(E*g).sum(1)>0)
+            num=C.T@Dk.ravel();den=C.T@(E*alpha[:,k,None]).ravel()
+            new=np.divide(num,den,out=np.ones(12),where=den>0)
+            scale=(E*new[cmap.T]).sum()/total;new/=scale;alpha[:,k]*=scale
+            done=np.max(np.abs(new-s[k]))<tol;s[k]=new
+            if done:break
+    s=np.maximum(s,floor)
+    g=np.stack([s[k][cmap] for k in range(2)],-1)                 # 12 x H x 2
+    return g,s,alpha
+
+def logR_vec(lam,E,d):
+    """Relative Poisson log-likelihood with cause-specific exposures; equals logR when E is common."""
+    lam=np.asarray(lam,float);E=np.asarray(E,float);d=np.asarray(d,float)
+    if np.any((E==0)&(d>0)):raise ValueError('Event with zero exposure')
+    positive=d>0
+    if np.any(lam[positive]<=0):return -np.inf
+    value=float(-(E*lam).sum()+d.sum())
+    if positive.any():value+=float(np.sum(d[positive]*np.log(lam[positive]*E[positive]/d[positive])))
+    return min(0.,value)
+
+def interval_objective(lam,Eo,do,En,dn,r):
+    return logR_vec(lam,En,dn)+np.logaddexp(np.log1p(-r),np.log(r)+logR_vec(lam,Eo,do))
+
+def continuous_vec(Eo,do,En,dn,r,check_scan=False):
+    """continuous() with cause-specific exposures (seasonal or shifted sources). Same global method:
+    enumerate the real roots of the cleared H'' numerator (degree <= 6), bracket every root of H',
+    compare H at all stationary points and both endpoints."""
+    Eo=np.asarray(Eo,float);En=np.asarray(En,float);do=np.asarray(do,float);dn=np.asarray(dn,float)
+    for E_,d_ in [(Eo,do),(En,dn)]:
+        if np.any(E_<0) or np.any((E_==0)&(d_>0)):raise ValueError('Invalid exposure/events')
+        assert (E_>0).all() or (E_==0).all(),'cause-specific exposures must share their zero pattern'
+    if Eo.sum()+En.sum()==0:return dict(lam=np.full(2,np.nan),a=np.nan,J=np.nan,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='unidentified')
+    if En.sum()==0:return dict(lam=do/Eo,a=r,J=0.,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='old_only')
+    if Eo.sum()==0 or r==0:return dict(lam=dn/En,a=r,J=0.,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='recent_only')
+    if r==1:
+        lp=(do+dn)/(Eo+En);return dict(lam=lp,a=1.,J=logR_vec(lp,Eo,do)+logR_vec(lp,En,dn),roots=0,critical=0,self_error=0.,scan_gap=0.,kind='pooled')
+    if (do+dn).sum()==0:return dict(lam=np.zeros(2),a=r,J=0.,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='zero_events')
+    def lam(a):return (dn+a*do)/(En+a*Eo)
+    def objective(a):return interval_objective(lam(a),Eo,do,En,dn,r)
+    def hp(a):return logR_vec(lam(a),Eo,do)-logit(a)+logit(r)
+    def H(a):
+        u=logR_vec(lam(a),Eo,do);v=logR_vec(lam(a),En,dn)
+        return v+(a*u if a else 0.)-xlogy(a,a/r)-xlogy(1-a,(1-a)/(1-r))
+    c=max(Eo.max(),En.max());eo,en=Eo/c,En/c                       # roots invariant to common exposure scale
+    active=np.flatnonzero((do+dn)>0);F=[Poly([dn[k],do[k]])*Poly([en[k],eo[k]])**2 for k in active]
+    delta=[do[k]*en[k]-dn[k]*eo[k] for k in active];prod=Poly([1.])
+    for q in F:prod*=q
+    poly=-prod
+    for i in range(len(F)):
+        term=Poly([1.])
+        for j,q in enumerate(F):
+            if j!=i:term*=q
+        poly+=Poly([0.,1.,-1.])*delta[i]**2*term
+    co=poly.coef;co=co/np.max(np.abs(co))
+    crit=sorted(float(z.real) for z in Poly(co).roots() if abs(z.imag)<1e-8*(1+abs(z.real)) and 1e-290<z.real<r)
+    cuts=np.unique([1e-290,*crit,r]);roots=[]
+    for a,b in zip(cuts[:-1],cuts[1:]):
+        fa,fb=hp(a),hp(b)
+        if np.isfinite(fa) and abs(fa)<1e-10:roots.append(a)
+        if np.isfinite(fb) and abs(fb)<1e-10:roots.append(b)
+        if fa*fb<0 and abs(fa)>1e-10 and abs(fb)>1e-10:
+            z=brentq(lambda z:hp(expit(z)),logit(a),logit(b),xtol=1e-12,rtol=1e-14);roots.append(float(expit(z)))
+    cand=np.unique([0.,r,*roots]);hv=np.array([H(a) for a in cand]);a=float(cand[np.argmax(hv)])
+    theta=lam(a);u=logR_vec(theta,Eo,do);effective=float(expit(logit(r)+u));j=objective(a);self_error=abs(a-effective)
+    if self_error>1e-7:raise AssertionError(('stationarity',Eo,do,En,dn,a,effective,cand,hv))
+    gap=0.
+    if check_scan:
+        scans=np.unique(np.r_[np.linspace(0,r,1001),expit(np.linspace(-50,logit(r),1001))])
+        gap=max(objective(v) for v in scans)-j
+        if gap>1e-9:raise AssertionError(('global scan',gap,Eo,do,En,dn))
+    return dict(lam=theta,a=a,J=float(j),roots=len(roots),critical=len(crit),self_error=self_error,scan_gap=gap,kind='continuous')
+
+def _logR_rows(lam,E,d):
+    """Vectorised logR_vec over leading axes; last axis = cause."""
+    pos=d>0;safe=np.where(pos,lam*E,1.);dd=np.where(pos,d,1.)
+    bad=np.any(pos&(lam<=0),axis=-1)
+    value=-(E*lam).sum(-1)+d.sum(-1)+np.where(pos,d*np.log(np.where(safe>0,safe,1.)/dd),0.).sum(-1)
+    return np.where(bad,-np.inf,np.minimum(0.,value))
+
+def leaf_objective(lam,Eo,do,En,dn,r):
+    """One compatibility switch per leaf: sum_h v_h + log((1-r) + r exp(sum_h u_h)). Arrays are (H,2)."""
+    return float(_logR_rows(lam,En,dn).sum()+np.logaddexp(np.log1p(-r),np.log(r)+_logR_rows(lam,Eo,do).sum()))
+
+def leaf_evidence(Eo,do,En,dn,r,scan=4001,check=2001):
+    """Leaf-level parameter evidence. Every supported interval h keeps its own rate
+    lam_h(a)=(dn_h+a do_h)/(En_h+a Eo_h); one a per leaf solves a = expit(logit r + sum_h u_h(lam_h(a))).
+    H(a)=sum_h v_h + a sum_h u_h - KL(a||r) is maximised globally over [0,r]: H' is bracketed on a dense
+    logit/linear grid, refined by brentq, endpoints included; an independent dense scan of the
+    leaf objective then confirms the global maximum."""
+    Eo=np.asarray(Eo,float);En=np.asarray(En,float);do=np.asarray(do,float);dn=np.asarray(dn,float)
+    assert Eo.shape==do.shape==En.shape==dn.shape and Eo.ndim==2 and (En>0).all()
+    base=dict(roots=0,self_error=0.,scan_gap=0.)
+    if r==0 or Eo.sum()==0:return dict(lam=dn/En,a=float(r),J=0.,kind='recent_only',**base)
+    if r==1:lp=(do+dn)/(Eo+En);return dict(lam=lp,a=1.,J=leaf_objective(lp,Eo,do,En,dn,r),kind='pooled',**base)
+    if (do+dn).sum()==0:return dict(lam=np.zeros_like(En),a=float(r),J=0.,kind='zero_events',**base)
+    def lam(a):
+        a=np.asarray(a,float)[...,None,None];return (dn+a*do)/(En+a*Eo)
+    def UV(a):
+        l=lam(a);return _logR_rows(l,Eo,do).sum(-1),_logR_rows(l,En,dn).sum(-1)
+    def hp(a):
+        U,_=UV(np.atleast_1d(a));return float(U[0]-logit(a)+logit(r))
+    def Hval(a):
+        a=np.atleast_1d(np.asarray(a,float));U,V=UV(a)
+        return V+np.where(a>0,a*np.where(np.isfinite(U),U,0.),0.)-xlogy(a,a/r)-xlogy(1-a,(1-a)/(1-r))
+    grid=np.unique(np.r_[expit(np.linspace(-60,logit(r),scan)),np.linspace(0,r,scan)[1:-1]])
+    U,_=UV(grid);g=U-logit(grid)+logit(r);roots=[]
+    for i in np.flatnonzero(np.sign(g[:-1])*np.sign(g[1:])<0):
+        z=brentq(lambda z:hp(expit(z)),logit(grid[i]),logit(grid[i+1]),xtol=1e-12,rtol=1e-14);roots.append(float(expit(z)))
+    roots+=list(grid[np.abs(g)<1e-12])
+    cand=np.unique([0.,float(r),*roots]);hv=Hval(cand);a=float(cand[np.argmax(hv)])
+    theta=lam(a);u=float(_logR_rows(theta,Eo,do).sum());effective=float(expit(logit(r)+u)) if np.isfinite(u) else 0.
+    J=leaf_objective(theta,Eo,do,En,dn,r);self_error=abs(a-effective)
+    if self_error>1e-7:raise AssertionError(('leaf stationarity',a,effective,cand,hv))
+    check_grid=np.unique(np.r_[np.linspace(0,r,check),expit(np.linspace(-55,logit(r),check)+1e-3)])
+    lc=lam(check_grid);Jc=_logR_rows(lc,En,dn).sum(-1)+np.logaddexp(np.log1p(-r),np.log(r)+_logR_rows(lc,Eo,do).sum(-1))
+    gap=float(np.max(Jc))-J
+    if gap>1e-9:raise AssertionError(('leaf global scan',gap))
+    return dict(lam=theta,a=a,J=J,roots=len(roots),self_error=self_error,scan_gap=float(gap),kind='leaf')
+
+def common_rate_ratio(do,Eo,dn,En):
+    """Poisson MLE of one recent/old rate ratio over strata with stratum-specific baselines:
+    sum dn = sum (do+dn) psi En/(psi En+Eo), strata with both exposures positive."""
+    do,Eo,dn,En=(np.asarray(x,float).ravel() for x in (do,Eo,dn,En));m=(Eo>0)&(En>0)&((do+dn)>0)
+    do,Eo,dn,En=do[m],Eo[m],dn[m],En[m]
+    if dn.sum()==0 or do.sum()==0:return np.nan
+    f=lambda z:dn.sum()-((do+dn)*np.exp(z)*En/(np.exp(z)*En+Eo)).sum()
+    return float(np.exp(brentq(f,-30,30,xtol=1e-14)))

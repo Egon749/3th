@@ -12,3 +12,7 @@ replay_*/
 predictions_*.npz
 research/allweeks_all_global/
 research/allweeks_all_leaf/
+research/step2_leaf/
+research/step2_shift/
+research/step2_season/
+research/step2_regression/*/

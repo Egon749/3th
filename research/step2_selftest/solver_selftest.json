@@ -1,0 +1,53 @@
+{
+  "vector_vs_frozen": {
+    "cases": 4000,
+    "max_rate_difference": 6.505213034913027e-16,
+    "max_a_difference": 8.260059303211165e-14
+  },
+  "vector_dense_scan": {
+    "cases": 1500,
+    "max_scan_gap": 1.3322676295501878e-15
+  },
+  "leaf_evidence": {
+    "single_interval_max_difference": 8.393286066166183e-14,
+    "random_leaves": 200,
+    "max_scan_gap": 0.0,
+    "min_objective_advantage": 0.0
+  },
+  "rate_ratio": {
+    "true": 1.7,
+    "estimate": 1.6596852222325538
+  },
+  "season": {
+    "true": [
+      0.612,
+      0.612,
+      0.612,
+      0.612,
+      3.673,
+      3.673,
+      0.612,
+      0.122,
+      0.122,
+      0.122,
+      0.612,
+      0.612
+    ],
+    "estimate": [
+      0.607,
+      0.609,
+      0.603,
+      0.609,
+      3.682,
+      3.669,
+      0.624,
+      0.125,
+      0.123,
+      0.126,
+      0.612,
+      0.612
+    ],
+    "max_relative_error": 0.028410837682466328
+  },
+  "status": "passed"
+}

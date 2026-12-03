@@ -54,7 +54,7 @@ def table(df,index=True):
     try:return df.to_markdown(index=index)
     except ImportError:return '```\n'+df.to_string(index=index)+'\n```'
 
-def run(runs,output,reference='B-grid',reps=1000,seed=20261202,deadline=(4,30)):
+def run(runs,output,reference='B-grid',reps=1000,seed=20261202,deadline=(4,30),compare=()):
     output=Path(output)
     if output.exists() and any(output.iterdir()):raise SystemExit('Output must be new or empty; existing products are protected')
     output.mkdir(parents=True,exist_ok=True)
@@ -66,7 +66,8 @@ def run(runs,output,reference='B-grid',reps=1000,seed=20261202,deadline=(4,30)):
     methods=list(dict.fromkeys(data.method));pooled=data.assign(phase='all')
     data=pd.concat([data,pooled],ignore_index=True)
     comp=company_table(data)
-    rows=[];cal=[];pairs=[]
+    rows=[];cal=[];pairs=[];cpairs=[]
+    for m,ref in compare:assert m in methods and ref in methods,(m,ref,methods)
     for (mo,ph_),cc in comp.groupby(['months','phase']):
         for year in [*years,'all']:
             g=cc if year=='all' else cc[cc.year==year]
@@ -90,6 +91,12 @@ def run(runs,output,reference='B-grid',reps=1000,seed=20261202,deadline=(4,30)):
                 for s in STATES:
                     delta=f[f'IBS_{s}'].to_numpy()-base[f'IBS_{s}'].to_numpy();rep=delta[draw].mean(1);lo,hi=np.quantile(rep,[.025,.975])
                     pairs.append(dict(year=year,months=mo,phase=ph_,method=m,reference=reference,state=s,difference=float(delta.mean()),relative=float(delta.mean()/base[f'IBS_{s}'].mean()) if base[f'IBS_{s}'].mean()>0 else np.nan,CI_low=float(lo),CI_high=float(hi),companies=len(base)))
+            # Pre-specified method-vs-method contrasts on the same company draws.
+            for m,ref in compare:
+                f=g[g.method==m].set_index(['year','code']).loc[base.index];b=g[g.method==ref].set_index(['year','code']).loc[base.index]
+                for s in STATES:
+                    delta=f[f'IBS_{s}'].to_numpy()-b[f'IBS_{s}'].to_numpy();rep=delta[draw].mean(1);lo,hi=np.quantile(rep,[.025,.975])
+                    cpairs.append(dict(year=year,months=mo,phase=ph_,method=m,reference=ref,state=s,difference=float(delta.mean()),relative=float(delta.mean()/b[f'IBS_{s}'].mean()) if b[f'IBS_{s}'].mean()>0 else np.nan,CI_low=float(lo),CI_high=float(hi),companies=len(base)))
     scores=pd.DataFrame(rows);cal=pd.DataFrame(cal);pairs=pd.DataFrame(pairs)
     csv(output/'phase_scores.csv',scores);csv(output/'phase_calibration.csv',cal);csv(output/'phase_paired.csv',pairs)
     # Week counts by phase show which phases each horizon's mature set actually contains.
@@ -105,8 +112,13 @@ def run(runs,output,reference='B-grid',reps=1000,seed=20261202,deadline=(4,30)):
         for s in ['D','R']:
             o=cal[(cal.year=='all')&(cal.months==mo)&(cal.state==s)].pivot(index='method',columns='phase',values='O_over_E_company').reindex(columns=[*PHASES,'all'])
             md+=[f'## {mo} 个月{"退市" if s=="D" else "恢复"} O/E（全部年度合并，公司等权）','',table(o.round(2)),'']
+    if compare:
+        cp=pd.DataFrame(cpairs);csv(output/'phase_compare_pairs.csv',cpairs)
+        t=cp[(cp.year=='all')&(cp.phase=='all')&(cp.state=='joint')].copy();t['pair']=t.method+' − '+t.reference
+        t=t[['months','pair','difference','relative','CI_low','CI_high','companies']];t['relative']=(100*t.relative).round(2).astype(str)+'%'
+        md=md[:4]+['## 预先指定的配对比较（全部年度、全部相位，联合 IBS，负值为前者更好）','',table(t.round(6),index=False),'']+md[4:]
     (output/'phase_summary.md').write_text('\n'.join(md)+'\n')
-    savejson(output/'phase_report.json',dict(status='passed',runs=[[l,str(Path(p).resolve())] for l,p in runs],reference=reference,bootstrap_reps=reps,bootstrap_seed=seed,deadline=f'{deadline[0]:02d}-{deadline[1]:02d}',phase_bins_months=PHASES,methods=methods,weeks=int(len(data[data.phase=='all']))))
+    savejson(output/'phase_report.json',dict(status='passed',runs=[[l,str(Path(p).resolve())] for l,p in runs],reference=reference,bootstrap_reps=reps,bootstrap_seed=seed,**({'compare':[list(c) for c in compare]} if compare else {}),deadline=f'{deadline[0]:02d}-{deadline[1]:02d}',phase_bins_months=PHASES,methods=methods,weeks=int(len(data[data.phase=='all']))))
     print('Phase report written to',output,flush=True)
 
 if __name__=='__main__':
@@ -114,6 +126,8 @@ if __name__=='__main__':
     ap.add_argument('--run',action='append',required=True,help='label=path to a completed full-run output directory; repeatable')
     ap.add_argument('--output',type=Path,required=True);ap.add_argument('--reference',default='B-grid')
     ap.add_argument('--reps',type=int,default=1000);ap.add_argument('--seed',type=int,default=20261202)
+    ap.add_argument('--compare',action='append',default=[],help='method=reference paired contrast, e.g. leaf:Evidence_param=allg:Recent; repeatable')
     a=ap.parse_args();runs=[tuple(x.split('=',1)) for x in a.run]
     assert all(len(r)==2 for r in runs),'--run must be label=path'
-    run(runs,a.output,a.reference,a.reps,a.seed)
+    compare=[tuple(x.split('=',1)) for x in a.compare];assert all(len(c)==2 for c in compare),'--compare must be method=reference'
+    run(runs,a.output,a.reference,a.reps,a.seed,compare=compare)

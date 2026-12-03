@@ -5,7 +5,7 @@ COHORT={'first':'first eligible in-bag landmark per company per fixed leaf; unit
   'all_global':'all in-bag landmark weeks per fixed leaf; weight bootstrap count / company training weeks; leaf scaled to distinct companies',
   'all_leaf':'all in-bag landmark weeks per fixed leaf; weight bootstrap count / company weeks in leaf; leaf scaled to distinct companies'}
 
-def run(root,out,sampling='first'):
+def run(root,out,sampling='first',evidence='interval',season='none'):
     root=Path(root);out=Path(out);cfg=json.loads((root/'config.json').read_text());rho=pd.read_csv(root/'rho_by_year.csv')
     assert cfg['seeds']==[17,43,101] and cfg['years']==[2023,2024,2025]
     assert (rho.rho_recent==1).all()
@@ -23,6 +23,8 @@ def run(root,out,sampling='first'):
       expected_evaluation_weeks=8812,no_training=True,no_rho_search=True,
       continuous_source='equivalent implementation of published H(a) derivation; Library ZIP downloader unavailable before transfer')
     if sampling!='first':protocol['sampling']=sampling
+    if evidence!='interval':protocol['evidence']=evidence
+    if season!='none':protocol['season']=season
     savejson(out/'config/protocol.json',protocol)
     rels=['config.json','rho_by_year.csv','comparison.csv']
     for y in cfg['years']:
@@ -38,4 +40,4 @@ def run(root,out,sampling='first'):
     savejson(out/'audit/input_manifest.json',manifest)
     print('Input snapshot ready',len(manifest),flush=True)
 
-if __name__=='__main__':run(sys.argv[1],sys.argv[2],*(sys.argv[3:4]))
+if __name__=='__main__':run(sys.argv[1],sys.argv[2],*(sys.argv[3:6]))

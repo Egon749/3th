@@ -43,7 +43,10 @@ def light(out):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--mode',choices=['full','light'],default='light');ap.add_argument('--v1-root',type=Path);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--workers',type=int,default=3)
-    ap.add_argument('--sampling',choices=['first','all_global','all_leaf'],default='first',help='leaf training sample; first = frozen 2026-12-02 design');a=ap.parse_args()
+    ap.add_argument('--sampling',choices=['first','all_global','all_leaf'],default='first',help='leaf training sample; first = frozen 2026-12-02 design')
+    ap.add_argument('--evidence',choices=['interval','leaf','shift_leaf'],default='interval',help='compatibility unit for Evidence_param; step 2')
+    ap.add_argument('--season',choices=['none','calendar'],default='none',help='calendar-month hazard factor; step 2');a=ap.parse_args()
+    if (a.evidence!='interval' or a.season!='none') and a.sampling=='first':ap.error('--evidence/--season variants need --sampling all_global or all_leaf')
     out=a.output.resolve()
     if out.exists() and any(out.iterdir()):raise SystemExit('Output must be new or empty; existing products are protected')
     out.mkdir(parents=True,exist_ok=True)
@@ -58,7 +61,7 @@ def main():
     from verify import run as verify
     from summarize import run as summarize
     from analyze import run as analyze
-    prepare(a.v1_root,out,a.sampling)
+    prepare(a.v1_root,out,a.sampling,a.evidence,a.season)
     with ProcessPoolExecutor(max_workers=a.workers) as pool:list(pool.map(year_run,[(out,y) for y in [2023,2024,2025]]))
     verify(out);summarize(out);analyze(out)
     if a.sampling=='first':
@@ -71,6 +74,6 @@ def main():
         phase([('run',out)],out/'results/phase')
     changed=[r['path'] for r in json.loads((out/'audit/input_manifest.json').read_text()) if sha(a.v1_root/r['path'])!=r['sha256']]
     assert not changed
-    savejson(out/'audit/full_entrypoint.json',dict(status='passed',mode='full',original_inputs_unchanged=True,**({} if a.sampling=='first' else {'sampling':a.sampling})))
+    savejson(out/'audit/full_entrypoint.json',dict(status='passed',mode='full',original_inputs_unchanged=True,**({} if a.sampling=='first' else {'sampling':a.sampling}),**({} if a.evidence=='interval' else {'evidence':a.evidence}),**({} if a.season=='none' else {'season':a.season})))
 
 if __name__=='__main__':main()

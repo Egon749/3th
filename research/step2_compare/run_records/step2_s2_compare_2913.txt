@@ -1,0 +1,18 @@
+SOLVER SELFTEST passed
+Input snapshot ready 45
+Leaf statistics 2024 17 311 first
+Leaf statistics 2024 43 609 first
+Leaf statistics 2024 101 907 first
+Leaf estimates 2024 907 first interval none
+fit first identical
+Input snapshot ready 45
+Leaf statistics 2024 17 311 all_global
+Leaf statistics 2024 43 609 all_global
+Leaf statistics 2024 101 907 all_global
+Leaf estimates 2024 907 all_global interval none
+fit all_global identical
+scores step2_leaf identical
+scores step2_shift identical
+scores step2_season identical
+REGRESSION passed
+Phase report written to step2_compare
