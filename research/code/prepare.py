@@ -1,13 +1,17 @@
 from core import *
 import shutil,sys
 
-def run(root,out):
+COHORT={'first':'first eligible in-bag landmark per company per fixed leaf; unit company weight',
+  'all_global':'all in-bag landmark weeks per fixed leaf; weight bootstrap count / company training weeks; leaf scaled to distinct companies',
+  'all_leaf':'all in-bag landmark weeks per fixed leaf; weight bootstrap count / company weeks in leaf; leaf scaled to distinct companies'}
+
+def run(root,out,sampling='first'):
     root=Path(root);out=Path(out);cfg=json.loads((root/'config.json').read_text());rho=pd.read_csv(root/'rho_by_year.csv')
     assert cfg['seeds']==[17,43,101] and cfg['years']==[2023,2024,2025]
     assert (rho.rho_recent==1).all()
     protocol=dict(version=out.name,years=cfg['years'],seeds=cfg['seeds'],trees_per_seed=32,methods=METHODS,
       rho={str(int(r.year)):float(r.rho_old) for r in rho.itertuples()},source_recent_years=3,grid_days=30,
-      cohort='first eligible in-bag landmark per company per fixed leaf; unit company weight',
+      cohort=COHORT[sampling],
       tau='maximum recent cohort residual followup; last interval clipped identically for both sources',
       tail='conditional increments of frozen same-leaf B-grid; empty recent or S_B(tau)==0 uses entire reference',
       months=[6,12,18,24],primary_months=18,joint_IBS='sum of S,D,R IBS, no division by three',
@@ -18,6 +22,7 @@ def run(root,out):
       integration='Gauss Legendre 8 nodes per interval, 16-node check; split at parameter edges, taus, reference jumps, outcome times, calendar horizons',
       expected_evaluation_weeks=8812,no_training=True,no_rho_search=True,
       continuous_source='equivalent implementation of published H(a) derivation; Library ZIP downloader unavailable before transfer')
+    if sampling!='first':protocol['sampling']=sampling
     savejson(out/'config/protocol.json',protocol)
     rels=['config.json','rho_by_year.csv','comparison.csv']
     for y in cfg['years']:
@@ -33,4 +38,4 @@ def run(root,out):
     savejson(out/'audit/input_manifest.json',manifest)
     print('Input snapshot ready',len(manifest),flush=True)
 
-if __name__=='__main__':run(sys.argv[1],sys.argv[2])
+if __name__=='__main__':run(sys.argv[1],sys.argv[2],*(sys.argv[3:4]))

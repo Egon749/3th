@@ -1,8 +1,32 @@
 from core import *
 import sys,time
 
+# Leaf training-sample designs. "first" is the frozen 2026-12-02 design and stays bit-identical.
+#   first      : first eligible in-bag landmark per company per leaf, unit company weight
+#   all_global : every in-bag landmark week; weight = bootstrap count / n_i, n_i = company's training weeks
+#                (matches scoring, which averages weeks within company and then weights companies equally)
+#   all_leaf   : every in-bag landmark week; weight = bootstrap count / k_i, k_i = company's weeks in this leaf
+#                (sensitivity: each company has total weight = its bootstrap count inside every leaf)
+# For the all_* designs each leaf's weighted E and d are multiplied by one common factor so that their
+# total weight equals the number of distinct companies in the leaf. Ratios (Recent/Pooled/Fixed) are
+# unchanged; the evidence likelihood is kept on the scale of independent companies.
+SAMPLINGS=['first','all_global','all_leaf']
+
+def exposure(tt,jj,w,edges,tau):
+    """Weighted piecewise exposure, cause-specific events and number at start per 30-day interval."""
+    H=len(edges);E=np.zeros(H);d=np.zeros((H,2));n=np.zeros(H)
+    for h,b in enumerate(edges):
+        a=b-30;b=min(b,tau)
+        if b<=a:continue
+        inside=(tt>a)&(tt<=b)
+        E[h]=(w*np.maximum(0,np.minimum(tt,b)-a)).sum()
+        d[h]=[(w*(inside&(jj==k))).sum() for k in [1,2]]
+        n[h]=(w*(tt>a)).sum()
+    return E,d,n
+
 def run(out,year):
     out=Path(out);v=out/'private/input_v1';cfg=json.loads((out/'config/protocol.json').read_text());r=cfg['rho'][str(year)]
+    sampling=cfg.get('sampling','first');assert sampling in SAMPLINGS,sampling
     rows=pd.read_parquet(v/f'baseline/data/{year}_train_rows.parquet',columns=['row_id','code','entry_year','observed_at','annual_event','annual_time','label_cutoff'])
     X=loadnp(v/f'baseline/data/{year}_train.npz')['X_B'];Xt=loadnp(v/f'baseline/data/{year}_test.npz')['X_B']
     pred=loadnp(v/f'predictions/{year}_B-grid.npz');edges=pred['grid'];H=len(edges);N=len(pred['leaf_point'])
@@ -10,8 +34,10 @@ def run(out,year):
     cap=(pd.Timestamp(f'{year}-01-01',tz='Asia/Shanghai')-pd.to_datetime(rows.observed_at)).dt.total_seconds().to_numpy()/86400
     assert np.all(rows.annual_time.to_numpy()<=cap+1e-8)
     assert np.all(rows.annual_time[rows.annual_event>0].to_numpy()<cap[rows.annual_event>0])
+    weeks_per_company=rows.groupby('code').size()
     rates=np.zeros((4,N,H,2));tau=np.zeros(N);fallback=np.zeros(N,bool);reason=np.zeros(N,np.int8)
-    E=np.zeros((N,H,2));d=np.zeros((N,H,2,2),int);nstart=np.zeros((N,H,2),int)
+    count=int if sampling=='first' else float
+    E=np.zeros((N,H,2));d=np.zeros((N,H,2,2),count);nstart=np.zeros((N,H,2),count);scale=np.ones(N)
     aa=np.full((N,H),np.nan);cohorts=[];checks=[];ident=[];solver=[];offset=0;route_parts=[];train_parts=[]
     for seed in cfg['seeds']:
         cache=loadnp(v/f'cache/{year}_final_seed{seed}.npz');model=loadnp(v/f'baseline/models/{year}_B_{seed}.npz');meta=json.loads(str(model['metadata']))
@@ -21,26 +47,39 @@ def run(out,year):
         train_route=route_metadata(X,meta,cache['locations']);assert np.array_equal(train_route,cache['train_routes'])
         route=route_metadata(Xt,meta,cache['locations'],offset);route_parts.append(route);train_parts.append(train_route+offset)
         for li,(tree,node) in enumerate(cache['locations']):
-            g=offset+li;keep=(cache['train_routes'][:,tree]==li)&(cache['bootstrap_counts'][tree,cache['company_index']]>0)
+            g=offset+li;counts=cache['bootstrap_counts'][tree,cache['company_index']];keep=(cache['train_routes'][:,tree]==li)&(counts>0)
             cohort=rows.loc[keep].copy();cohort['input_index']=np.flatnonzero(keep)
-            cohort=cohort.sort_values(['code','observed_at','row_id'],kind='stable').drop_duplicates('code')
+            if sampling=='first':
+                cohort=cohort.sort_values(['code','observed_at','row_id'],kind='stable').drop_duplicates('code')
+                assert cohort.code.is_unique;w_all=np.ones(len(cohort))
+            else:
+                cohort=cohort.sort_values(['code','observed_at','row_id'],kind='stable')
+                bc=counts[cohort.input_index.to_numpy()].astype(float)
+                if sampling=='all_global':w_all=bc/cohort.code.map(weeks_per_company).to_numpy(float)
+                else:w_all=bc/cohort.groupby('code').code.transform('size').to_numpy(float)
+                if len(cohort):scale[g]=cohort.code.nunique()/w_all.sum()
+                cohort['w']=w_all
             cohort['source']=(cohort.entry_year>=year-3).astype(int);cohort['leaf']=g;cohort['seed']=seed;cohort['tree']=tree
-            assert cohort.code.is_unique;cohorts.append(cohort)
+            cohorts.append(cohort)
             recent=cohort[cohort.source==1];tau[g]=recent.annual_time.max() if len(recent) else 0.
             bt=pred['leaf_point'][g,max(0,np.searchsorted(edges,tau[g],side='right')-1)].copy()
             if tau[g]<30:bt=np.array([1.,0.,0.])
             if not len(recent):fallback[g]=True;reason[g]=1
             elif bt[0]==0:fallback[g]=True;reason[g]=2
-            ident.append(dict(year=year,leaf=g,seed=seed,tree=int(tree),node=int(node),companies=len(cohort),old_companies=int((cohort.source==0).sum()),recent_companies=len(recent),tau=tau[g],fallback=bool(fallback[g]),fallback_reason=int(reason[g])))
+            ident.append(dict(year=year,leaf=g,seed=seed,tree=int(tree),node=int(node),companies=cohort.code.nunique(),old_companies=int(cohort.code[cohort.source==0].nunique()),recent_companies=int(recent.code.nunique()),weeks=len(cohort),scale=scale[g],tau=tau[g],fallback=bool(fallback[g]),fallback_reason=int(reason[g])))
             for source in [0,1]:
-                cc=cohort[cohort.source==source];tt=cc.annual_time.to_numpy();jj=cc.annual_event.to_numpy()
-                for h,b in enumerate(edges):
-                    a=b-30;b=min(b,tau[g])
-                    if b<=a:continue
-                    inside=(tt>a)&(tt<=b)
-                    E[g,h,source]=np.maximum(0,np.minimum(tt,b)-a).sum()
-                    d[g,h,source]=[(inside&(jj==k)).sum() for k in [1,2]]
-                    nstart[g,h,source]=(tt>a).sum()
+                cc=cohort.source.to_numpy()==source;tt=cohort.annual_time.to_numpy()[cc];jj=cohort.annual_event.to_numpy()[cc]
+                if sampling=='first':
+                    for h,b in enumerate(edges):
+                        a=b-30;b=min(b,tau[g])
+                        if b<=a:continue
+                        inside=(tt>a)&(tt<=b)
+                        E[g,h,source]=np.maximum(0,np.minimum(tt,b)-a).sum()
+                        d[g,h,source]=[(inside&(jj==k)).sum() for k in [1,2]]
+                        nstart[g,h,source]=(tt>a).sum()
+                else:
+                    e,dd,n=exposure(tt,jj,w_all[cc],edges,tau[g])
+                    E[g,:,source]=scale[g]*e;d[g,:,source]=scale[g]*dd;nstart[g,:,source]=scale[g]*n
             if fallback[g]:continue
             for h in range(H):
                 eo,en=E[g,h];do,dn=d[g,h];
@@ -50,15 +89,21 @@ def run(out,year):
                 fit=continuous(eo,do,en,dn,r,check_scan=((g*H+h)%701==0))
                 rates[3,g,h]=fit['lam'];aa[g,h]=fit['a']
                 solver.append(dict(year=year,leaf=g,atom=h+1,a=fit['a'],J=fit['J'],roots=fit['roots'],critical=fit['critical'],self_error=fit['self_error'],scan_gap=fit['scan_gap'],kind=fit['kind']))
-        offset+=len(cache['locations']);print('Leaf estimates',year,seed,offset,flush=True)
+        offset+=len(cache['locations']);print('Leaf estimates',year,seed,offset,sampling,flush=True)
     routes=np.concatenate(route_parts,axis=1);train_routes=np.concatenate(train_parts,axis=1)
     assert np.array_equal(routes,pred['routes']) and routes.shape[1]==96 and offset==N
     model=dict(rates=rates,tau=tau,fallback=fallback,fallback_reason=reason,edges=edges,reference=pred['leaf_point'],a=aa,E=E,d=d,nstart=nstart,rho=np.array(r))
+    if sampling!='first':model.update(scale=scale,sampling=np.array(sampling))
     np.savez_compressed(out/f'private/model_{year}.npz',**model)
     np.savez_compressed(out/f'private/routes_{year}.npz',routes=routes,train_routes=train_routes,row_ids=pred['row_ids'],company_ids=pred['company_ids'])
     pd.concat(cohorts,ignore_index=True).to_parquet(out/f'private/cohorts_{year}.parquet',index=False)
-    csv(out/f'private/solver_{year}.csv',solver);csv(out/f'private/leaves_{year}.csv',ident)
-    savejson(out/f'audit/fit_{year}.json',dict(status='passed',leaves=N,trees=96,training_rows=len(rows),test_rows=len(routes),identical_train_and_test_routes=True,
-        max_self_error=max(x['self_error'] for x in solver),max_scan_gap=max(x['scan_gap'] for x in solver),multiple_stationary_intervals=sum(x['roots']>1 for x in solver),fallback_leaves=int(fallback.sum()),support_intervals=len(solver)))
+    csv(out/f'private/solver_{year}.csv',solver)
+    if sampling=='first':
+        for x in ident:del x['weeks'],x['scale']
+    csv(out/f'private/leaves_{year}.csv',ident)
+    audit=dict(status='passed',leaves=N,trees=96,training_rows=len(rows),test_rows=len(routes),identical_train_and_test_routes=True,
+        max_self_error=max(x['self_error'] for x in solver),max_scan_gap=max(x['scan_gap'] for x in solver),multiple_stationary_intervals=sum(x['roots']>1 for x in solver),fallback_leaves=int(fallback.sum()),support_intervals=len(solver))
+    if sampling!='first':audit.update(sampling=sampling,leaf_scale_min=float(scale.min()),leaf_scale_median=float(np.median(scale)),leaf_scale_max=float(scale.max()))
+    savejson(out/f'audit/fit_{year}.json',audit)
 
 if __name__=='__main__':run(sys.argv[1],int(sys.argv[2]))

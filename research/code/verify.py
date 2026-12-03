@@ -15,13 +15,23 @@ def run(out):
                 if j>=0:qerr=max(qerr,abs(region_indicator(X[:,j],exp0.low[leaf,col],exp0.high[leaf,col],exp0.missing[leaf,col]).mean()-exp0.mass[leaf,col]))
         assert qerr<1e-14
         cohort=pd.read_parquet(out/f'private/cohorts_{y}.parquet')
+        weighted='w' in cohort.columns
         for g,f in cohort.groupby('leaf'):
-            assert f.code.is_unique
+            if weighted:
+                # All-weeks designs: weighted sums times the leaf factor; factor restores distinct-company total.
+                assert (f.w>0).all() and abs(model['scale'][g]*f.w.sum()-f.code.nunique())<1e-9*max(1,f.code.nunique())
+            else:assert f.code.is_unique
             for source in [0,1]:
                 cc=f[f.source==source];t=cc.annual_time.to_numpy();j=cc.annual_event.to_numpy();tau=model['tau'][g]
-                ee=np.minimum(t,tau).sum();eerr=abs(ee-model['E'][g,:,source].sum())
-                ds=np.array([((t<=tau)&(j==k)).sum() for k in [1,2]])
-                assert eerr<1e-7 and np.array_equal(ds,model['d'][g,:,source].sum(0))
+                if weighted:
+                    w=cc.w.to_numpy()*model['scale'][g]
+                    ee=(w*np.minimum(t,tau)).sum();eerr=abs(ee-model['E'][g,:,source].sum())/max(1.,ee)
+                    ds=np.array([(w*((t<=tau)&(j==k))).sum() for k in [1,2]])
+                    assert eerr<1e-10 and np.allclose(ds,model['d'][g,:,source].sum(0),rtol=1e-10,atol=1e-10)
+                else:
+                    ee=np.minimum(t,tau).sum();eerr=abs(ee-model['E'][g,:,source].sum())
+                    ds=np.array([((t<=tau)&(j==k)).sum() for k in [1,2]])
+                    assert eerr<1e-7 and np.array_equal(ds,model['d'][g,:,source].sum(0))
                 cohortchecks.append(dict(year=y,leaf=int(g),source=source,exposure_error=eerr))
         testtimes=np.unique(np.r_[0.,np.arange(0,model['edges'][-1]+1,7.5),model['tau'],np.nextafter(model['tau'],np.inf)])
         W=routing_matrix(routes['routes'],len(model['tau']))

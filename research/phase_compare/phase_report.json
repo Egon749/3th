@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "runs": [
+    [
+      "first",
+      "/home/lemon/LLMworkspace/fdrsf_parameter_evidence_full_comparison_v1_20261202/validation_full"
+    ],
+    [
+      "allg",
+      "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/repo/research/allweeks_all_global"
+    ],
+    [
+      "allleaf",
+      "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/repo/research/allweeks_all_leaf"
+    ]
+  ],
+  "reference": "B-grid",
+  "bootstrap_reps": 1000,
+  "bootstrap_seed": 20261202,
+  "deadline": "04-30",
+  "phase_bins_months": [
+    "0-3",
+    "3-6",
+    "6-9",
+    "9-12"
+  ],
+  "methods": [
+    "first:Recent",
+    "first:Pooled",
+    "first:Fixed",
+    "first:Evidence_param",
+    "B-grid",
+    "B-native",
+    "V1_Evidence",
+    "allg:Recent",
+    "allg:Pooled",
+    "allg:Fixed",
+    "allg:Evidence_param",
+    "allleaf:Recent",
+    "allleaf:Pooled",
+    "allleaf:Fixed",
+    "allleaf:Evidence_param"
+  ],
+  "weeks": 332355
+}

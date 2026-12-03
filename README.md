@@ -4,6 +4,10 @@
 
 四种方法为 `Recent`、`Pooled`、`Fixed`、`Evidence_param`。树结构和输入保持冻结，只重新估计叶内曲线。
 
+2026-12-03 已完成第 1 步全周取样对照：见 [相位汇总 phase_summary.md](research/phase_compare/phase_summary.md)、[中文执行结论](research/phase_compare/execution_notes_zh.md) 和 [独立核验记录](research/phase_compare/independent_validation.json)。主口径 `all_global` 的 Pooled 相对 B-grid，6/12 个自然月联合 IBS 相对差分别为 −1.50% / +0.68%；首次 landmark 版本为 +17.50% / +22.79%。全周参数证据相对 Pooled、Fixed 在 6/12/18 个月未显示稳定增益。
+
+以下 `models/` 和原报告仍对应首次 landmark 冻结版；新增全周模型及公司级评分保存在 Lemon 独立运行目录，公开汇总位于 [`research/allweeks_results/`](research/allweeks_results/)。
+
 ## 结果
 
 **参数证据没有显示稳定的整体预测优势。** 18 个自然月联合 IBS 的主比较（Evidence_param − Fixed，负值表示改善）：

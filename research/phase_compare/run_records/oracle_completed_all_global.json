@@ -1,0 +1,12 @@
+{
+  "status": "numerical_comparisons_completed",
+  "job_id": 2907,
+  "postprocessing_error": "Missing original archive for metadata SHA256; numerical comparisons had already passed and all three CSV rows were saved",
+  "log_sha256": "855b7363be16b74082fdc4a620c97de495d7a4a83299efd3ac5f2060377d6385",
+  "file_hashes": {
+    "results/original_solver_crosscheck.csv": "663242b2ad95f0f5a38eb69c69d732d763e22ca3ee072a8571ba555fd1621a83",
+    "private/model_2023.npz": "2c29f05c886ab9801d919ef26a1a51d971f16ac45244de5671082d5f167616ec",
+    "private/model_2024.npz": "bf3000154adb247ceec6de55dc86df1189ab918593616e056ab0fa69e7e7fcda",
+    "private/model_2025.npz": "2d13d6ee13baa17f0b8461b4b60cfff13361cb4a674744729185e3a71b478835"
+  }
+}

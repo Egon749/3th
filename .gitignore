@@ -10,3 +10,5 @@ replay_light/
 replay_*/
 *.log
 predictions_*.npz
+research/allweeks_all_global/
+research/allweeks_all_leaf/

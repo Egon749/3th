@@ -1,0 +1,47 @@
+{
+  "source": "Lemon Slurm live status observed during execution and completion; accounting is disabled and old job records expire",
+  "time_zone": "UTC",
+  "jobs": [
+    {
+      "JobId": "2906",
+      "JobName": "fdrsf_allweeks",
+      "JobState": "COMPLETED",
+      "ExitCode": "0:0",
+      "RunTime": "00:04:26",
+      "StartTime": "2026-12-03T07:58:37",
+      "EndTime": "2026-12-03T08:03:03",
+      "status_source": "scontrol completion observed during execution; entry aged out before delivery collection"
+    },
+    {
+      "JobId": "2907",
+      "JobName": "fdrsf_allweeks_check",
+      "JobState": "FAILED",
+      "ExitCode": "1:0",
+      "RunTime": "00:03:39",
+      "StartTime": "2026-12-03T08:03:03",
+      "EndTime": "2026-12-03T08:06:42",
+      "status_source": "scontrol failure observed during execution; numerical completion and subsequent metadata error preserved in validation_2907.txt"
+    },
+    {
+      "JobId": "2908",
+      "JobName": "fdrsf_allweeks_check",
+      "JobState": "COMPLETED",
+      "ExitCode": "0:0",
+      "RunTime": "00:04:06",
+      "StartTime": "2026-12-03T08:08:51",
+      "EndTime": "2026-12-03T08:12:57",
+      "NumCPUs": "1",
+      "Partition": "compute",
+      "NodeList": "lemon",
+      "Command": "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/audit/validate_allweeks.slurm",
+      "WorkDir": "/home/lemon",
+      "status_source": "scontrol completion collected for delivery"
+    }
+  ],
+  "failure_note": "2907 completed all_global numerical checks, then failed writing audit metadata because the original archive was not copied to the new run. 2908 checked model/CSV hashes and completed the remaining checks.",
+  "logs": {
+    "allweeks_2906.txt": "1cdef99753a92dc32dffe17774654c0e78fba3278da07113f6446a5da94f57ed",
+    "validation_2907.txt": "855b7363be16b74082fdc4a620c97de495d7a4a83299efd3ac5f2060377d6385",
+    "validation_2908.txt": "2fa40f16f7dded097f3cfbb054a83afeac0a5163c2f0a6e4a6cae5769157f953"
+  }
+}

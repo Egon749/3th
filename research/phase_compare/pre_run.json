@@ -1,0 +1,15 @@
+{
+  "base_commit": "b9934ebd52b4dbccf597e077af49c6344eaf7396",
+  "patch_sha256": "55a5e01dfbe4d11f7926ecbf49eda1032397d93335f88476841e2604e245720b",
+  "frozen_run": "/home/lemon/LLMworkspace/fdrsf_parameter_evidence_full_comparison_v1_20261202/validation_full",
+  "main_sampling": "all_global",
+  "sensitivity_sampling": "all_leaf",
+  "rho_frozen": true,
+  "phase_reference_date": "04-30",
+  "phase_unit": "days / 30.4375",
+  "bootstrap_reps": 1000,
+  "bootstrap_seed": 20261202,
+  "model_selection": false,
+  "preflight_exposure_and_phase": "passed",
+  "recorded_at_utc": "2026-12-03T07:57:48.113860+00:00"
+}

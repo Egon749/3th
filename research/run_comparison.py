@@ -42,7 +42,8 @@ def light(out):
     savejson(out/'replay_checks.json',dict(status='passed',mode='light',leaf_parameters_recomputed=True,paired_intervals_recomputed=True,company_risk_sets_and_forest_scoring_recomputed=False,reason='Company records/routes retained in private; full mode requires original private inputs'))
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--mode',choices=['full','light'],default='light');ap.add_argument('--v1-root',type=Path);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--workers',type=int,default=3);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--mode',choices=['full','light'],default='light');ap.add_argument('--v1-root',type=Path);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--workers',type=int,default=3)
+    ap.add_argument('--sampling',choices=['first','all_global','all_leaf'],default='first',help='leaf training sample; first = frozen 2026-12-02 design');a=ap.parse_args()
     out=a.output.resolve()
     if out.exists() and any(out.iterdir()):raise SystemExit('Output must be new or empty; existing products are protected')
     out.mkdir(parents=True,exist_ok=True)
@@ -57,15 +58,19 @@ def main():
     from verify import run as verify
     from summarize import run as summarize
     from analyze import run as analyze
-    prepare(a.v1_root,out)
+    prepare(a.v1_root,out,a.sampling)
     with ProcessPoolExecutor(max_workers=a.workers) as pool:list(pool.map(year_run,[(out,y) for y in [2023,2024,2025]]))
     verify(out);summarize(out);analyze(out)
-    try:
-        from report import run as report
-        report(out)
-    except ModuleNotFoundError:pass
+    if a.sampling=='first':
+        try:
+            from report import run as report
+            report(out)
+        except ModuleNotFoundError:pass
+    else:
+        from phase_report import run as phase
+        phase([('run',out)],out/'results/phase')
     changed=[r['path'] for r in json.loads((out/'audit/input_manifest.json').read_text()) if sha(a.v1_root/r['path'])!=r['sha256']]
     assert not changed
-    savejson(out/'audit/full_entrypoint.json',dict(status='passed',mode='full',original_inputs_unchanged=True))
+    savejson(out/'audit/full_entrypoint.json',dict(status='passed',mode='full',original_inputs_unchanged=True,**({} if a.sampling=='first' else {'sampling':a.sampling})))
 
 if __name__=='__main__':main()

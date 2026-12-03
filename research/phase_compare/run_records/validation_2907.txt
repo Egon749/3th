@@ -1,0 +1,17 @@
+ORACLE {'year': 2023, 'intervals': 20348, 'max_rate_difference': 6.161737786669619e-15, 'max_a_difference': np.float64(2.4103433693412057e-09), 'original_solver_sha256': 'ae1baf72a33faae5fcafc5a09fc989449dd54010eb2ba99da6bf71d72cd8a62f'}
+ORACLE {'year': 2024, 'intervals': 21716, 'max_rate_difference': 6.95450641519102e-15, 'max_a_difference': np.float64(3.338892717863473e-09), 'original_solver_sha256': 'ae1baf72a33faae5fcafc5a09fc989449dd54010eb2ba99da6bf71d72cd8a62f'}
+ORACLE {'year': 2025, 'intervals': 20551, 'max_rate_difference': 1.3627987627273797e-14, 'max_a_difference': np.float64(1.7069329616425932e-08), 'original_solver_sha256': 'ae1baf72a33faae5fcafc5a09fc989449dd54010eb2ba99da6bf71d72cd8a62f'}
+Traceback (most recent call last):
+  File "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/audit/validate_allweeks.py", line 127, in <module>
+    run(parser.parse_args().root)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/audit/validate_allweeks.py", line 34, in run
+    oracle(out)
+    ~~~~~~^^^^^
+  File "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/repo/research/code/oracle_check.py", line 22, in run
+    savejson(out/'audit/original_solver_crosscheck.json',dict(status='passed',supplied_archive_sha256=sha(out/'input/FD_RSF_Parameter_Continuous_Readout_20261202.zip'),intervals=sum(r['intervals'] for r in rows),max_rate_difference=max(r['max_rate_difference'] for r in rows),max_a_difference=max(r['max_a_difference'] for r in rows),unchanged_source=True,cache=reference.cache_info()._asdict()))
+                                                                                                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/repo/research/code/core.py", line 26, in sha
+    with open(path,'rb') as f:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/repo/research/allweeks_all_global/input/FD_RSF_Parameter_Continuous_Readout_20261202.zip'

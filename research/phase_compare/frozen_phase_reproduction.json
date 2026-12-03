@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "matched_score_rows": 420,
+  "max_company_IBS_difference": 1.1102230246251565e-16,
+  "private_inputs": "unchanged read-only access"
+}

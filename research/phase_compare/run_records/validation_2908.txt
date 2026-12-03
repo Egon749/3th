@@ -1,0 +1,10 @@
+Independently verified all_global 2023
+Independently verified all_global 2024
+Independently verified all_global 2025
+ORACLE {'year': 2023, 'intervals': 20348, 'max_rate_difference': 6.161737786669619e-15, 'max_a_difference': np.float64(2.4103433693412057e-09), 'original_solver_sha256': 'ae1baf72a33faae5fcafc5a09fc989449dd54010eb2ba99da6bf71d72cd8a62f'}
+ORACLE {'year': 2024, 'intervals': 21716, 'max_rate_difference': 9.992007221626409e-16, 'max_a_difference': np.float64(1.9812721463452476e-09), 'original_solver_sha256': 'ae1baf72a33faae5fcafc5a09fc989449dd54010eb2ba99da6bf71d72cd8a62f'}
+ORACLE {'year': 2025, 'intervals': 20551, 'max_rate_difference': 7.355227538141662e-15, 'max_a_difference': np.float64(1.51902701528428e-09), 'original_solver_sha256': 'ae1baf72a33faae5fcafc5a09fc989449dd54010eb2ba99da6bf71d72cd8a62f'}
+Independently verified all_leaf 2023
+Independently verified all_leaf 2024
+Independently verified all_leaf 2025
+All independent checks passed

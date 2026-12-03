@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "source_files_checked": 67,
+  "changed_input_files": [],
+  "baseline_models_retrained": false,
+  "rho_refitted": false,
+  "company_records_exported": false,
+  "source_patch_sha256": "55a5e01dfbe4d11f7926ecbf49eda1032397d93335f88476841e2604e245720b",
+  "checks": [
+    {
+      "sampling": "all_global",
+      "year": 2023,
+      "leaves": 844,
+      "leaf_week_memberships": 1377110,
+      "evaluation_rows": 2861,
+      "max_weight_error": 0.0,
+      "max_exposure_relative_error": 4.117439279785363e-14,
+      "max_event_relative_error": 3.761490007929654e-15,
+      "max_reconstruction_error": 2.2204460492503127e-15,
+      "max_probability_sum_error": 8.88178419700125e-16,
+      "unchanged_routes_and_support": true,
+      "frozen_baseline_scores_identical": true
+    },
+    {
+      "sampling": "all_global",
+      "year": 2024,
+      "leaves": 907,
+      "leaf_week_memberships": 1569384,
+      "evaluation_rows": 2541,
+      "max_weight_error": 0.0,
+      "max_exposure_relative_error": 6.250019160473536e-14,
+      "max_event_relative_error": 3.0882964694501844e-15,
+      "max_reconstruction_error": 2.1094237467877974e-15,
+      "max_probability_sum_error": 9.992007221626409e-16,
+      "unchanged_routes_and_support": true,
+      "frozen_baseline_scores_identical": true
+    },
+    {
+      "sampling": "all_global",
+      "year": 2025,
+      "leaves": 924,
+      "leaf_week_memberships": 1793107,
+      "evaluation_rows": 3410,
+      "max_weight_error": 0.0,
+      "max_exposure_relative_error": 6.676735735124684e-14,
+      "max_event_relative_error": 3.0054635267500716e-15,
+      "max_reconstruction_error": 1.7763568394002505e-15,
+      "max_probability_sum_error": 1.1102230246251563e-15,
+      "unchanged_routes_and_support": true,
+      "frozen_baseline_scores_identical": true
+    },
+    {
+      "sampling": "all_leaf",
+      "year": 2023,
+      "leaves": 844,
+      "leaf_week_memberships": 1377110,
+      "evaluation_rows": 2861,
+      "max_weight_error": 0.0,
+      "max_exposure_relative_error": 5.15683122002742e-14,
+      "max_event_relative_error": 3.761490007929654e-15,
+      "max_reconstruction_error": 1.5543122344752194e-15,
+      "max_probability_sum_error": 8.88178419700125e-16,
+      "unchanged_routes_and_support": true,
+      "frozen_baseline_scores_identical": true
+    },
+    {
+      "sampling": "all_leaf",
+      "year": 2024,
+      "leaves": 907,
+      "leaf_week_memberships": 1569384,
+      "evaluation_rows": 2541,
+      "max_weight_error": 0.0,
+      "max_exposure_relative_error": 4.7102651680566703e-14,
+      "max_event_relative_error": 6.114498192715767e-15,
+      "max_reconstruction_error": 1.9984014443252818e-15,
+      "max_probability_sum_error": 9.992007221626409e-16,
+      "unchanged_routes_and_support": true,
+      "frozen_baseline_scores_identical": true
+    },
+    {
+      "sampling": "all_leaf",
+      "year": 2025,
+      "leaves": 924,
+      "leaf_week_memberships": 1793107,
+      "evaluation_rows": 3410,
+      "max_weight_error": 0.0,
+      "max_exposure_relative_error": 6.616179046285864e-14,
+      "max_event_relative_error": 4.2374282802808134e-15,
+      "max_reconstruction_error": 2.3314683517128287e-15,
+      "max_probability_sum_error": 1.1102230246251563e-15,
+      "unchanged_routes_and_support": true,
+      "frozen_baseline_scores_identical": true
+    }
+  ],
+  "phase_reproduction": [
+    {
+      "run": "first",
+      "matched_rows": 240,
+      "max_IBS_error": 1.1102230246251565e-16
+    },
+    {
+      "run": "allg",
+      "matched_rows": 240,
+      "max_IBS_error": 1.1102230246251565e-16
+    },
+    {
+      "run": "allleaf",
+      "matched_rows": 240,
+      "max_IBS_error": 1.1102230246251565e-16
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "cohort_source_checks": 5350,
+  "max_exposure_error": 6.137507607856191e-16,
+  "max_reconstruction_error": 2.3314683517128287e-15,
+  "all_methods_same_cohorts": true,
+  "member_copies": 36,
+  "no_training": true
+}

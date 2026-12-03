@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "supplied_archive_sha256": "091176840479946194cb1c4df8bd3391b4a66aba3177f8bc0b71ae19c60565ed",
+  "intervals": 62615,
+  "max_rate_difference": 7.355227538141662e-15,
+  "max_a_difference": 2.4103433693412057e-09,
+  "unchanged_source": true,
+  "cache": {
+    "hits": 628,
+    "misses": 61987,
+    "maxsize": null,
+    "currsize": 61987
+  }
+}
