@@ -1,0 +1,28 @@
+{
+  "scopes": {
+    "all": [
+      2023,
+      2024,
+      2025
+    ],
+    "2024on": [
+      2024,
+      2025
+    ]
+  },
+  "reporting_only": true,
+  "no_pass_fail_decision_for_comparisons": true,
+  "additional_requested_pairs": [
+    "sxM:Evidence_param=exR:Recent",
+    "sxR:Evidence_param=allg:Pooled",
+    "sxR:Evidence_param=exM:Recent"
+  ],
+  "reason": "These three requested combinations are absent from the supplied run_step3.slurm PAIRS array. Supplement via unchanged phase_report.py after all prescribed checks pass; do not refit.",
+  "existing_entrypoint_unchanged": true,
+  "private_data_location": "Lemon",
+  "execution_preparation_notes": [
+    "The oliver-data connector tunnel was unavailable. Authorized local source files were used.",
+    "A local post-clone display command initially ran from the wrapper directory; corrected its read path before any experiment.",
+    "Raw BDT_Trdchg.csv is not regular pandas CSV (parser error). No rows were skipped or repaired. Used the existing reviewed classification ledger and verified all selected source byte-range hashes."
+  ]
+}

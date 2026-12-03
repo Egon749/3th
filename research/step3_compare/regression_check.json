@@ -1,0 +1,112 @@
+{
+  "year": 2024,
+  "fit": {
+    "validation_full": {
+      "reference": "/home/lemon/LLMworkspace/fdrsf_parameter_evidence_full_comparison_v1_20261202/validation_full",
+      "issues": {}
+    },
+    "allweeks_all_global": {
+      "reference": "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/repo/research/allweeks_all_global",
+      "issues": {}
+    },
+    "step2_leaf": {
+      "reference": "/home/lemon/LLMworkspace/fdrsf_step2_20261203/repo/research/step2_leaf",
+      "issues": {}
+    },
+    "step2_shift": {
+      "reference": "/home/lemon/LLMworkspace/fdrsf_step2_20261203/repo/research/step2_shift",
+      "issues": {}
+    },
+    "step2_season": {
+      "reference": "/home/lemon/LLMworkspace/fdrsf_step2_20261203/repo/research/step2_season",
+      "issues": {}
+    }
+  },
+  "scores": {
+    "step2_leaf": {
+      "methods": [
+        "Recent",
+        "Pooled",
+        "Fixed",
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    },
+    "step2_shift": {
+      "methods": [
+        "Recent",
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    },
+    "step2_season": {
+      "methods": [
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    },
+    "step3_exact_both": {
+      "methods": [
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    },
+    "step3_exact_recovery": {
+      "methods": [
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    },
+    "step3_exact_mix": {
+      "methods": [
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    },
+    "step3_shift_exact_mix": {
+      "methods": [
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    },
+    "step3_shift_exact_recovery": {
+      "methods": [
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    },
+    "step3_typed": {
+      "methods": [
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    },
+    "step3_shift_typed": {
+      "methods": [
+        "B-grid",
+        "B-native",
+        "V1_Evidence"
+      ],
+      "differences": []
+    }
+  },
+  "status": "passed"
+}

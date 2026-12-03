@@ -1,0 +1,59 @@
+{
+  "status": "available_verified",
+  "typed_runs_enabled": true,
+  "source_ledger": "landmark_1m_v1/input/causes443.csv",
+  "raw_source": "BDT_Trdchg.csv",
+  "source_ledger_sha256": "fea74ca5b3fa79d2fded4a6425ce3867be53ed0cffd22992c0b5ca6282e66ccd",
+  "raw_source_sha256": "ae047d594875e1caba08564f87ff89b95f4800e97c502b7f8decb3934e8e620d",
+  "output_sha256": "51825790403da8783095a28d076ec60572f758dc478a0e5720d108b896bb886f",
+  "classification_field": "model_cause",
+  "additional_fields": [
+    "unknown_reason",
+    "evidence_date",
+    "classification_source",
+    "announcement_excerpt",
+    "raw_source_location",
+    "raw_source_sha256"
+  ],
+  "mapping": {
+    "交易类退市": "trading",
+    "other_or_unresolved": "other"
+  },
+  "definition": "Trading-type forced delisting: price/market-cap/volume/shareholder-count; all other causes or unresolved cases map to other.",
+  "coverage_companies": 68,
+  "missing_classifications": 0,
+  "matched_raw_excerpt_hashes": 68,
+  "cutoff_check": "Every matched evidence_date precedes each applicable deployment cutoff; training annual_event=1 only.",
+  "independent_company_counts": [
+    {
+      "deployment_year": "union",
+      "companies": 68,
+      "trading": 31,
+      "other": 37,
+      "unknown_mapped_other": 2
+    },
+    {
+      "deployment_year": "2023",
+      "companies": 28,
+      "trading": 7,
+      "other": 21,
+      "unknown_mapped_other": 2
+    },
+    {
+      "deployment_year": "2024",
+      "companies": 43,
+      "trading": 13,
+      "other": 30,
+      "unknown_mapped_other": 2
+    },
+    {
+      "deployment_year": "2025",
+      "companies": 68,
+      "trading": 31,
+      "other": 37,
+      "unknown_mapped_other": 2
+    }
+  ],
+  "limitations": "Reuses the existing reviewed source ledger and verifies saved raw excerpt bytes; original web pages were not all retrieved again. Two unresolved cases map to other by the requested rule.",
+  "private_files_retained_on": "Lemon"
+}

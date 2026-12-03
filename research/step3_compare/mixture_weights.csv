@@ -1,0 +1,7 @@
+variant,year,window_start,window_end,mix_weight,window_delistings_weighted,note
+exact_mix,2023,2020-01-01,2022-12-31,1,18.552278368227665,profile likelihood
+exact_mix,2024,2021-01-01,2023-12-31,1,25.80549139833926,profile likelihood
+exact_mix,2025,2022-01-01,2024-12-31,1,40.713622308451868,profile likelihood
+shift_exact_mix,2023,2020-01-01,2022-12-31,1,18.552278368227665,profile likelihood
+shift_exact_mix,2024,2021-01-01,2023-12-31,1,25.80549139833926,profile likelihood
+shift_exact_mix,2025,2022-01-01,2024-12-31,1,40.713622308451868,profile likelihood

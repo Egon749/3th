@@ -16,3 +16,8 @@ research/step2_leaf/
 research/step2_shift/
 research/step2_season/
 research/step2_regression/*/
+research/step3_exact_*/
+research/step3_shift_*/
+research/step3_typed/
+research/step3_regression/*/
+**/delisting_types*.csv

@@ -1,0 +1,9 @@
+{
+  "sha256": "51825790403da8783095a28d076ec60572f758dc478a0e5720d108b896bb886f",
+  "companies": 68,
+  "counts": {
+    "other": 37,
+    "trading": 31
+  },
+  "rule": "'trading' = trading-type forced delisting; any other value = other"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "file": "step3_s3_exact_both_2918.txt",
+    "bytes": 8721,
+    "sha256": "72f7a2b4527b66f5d63c3acabf2badcd9794e0dbb134596b6cccc162f7e7d94b"
+  },
+  {
+    "file": "step3_s3_exact_recovery_2919.txt",
+    "bytes": 8720,
+    "sha256": "f5fd5040d08f0d67c179e92a47e3b2d04f8a7c322d66c755da8ac6ceac194222"
+  },
+  {
+    "file": "step3_s3_exact_mix_2920.txt",
+    "bytes": 8720,
+    "sha256": "96a5912cf40249a8cdb96ff8b05c34a41f153d053a69b40e4d0f6ab479258cac"
+  },
+  {
+    "file": "step3_s3_shift_exact_mix_2921.txt",
+    "bytes": 8732,
+    "sha256": "237d4f01360e51600eaba3dc25f77eb6e3ed079943eceba3219e3be338457b44"
+  },
+  {
+    "file": "step3_s3_shift_exact_recovery_2922.txt",
+    "bytes": 8740,
+    "sha256": "6a27c922790c2609d18ecea758e4ce695d2750b634caecd2123365088c141609"
+  },
+  {
+    "file": "step3_s3_typed_2923.txt",
+    "bytes": 8719,
+    "sha256": "b1bdcac1dd0a15c8bf8b19ce97a02cdcfae4263293c783b599f6413e4083dc35"
+  },
+  {
+    "file": "step3_s3_shift_typed_2924.txt",
+    "bytes": 8731,
+    "sha256": "37542ce187c44975713202925f24c8b4d2125d390220435a87e89357a1af1a47"
+  },
+  {
+    "file": "step3_s3_compare_2925.txt",
+    "bytes": 1546,
+    "sha256": "56554c581903a7dbbcdb4050cc0bc91ea4cdd824c75524fce193a61565a173ed"
+  }
+]

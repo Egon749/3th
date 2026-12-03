@@ -7,6 +7,17 @@ from frozen_scoring import losses,primitive
 
 def native_integrals(model,method,W,stops,q,phases=None):
     n=W.shape[0];z,w=leggauss(q);I=np.zeros((n,len(stops),3));I2=np.zeros_like(I)
+    if str(model.get('season_phase',''))=='doy':
+        # Day-of-year seasonal models: landmark phase outer, blocks of intervals inner (same quadrature).
+        for m in np.unique(phases):
+            idx=np.flatnonzero(phases==m);Wm=W[idx];used=np.unique(Wm.indices);sub=submodel(model,used);Wm=Wm[:,used]
+            for start in range(0,len(stops)-1,256):
+                end=min(start+256,len(stops)-1);a=stops[start:end];b=stops[start+1:end+1]
+                x=((a+b)[:,None]/2+(b-a)[:,None]/2*z).ravel();leaf=leaf_predict(sub,method,x,int(m))
+                p=(Wm@leaf.reshape(len(leaf),-1)).reshape(len(idx),end-start,q,3)
+                val=np.einsum('nbqk,q,b->nbk',p,w,(b-a)/2);val2=np.einsum('nbqk,nbqk,q,b->nbk',p,p,w,(b-a)/2)
+                I[idx,start+1:end+1]=I[idx,start,None]+np.cumsum(val,axis=1);I2[idx,start+1:end+1]=I2[idx,start,None]+np.cumsum(val2,axis=1)
+        return I,I2
     for start in range(0,len(stops)-1,24):
         end=min(start+24,len(stops)-1);a=stops[start:end];b=stops[start+1:end+1]
         x=((a+b)[:,None]/2+(b-a)[:,None]/2*z).ravel()
@@ -22,7 +33,7 @@ def run(out,year,method):
     d=pd.read_parquet(v/f'baseline/data/{year}_test_rows.parquet')
     rt=loadnp(out/f'private/routes_{year}.npz');assert np.array_equal(d.row_id,rt['row_ids']) and np.array_equal(d.code,rt['company_ids'])
     model=loadnp(out/f'private/model_{year}.npz');W=routing_matrix(rt['routes'],len(model['tau']))
-    phases=landmark_phase(d.landmark) if 'season' in model else None  # seasonal models: landmark month
+    phases=season_phase(model,d.landmark)  # seasonal models: landmark month (step 2) or day of year (step 3)
     tm=d.annual_time.to_numpy(float);event=d.annual_event.to_numpy(int);obs=pd.to_datetime(d.landmark)+pd.Timedelta(hours=15)
     end=pd.to_datetime(d.administrative_cutoff)+pd.Timedelta(hours=23,minutes=59,seconds=59)
     hs={m:((pd.to_datetime(d.landmark)+pd.DateOffset(months=m))-pd.to_datetime(d.landmark)).dt.days.to_numpy(float) for m in cfg['months']}
@@ -89,9 +100,12 @@ def run(out,year,method):
             summary.append(dict(year=year,months=hi,window=f'{lo}_{hi}',method=method,metric='IBS',state=state,value=float(cc.mean()) if len(cc) else np.nan,companies=len(cc),weeks=int(mask.sum())))
     # Curves on the fixed 18-calendar-month mature set, plot time as fraction of each row's natural horizon.
     mask=eligible[18];h=hs[18];ii=np.flatnonzero(mask);codes=d.code.to_numpy()[mask]
+    doy_model=method in METHODS and str(model.get('season_phase',''))=='doy'
+    if doy_model:allt=np.unique(np.concatenate([f*h for f in np.linspace(0,1,37)]));ppall=row_predict(model,method,W,allt,phases)  # one pass over phases
     for fraction in np.linspace(0,1,37):
         tt=fraction*h;unique=np.unique(tt)
-        if method in METHODS:pp=row_predict(model,method,W,unique,phases)
+        if doy_model:pp=ppall[:,np.searchsorted(allt,unique)]
+        elif method in METHODS:pp=row_predict(model,method,W,unique,phases)
         else:leaf=step(pack['leaf_point'],pack['grid'],unique);pp=(W@leaf.reshape(len(leaf),-1)).reshape(len(d),len(unique),3)
         pp=pp[np.arange(len(d)),np.searchsorted(unique,tt)]
         yy=np.eye(3)[np.where((event>0)&(tm<=tt),event,0)]

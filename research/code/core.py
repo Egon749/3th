@@ -119,6 +119,7 @@ def leaf_predict(model,method,times,phase=None):
     if 'season' in model:
         if phase is None:raise ValueError('Seasonal model: landmark phase required')
         rates=rates*model['season'][int(phase)][None]
+    if rates.shape[-1]==3:rates=np.stack([rates[...,0]+rates[...,2],rates[...,1]],-1)  # D_other+D_trade, R
     tau=model['tau'];fallback=model['fallback'];edges=model['edges'];left=np.r_[0.,edges[:-1]]
     dt=np.clip(tau[:,None]-left[None,:],0,30)
     total=rates.sum(-1);surv=np.exp(-total*dt)
@@ -161,9 +162,13 @@ def row_predict(model,method,W,times,phases=None):
     times=np.asarray(times,float);n,N=W.shape
     if 'season' not in model or method not in METHODS:
         l=leaf_predict(model,method,times);return (W@l.reshape(len(l),-1)).reshape(n,len(times),3)
-    out=np.empty((n,len(times),3))
+    out=np.empty((n,len(times),3));doy=str(model.get('season_phase',''))=='doy'
     for m in np.unique(phases):
-        idx=np.flatnonzero(phases==m);l=leaf_predict(model,method,times,int(m))
+        idx=np.flatnonzero(phases==m)
+        if doy:  # day-of-year models: only the leaves these rows reach
+            Wm=W[idx];used=np.unique(Wm.indices);l=leaf_predict(submodel(model,used),method,times,int(m))
+            out[idx]=(Wm[:,used]@l.reshape(len(used),-1)).reshape(len(idx),len(times),3);continue
+        l=leaf_predict(model,method,times,int(m))
         out[idx]=(W[idx]@l.reshape(N,-1)).reshape(len(idx),len(times),3)
     return out
 
@@ -215,12 +220,12 @@ def continuous_vec(Eo,do,En,dn,r,check_scan=False):
     for E_,d_ in [(Eo,do),(En,dn)]:
         if np.any(E_<0) or np.any((E_==0)&(d_>0)):raise ValueError('Invalid exposure/events')
         assert (E_>0).all() or (E_==0).all(),'cause-specific exposures must share their zero pattern'
-    if Eo.sum()+En.sum()==0:return dict(lam=np.full(2,np.nan),a=np.nan,J=np.nan,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='unidentified')
+    if Eo.sum()+En.sum()==0:return dict(lam=np.full(len(do),np.nan),a=np.nan,J=np.nan,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='unidentified')
     if En.sum()==0:return dict(lam=do/Eo,a=r,J=0.,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='old_only')
     if Eo.sum()==0 or r==0:return dict(lam=dn/En,a=r,J=0.,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='recent_only')
     if r==1:
         lp=(do+dn)/(Eo+En);return dict(lam=lp,a=1.,J=logR_vec(lp,Eo,do)+logR_vec(lp,En,dn),roots=0,critical=0,self_error=0.,scan_gap=0.,kind='pooled')
-    if (do+dn).sum()==0:return dict(lam=np.zeros(2),a=r,J=0.,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='zero_events')
+    if (do+dn).sum()==0:return dict(lam=np.zeros(len(do)),a=r,J=0.,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='zero_events')
     def lam(a):return (dn+a*do)/(En+a*Eo)
     def objective(a):return interval_objective(lam(a),Eo,do,En,dn,r)
     def hp(a):return logR_vec(lam(a),Eo,do)-logit(a)+logit(r)
@@ -311,3 +316,117 @@ def common_rate_ratio(do,Eo,dn,En):
     if dn.sum()==0 or do.sum()==0:return np.nan
     f=lambda z:dn.sum()-((do+dn)*np.exp(z)*En/(np.exp(z)*En+Eo)).sum()
     return float(np.exp(brentq(f,-30,30,xtol=1e-14)))
+
+
+# ---------------------------------------------------------------------------------------------
+# Step 3: exact calendar season. Profiles live on 24 half-month calendar bins (1-15, 16-end of each month).
+# A row with landmark day-of-year p has hazard theta_k(h) * profile_k(bin(p+u)) at time u since landmark;
+# exposures are integrated exactly by day, and each 30-day interval uses the exact average over its own
+# calendar days (cumulative hazard exact at every interval edge). Phase = landmark day of year (0-364).
+
+def halfmonth_of_doy():
+    d=pd.date_range('2001-01-01','2001-12-31');return (2*(d.month-1)+(d.day>15)).to_numpy()
+
+def landmark_doy(dates):
+    """Day of year 0-364 of the landmark (Asia/Shanghai local date); 29 February counts as 28 February."""
+    t=pd.to_datetime(pd.Series(dates))
+    if getattr(t.dt,'tz',None) is not None:t=t.dt.tz_convert('Asia/Shanghai')
+    day=t.dt.day.where(~((t.dt.month==2)&(t.dt.day==29)),28)
+    return (pd.to_datetime(dict(year=np.full(len(t),2001),month=t.dt.month,day=day)).dt.dayofyear-1).to_numpy(np.int64)
+
+def season_phase(model,landmarks):
+    """Phase index a seasonal model expects for each landmark; None for non-seasonal models."""
+    if 'season' not in model:return None
+    return landmark_doy(landmarks) if str(model.get('season_phase','month'))=='doy' else landmark_phase(landmarks)
+
+def calendar_integrals(profiles,days):
+    """V[k,p,d] = profile_k(half-month of day p+d); Q[k,p,x] = exact integral over [0,x] at integer x."""
+    hb=halfmonth_of_doy();idx=(np.arange(365)[:,None]+np.arange(days)[None,:])%365
+    V=np.asarray(profiles,float)[:,hb[idx]]
+    Q=np.concatenate([np.zeros(V.shape[:2]+(1,)),np.cumsum(V,axis=-1)],axis=-1)
+    return Q,V
+
+def integral_at(Q,V,p,x):
+    """Exact profile integral over [0,x] days from landmark phase p; p and x broadcast; returns (...,K)."""
+    ix=np.minimum(np.floor(x).astype(np.int64),V.shape[-1]-1);fr=x-ix
+    return np.moveaxis(Q[:,p,ix]+fr*V[:,p,ix],0,-1)
+
+def submodel(model,leaves):
+    """Model restricted to the given leaves (prediction arrays only), for routed subsets of rows."""
+    sub={k:model[k] for k in ('edges','season','season_phase') if k in model}
+    sub.update(rates=model['rates'][:,leaves],tau=model['tau'][leaves],fallback=model['fallback'][leaves],reference=model['reference'][leaves]);return sub
+
+def season_table(Q,edges):
+    """g[p,h,k]: exact average of profile_k over the calendar days of interval h for landmark phase p."""
+    e=np.asarray(edges,float).astype(np.int64);return np.moveaxis((Q[:,:,e]-Q[:,:,e-30])/30.,0,-1)
+
+def effective_exposure(tt,w,p,edges,tau,Q,V):
+    """Sum_i w_i * integral of profile_k over interval h intersected with [0,min(t_i,tau)] -> (H,K)."""
+    left=np.asarray(edges,float)-30;right=np.maximum(np.minimum(edges,tau),left)
+    if len(tt)==0:return np.zeros((len(left),Q.shape[0]))
+    x=np.clip(np.asarray(tt,float)[:,None],left[None,:],right[None,:]);P=np.broadcast_to(np.asarray(p)[:,None],x.shape)
+    val=integral_at(Q,V,P,x)-integral_at(Q,V,P,np.broadcast_to(left[None,:],x.shape))
+    return np.einsum('i,ihk->hk',np.asarray(w,float),val)
+
+def halfmonth_tables(times,causes,weights,phases,edges,K):
+    """Exposure E[h,b] and events D[h,b,k] by 30-day interval h and calendar half-month b (exact by day)."""
+    t=np.asarray(times,float);c=np.asarray(causes,int);w=np.asarray(weights,float);ph=np.asarray(phases,int)
+    edges=np.asarray(edges,float);H=len(edges);days=int(edges[-1]);hb=halfmonth_of_doy();left=edges-30
+    E=np.zeros((H,24));D=np.zeros((H,24,K))
+    for p in np.unique(ph):
+        r=np.flatnonzero(ph==p);seq=hb[(p+np.arange(days))%365]
+        C=np.zeros((days+1,24));C[1:]=np.cumsum(np.eye(24)[seq],axis=0)
+        x=np.clip(t[r][:,None],left[None,:],edges[None,:]);ix=np.minimum(np.floor(x).astype(np.int64),days-1);fr=x-ix
+        at=lambda ix,fr:C[ix]+fr[...,None]*np.eye(24)[seq[ix]]
+        lx=left.astype(np.int64);val=at(ix,fr)-C[lx][None]
+        E+=np.einsum('i,ihb->hb',w[r],val)
+    hix=np.ceil(t/30).astype(int)-1;ok=(c>0)&(hix<H)
+    b=hb[(ph[ok]+np.floor(t[ok]).astype(np.int64))%365];np.add.at(D,(hix[ok],b,c[ok]-1),w[ok])
+    return E,D
+
+def ipf_profile(E,D,iters=5000,tol=1e-13):
+    """Poisson lambda(h,b)=alpha(h)*s(b) by alternating exact updates; s has exposure-weighted mean 1."""
+    H,B=E.shape;s=np.ones(B);alpha=np.zeros(H);total=E.sum()
+    if D.sum()==0:return alpha,s
+    for it in range(iters):
+        den=E@s;alpha=np.divide(D.sum(1),den,out=np.zeros(H),where=den>0)
+        den=alpha@E;new=np.divide(D.sum(0),den,out=np.ones(B),where=den>0)
+        sc=(E*new[None]).sum()/total;new/=sc;alpha*=sc
+        done=np.max(np.abs(new-s))<tol;s=new
+        if done:break
+    return alpha,s
+
+def mixture_weight(s,E,D):
+    """Profile-likelihood weight w in [0,1] of the seasonal part: m_w(b)=(1-w)+w*s(b), alpha(h) profiled out."""
+    if D.sum()==0:return 1.,'no events in window; seasonal part kept'
+    Dh=D.sum(1);Db=D
+    def nll(w):
+        m=(1-w)+w*s;den=E@m
+        if np.any((den<=0)&(Dh>0)) or np.any((m<=0)&(Db.sum(0)>0)):return np.inf
+        return -(np.sum(Db*np.log(np.where(Db>0,m[None,:],1.)))-np.sum(Dh*np.log(np.where(Dh>0,den,1.))))
+    grid=np.linspace(0,1,1001);vals=np.array([nll(v) for v in grid]);i=int(np.argmin(vals))
+    from scipy.optimize import minimize_scalar
+    lo,hi=grid[max(i-1,0)],grid[min(i+1,1000)]
+    if hi>lo:
+        f=minimize_scalar(nll,bounds=(lo,hi),method='bounded',options=dict(xatol=1e-10))
+        if f.fun<=vals[i]:return float(f.x),'profile likelihood'
+    return float(grid[i]),'profile likelihood'
+
+SEASON_CAUSES=['both','recovery','recovery_mix','typed']
+
+def exact_profiles(times,causes,weights,phases,edges,mode,window,floor=0.01):
+    """Calendar profiles (K x 24) for the exact season. causes: 0 none, 1 D (or D_other), 2 R, 3 D_trade.
+    both: D and R seasonal; recovery: R seasonal, D flat; recovery_mix: R seasonal, D=(1-w)+w*s_D with w from
+    the landmark window (pre-specified: last 3 calendar years before the deployment year); typed: D_other and R
+    seasonal, D_trade flat. Seasonal profiles are floored at `floor` after normalisation."""
+    K=3 if mode=='typed' else 2;E,D=halfmonth_tables(times,causes,weights,phases,edges,K)
+    seasonal=[ipf_profile(E,D[:,:,k])[1] for k in range(K)];seasonal=[np.maximum(x,floor) for x in seasonal]
+    info=dict(mode=mode,floor=floor)
+    if mode=='both':prof=[seasonal[0],seasonal[1]]
+    elif mode=='recovery':prof=[np.ones(24),seasonal[1]]
+    elif mode=='recovery_mix':
+        Ew,Dw=halfmonth_tables(np.asarray(times)[window],np.asarray(causes)[window],np.asarray(weights)[window],np.asarray(phases)[window],edges,K)
+        wgt,how=mixture_weight(seasonal[0],Ew,Dw[:,:,0]);prof=[(1-wgt)+wgt*seasonal[0],seasonal[1]];info.update(mix_weight=wgt,mix_note=how,window_delistings=float(Dw[:,:,0].sum()))
+    elif mode=='typed':prof=[seasonal[0],seasonal[1],np.ones(24)]
+    else:raise ValueError(mode)
+    return np.array(prof),info

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-12-03T15:23:50.368483+00:00",
+  "files_compared": 733,
+  "total_bytes": 23087204,
+  "all_source_and_delivery_sha256_equal": true,
+  "ordered_file_index_sha256": "e5d7eb3a34581e1985d35b2848e45abd5f33c2d85924ccd80971a13f56e28ab9",
+  "private_files_transferred": false,
+  "scope": "Step 3 aggregate results, audits, reports, figures and execution helpers; excludes this receipt and the subsequent publication manifest and scope-check records."
+}

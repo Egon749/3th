@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "mode": "full",
+  "original_inputs_unchanged": true,
+  "sampling": "all_global",
+  "season": "exact",
+  "season_causes": "recovery_mix"
+}

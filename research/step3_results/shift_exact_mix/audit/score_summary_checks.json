@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "baseline_score_max_error": 2.220446049250313e-16,
+  "shared_eligibility": true,
+  "total_evaluation_weeks": 8812,
+  "original_scoring_members_absent": true,
+  "bootstrap_reps": 1000,
+  "fixed_models": true,
+  "company_equal_cross_year": true
+}

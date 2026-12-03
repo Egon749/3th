@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "source_files": 67,
+  "protected_files": 1843,
+  "changed_files": [],
+  "no_forest_training": true,
+  "no_rho_search": true,
+  "generated_type_input": {
+    "status": "passed",
+    "expected_sha256": "51825790403da8783095a28d076ec60572f758dc478a0e5720d108b896bb886f",
+    "actual_sha256": "51825790403da8783095a28d076ec60572f758dc478a0e5720d108b896bb886f"
+  }
+}

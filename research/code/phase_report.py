@@ -54,11 +54,11 @@ def table(df,index=True):
     try:return df.to_markdown(index=index)
     except ImportError:return '```\n'+df.to_string(index=index)+'\n```'
 
-def run(runs,output,reference='B-grid',reps=1000,seed=20261202,deadline=(4,30),compare=()):
+def run(runs,output,reference='B-grid',reps=1000,seed=20261202,deadline=(4,30),compare=(),years=None):
     output=Path(output)
     if output.exists() and any(output.iterdir()):raise SystemExit('Output must be new or empty; existing products are protected')
     output.mkdir(parents=True,exist_ok=True)
-    cfg=json.loads((Path(runs[0][1])/'config/protocol.json').read_text());years=cfg['years']
+    cfg=json.loads((Path(runs[0][1])/'config/protocol.json').read_text());all_years=cfg['years'];years=all_years if years is None else [int(y) for y in years];assert set(years)<=set(all_years),years
     data=load(runs,years)
     ph=phase_months(data.landmark,*deadline);data['phase_months']=ph
     data['phase']=pd.cut(ph,[-1e-9,3,6,9,12.5],labels=PHASES,right=False).astype(str)
@@ -102,23 +102,24 @@ def run(runs,output,reference='B-grid',reps=1000,seed=20261202,deadline=(4,30),c
     # Week counts by phase show which phases each horizon's mature set actually contains.
     mix=data[data.phase!='all'].groupby(['year','months','phase']).row_id.nunique().unstack('phase').reindex(columns=PHASES).fillna(0).astype(int)
     mix.reset_index().to_csv(output/'phase_mix.csv',index=False)
-    md=['# 按年报相位分层的评分','',f'参照方法：{reference}。相位 = landmark 到下一个 4 月 30 日的月数。公司等权 = 公司内先平均周、再公司等权。','',
+    scope='全部年度' if years==all_years else '、'.join(map(str,years))+' 年'
+    md=['# 按年报相位分层的评分','',f'参照方法：{reference}。'+('' if years==all_years else f'评价年份：{"、".join(map(str,years))}。')+'相位 = landmark 到下一个 4 月 30 日的月数。公司等权 = 公司内先平均周、再公司等权。','',
         '## 各期限成熟样本的相位构成（周数）','',table(mix.reset_index(),index=False),'']
     for mo in sorted(scores.months.unique()):
         t=scores[(scores.year=='all')&(scores.months==mo)&(scores.state=='joint')].pivot(index='method',columns='phase',values='company').reindex(columns=[*PHASES,'all'])
-        md+=[f'## {mo} 个月联合 IBS（全部年度合并，公司等权）','',table(t.round(4)),'']
+        md+=[f'## {mo} 个月联合 IBS（{scope}合并，公司等权）','',table(t.round(4)),'']
         r=pairs[(pairs.year=='all')&(pairs.months==mo)&(pairs.state=='joint')].pivot(index='method',columns='phase',values='relative').reindex(columns=[*PHASES,'all'])
         md+=[f'## {mo} 个月联合 IBS 相对 {reference} 的变化（负值为改善）','',table((100*r).round(1).astype(str)+'%'),'']
         for s in ['D','R']:
             o=cal[(cal.year=='all')&(cal.months==mo)&(cal.state==s)].pivot(index='method',columns='phase',values='O_over_E_company').reindex(columns=[*PHASES,'all'])
-            md+=[f'## {mo} 个月{"退市" if s=="D" else "恢复"} O/E（全部年度合并，公司等权）','',table(o.round(2)),'']
+            md+=[f'## {mo} 个月{"退市" if s=="D" else "恢复"} O/E（{scope}合并，公司等权）','',table(o.round(2)),'']
     if compare:
         cp=pd.DataFrame(cpairs);csv(output/'phase_compare_pairs.csv',cpairs)
         t=cp[(cp.year=='all')&(cp.phase=='all')&(cp.state=='joint')].copy();t['pair']=t.method+' − '+t.reference
         t=t[['months','pair','difference','relative','CI_low','CI_high','companies']];t['relative']=(100*t.relative).round(2).astype(str)+'%'
-        md=md[:4]+['## 预先指定的配对比较（全部年度、全部相位，联合 IBS，负值为前者更好）','',table(t.round(6),index=False),'']+md[4:]
+        md=md[:4]+[f'## 预先指定的配对比较（{scope}、全部相位，联合 IBS，负值为前者更好）','',table(t.round(6),index=False),'']+md[4:]
     (output/'phase_summary.md').write_text('\n'.join(md)+'\n')
-    savejson(output/'phase_report.json',dict(status='passed',runs=[[l,str(Path(p).resolve())] for l,p in runs],reference=reference,bootstrap_reps=reps,bootstrap_seed=seed,**({'compare':[list(c) for c in compare]} if compare else {}),deadline=f'{deadline[0]:02d}-{deadline[1]:02d}',phase_bins_months=PHASES,methods=methods,weeks=int(len(data[data.phase=='all']))))
+    savejson(output/'phase_report.json',dict(status='passed',runs=[[l,str(Path(p).resolve())] for l,p in runs],reference=reference,bootstrap_reps=reps,bootstrap_seed=seed,**({} if years==all_years else {'years':years}),**({'compare':[list(c) for c in compare]} if compare else {}),deadline=f'{deadline[0]:02d}-{deadline[1]:02d}',phase_bins_months=PHASES,methods=methods,weeks=int(len(data[data.phase=='all']))))
     print('Phase report written to',output,flush=True)
 
 if __name__=='__main__':
@@ -126,8 +127,9 @@ if __name__=='__main__':
     ap.add_argument('--run',action='append',required=True,help='label=path to a completed full-run output directory; repeatable')
     ap.add_argument('--output',type=Path,required=True);ap.add_argument('--reference',default='B-grid')
     ap.add_argument('--reps',type=int,default=1000);ap.add_argument('--seed',type=int,default=20261202)
+    ap.add_argument('--years',type=int,nargs='+',default=None,help='evaluation years to include (default: all years of the first run)')
     ap.add_argument('--compare',action='append',default=[],help='method=reference paired contrast, e.g. leaf:Evidence_param=allg:Recent; repeatable')
     a=ap.parse_args();runs=[tuple(x.split('=',1)) for x in a.run]
     assert all(len(r)==2 for r in runs),'--run must be label=path'
     compare=[tuple(x.split('=',1)) for x in a.compare];assert all(len(c)==2 for c in compare),'--compare must be method=reference'
-    run(runs,a.output,a.reference,a.reps,a.seed,compare=compare)
+    run(runs,a.output,a.reference,a.reps,a.seed,compare=compare,years=a.years)

@@ -1,0 +1,12 @@
+{
+  "phase": "delivery_review",
+  "error": "Failed to create unified exec process: exec-server transport disconnected",
+  "reattachment_check_utc": "2026-12-03T15:19:51+00:00",
+  "action": "reattached same Oliver environment; read-only report inspection resumed",
+  "all_slurm_jobs_already_completed": true,
+  "all_postprocessing_already_completed": true,
+  "experiment_rerun": false,
+  "numerical_code_changed": false,
+  "report_sha256_before_note": "2cfad839f5fe1d619cae5a5fddcb29ab89b532a1402b5dffb9585cef6624ef7e",
+  "report_sha256_after_note": "9d1259e811c9a7d4a9578ff134ed29d0af7268e53819a98c1a48d098c1480ba4"
+}

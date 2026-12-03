@@ -1,0 +1,20 @@
+{
+  "host": "lemon",
+  "platform": "Linux-7.0.0-29-generic-x86_64-with-glibc2.43",
+  "python": "3.13.13",
+  "python_executable": "/home/lemon/miniforge3/bin/python",
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "pyarrow": "25.0.1",
+    "matplotlib": "3.11.2"
+  },
+  "slurm": "slurm 25.11.7",
+  "experiment_threads": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1
+  },
+  "slurm_requested_cpus": 3,
+  "slurm_requested_memory": "16G"
+}

@@ -18,7 +18,26 @@ SAMPLINGS=['first','all_global','all_leaf']
 #                         all leaves and intervals; Pooled/Fixed borrow the shifted old data too; leaf evidence
 #   season calendar     : hazard = leaf rate(h) x global calendar-month factor of the interval (core.seasonal_profile);
 #                         all four methods use the seasonal effective exposures; interval evidence
-EVIDENCE=['interval','leaf','shift_leaf'];SEASONS=['none','calendar']
+# Step 3 variants:
+#   season exact        : half-month calendar profiles with exact day-level exposure and day-of-year landmark
+#                         phase (core.exact_profiles); --season-causes picks which causes are seasonal:
+#                         both, recovery (D flat), recovery_mix (D = flat + seasonal, weight from the last 3
+#                         years' landmarks), typed (needs delisting types: D_other and R seasonal, D_trade flat;
+#                         three internal causes, summed back to D for prediction).
+#   shift ratios        : one per internal cause; a cause with no events in either source keeps ratio 1.
+EVIDENCE=['interval','leaf','shift_leaf'];SEASONS=['none','calendar','exact']
+
+def exposure_k(tt,jj,w,edges,tau,K):
+    """exposure() for K internal causes coded 1..K."""
+    H=len(edges);E=np.zeros(H);d=np.zeros((H,K));n=np.zeros(H)
+    for h,b in enumerate(edges):
+        a=b-30;b=min(b,tau)
+        if b<=a:continue
+        inside=(tt>a)&(tt<=b)
+        E[h]=(w*np.maximum(0,np.minimum(tt,b)-a)).sum()
+        d[h]=[(w*(inside&(jj==k))).sum() for k in range(1,K+1)]
+        n[h]=(w*(tt>a)).sum()
+    return E,d,n
 
 def phase_exposure(tt,w,ph,edges,tau):
     """Weighted exposure per interval and landmark phase (H x 12), same truncation at tau as exposure()."""
@@ -42,6 +61,8 @@ def run(out,year):
     out=Path(out);v=out/'private/input_v1';cfg=json.loads((out/'config/protocol.json').read_text());r=cfg['rho'][str(year)]
     sampling=cfg.get('sampling','first');assert sampling in SAMPLINGS,sampling
     evidence=cfg.get('evidence','interval');season=cfg.get('season','none');assert evidence in EVIDENCE and season in SEASONS
+    causes_mode=cfg.get('season_causes','both');assert causes_mode in SEASON_CAUSES and (season=='exact' or causes_mode=='both')
+    typed=causes_mode=='typed';K=3 if typed else 2
     variant=evidence!='interval' or season!='none';assert not (variant and sampling=='first'),'step 2 variants need all_* sampling'
     rows=pd.read_parquet(v/f'baseline/data/{year}_train_rows.parquet',columns=['row_id','code','entry_year','observed_at','annual_event','annual_time','label_cutoff'])
     X=loadnp(v/f'baseline/data/{year}_train.npz')['X_B'];Xt=loadnp(v/f'baseline/data/{year}_test.npz')['X_B']
@@ -51,10 +72,23 @@ def run(out,year):
     assert np.all(rows.annual_time.to_numpy()<=cap+1e-8)
     assert np.all(rows.annual_time[rows.annual_event>0].to_numpy()<cap[rows.annual_event>0])
     weeks_per_company=rows.groupby('code').size()
-    rates=np.zeros((4,N,H,2));tau=np.zeros(N);fallback=np.zeros(N,bool);reason=np.zeros(N,np.int8)
+    rates=np.zeros((4,N,H,K));tau=np.zeros(N);fallback=np.zeros(N,bool);reason=np.zeros(N,np.int8)
     count=int if sampling=='first' else float
-    E=np.zeros((N,H,2));d=np.zeros((N,H,2,2),count);nstart=np.zeros((N,H,2),count);scale=np.ones(N)
+    E=np.zeros((N,H,2));d=np.zeros((N,H,2,K),count);nstart=np.zeros((N,H,2),count);scale=np.ones(N)
     aa=np.full((N,H),np.nan);cohorts=[];checks=[];ident=[];solver=[];offset=0;route_parts=[];train_parts=[]
+    # Internal cause code per training week: 1 D (D_other if typed), 2 R, 3 D_trade.
+    cause_rows=rows.annual_event.to_numpy().astype(int).copy();type_counts={}
+    if typed:
+        types=pd.read_csv(out/'private/delisting_types.csv',dtype=str);assert types.code.is_unique
+        kind=rows.code.map(dict(zip(types.code,types.delisting_type.str.strip().str.lower())))
+        trade=(cause_rows==1)&(kind=='trading').to_numpy();cause_rows[trade]=3
+        delisted=rows.code[cause_rows%2==1].unique();known=set(types.code)
+        type_counts=dict(delisted_training_companies=int(len(delisted)),trading=int(rows.code[cause_rows==3].nunique()),other=int(rows.code[cause_rows==1].nunique()),missing_type_counted_as_other=int(sum(c not in known for c in delisted)))
+    if season=='exact':
+        doy_rows=landmark_doy(rows.observed_at);obs=pd.to_datetime(rows.observed_at)
+        window=((obs>=pd.Timestamp(f'{year-3}-01-01',tz='Asia/Shanghai'))&(obs<pd.Timestamp(f'{year}-01-01',tz='Asia/Shanghai'))).to_numpy()
+        profiles,season_info=exact_profiles(rows.annual_time.to_numpy(),cause_rows,1/rows.code.map(weeks_per_company).to_numpy(float),doy_rows,edges,causes_mode,window)
+        Qcal,Vcal=calendar_integrals(profiles,int(edges[-1]));g_season=season_table(Qcal,edges);Ek_exact=np.zeros((N,H,2,K))
     if season=='calendar':
         phase_rows=landmark_phase(rows.observed_at)
         g_season,s_profile,alpha=seasonal_profile(rows.annual_time.to_numpy(),rows.annual_event.to_numpy(),1/rows.code.map(weeks_per_company).to_numpy(float),phase_rows,edges)
@@ -89,6 +123,7 @@ def run(out,year):
             ident.append(dict(year=year,leaf=g,seed=seed,tree=int(tree),node=int(node),companies=cohort.code.nunique(),old_companies=int(cohort.code[cohort.source==0].nunique()),recent_companies=int(recent.code.nunique()),weeks=len(cohort),scale=scale[g],tau=tau[g],fallback=bool(fallback[g]),fallback_reason=int(reason[g])))
             for source in [0,1]:
                 cc=cohort.source.to_numpy()==source;tt=cohort.annual_time.to_numpy()[cc];jj=cohort.annual_event.to_numpy()[cc]
+                if typed:jj=cause_rows[cohort.input_index.to_numpy()[cc]]
                 if sampling=='first':
                     for h,b in enumerate(edges):
                         a=b-30;b=min(b,tau[g])
@@ -98,19 +133,21 @@ def run(out,year):
                         d[g,h,source]=[(inside&(jj==k)).sum() for k in [1,2]]
                         nstart[g,h,source]=(tt>a).sum()
                 else:
-                    e,dd,n=exposure(tt,jj,w_all[cc],edges,tau[g])
+                    e,dd,n=exposure(tt,jj,w_all[cc],edges,tau[g]) if K==2 else exposure_k(tt,jj,w_all[cc],edges,tau[g],K)
+                    if season=='exact':Ek_exact[g,:,source]=scale[g]*effective_exposure(tt,w_all[cc],doy_rows[cohort.input_index.to_numpy()[cc]],edges,tau[g],Qcal,Vcal)
                     E[g,:,source]=scale[g]*e;d[g,:,source]=scale[g]*dd;nstart[g,:,source]=scale[g]*n
                     if season=='calendar':Ephase[g,:,source]=scale[g]*phase_exposure(tt,w_all[cc],phase_rows[cohort.input_index.to_numpy()[cc]],edges,tau[g])
         offset+=len(cache['locations']);print('Leaf statistics',year,seed,offset,sampling,flush=True)
     # Effective cause-specific exposures (season, shift); plain E stays the observed weighted exposure.
     extra={}
     if variant:
-        Ek=np.repeat(E[...,None],2,axis=-1)
+        Ek=np.repeat(E[...,None],K,axis=-1)
+        if season=='exact':Ek=Ek_exact;extra.update(season=g_season,season_phase=np.array('doy'),season_profile=profiles,season_causes=np.array(causes_mode),**({'season_mix_weight':np.array(season_info['mix_weight'])} if 'mix_weight' in season_info else {}))
         if season=='calendar':Ek=np.einsum('ghsm,mhk->ghsk',Ephase,g_season);extra.update(season=g_season,season_profile=s_profile,season_alpha=alpha,E_phase=Ephase)
         if evidence=='shift_leaf':
             ok=~fallback[:,None]&(E[:,:,1]>0)
-            ratio=np.array([common_rate_ratio(d[:,:,0,k][ok],Ek[:,:,0,k][ok],d[:,:,1,k][ok],Ek[:,:,1,k][ok]) for k in range(2)])
-            assert np.isfinite(ratio).all() and (ratio>0).all(),ratio
+            ratio=np.array([common_rate_ratio(d[:,:,0,k][ok],Ek[:,:,0,k][ok],d[:,:,1,k][ok],Ek[:,:,1,k][ok]) for k in range(K)])
+            ratio=np.where(np.isfinite(ratio),ratio,1.);assert (ratio>0).all(),ratio
             Ek[:,:,0,:]=Ek[:,:,0,:]/ratio;extra.update(shift_ratio=ratio)
         extra.update(Ek=Ek)
     a_leaf=np.full(N,np.nan)
@@ -158,7 +195,14 @@ def run(out,year):
         audit.update(evidence=evidence,season=season)
         if evidence!='interval':
             al=a_leaf[np.isfinite(a_leaf)];audit.update(leaf_a_mean=float(al.mean()),leaf_a_median=float(np.median(al)),leaf_a_below_half_rho=float((al<r/2).mean()),leaf_a_zero=float((al<1e-12).mean()),leaf_a_at_rho=float((abs(al-r)<1e-10).mean()))
-        if evidence=='shift_leaf':audit.update(recent_over_old_rate_ratio_delisting=float(extra['shift_ratio'][0]),recent_over_old_rate_ratio_recovery=float(extra['shift_ratio'][1]))
+        if evidence=='shift_leaf':
+            audit.update(recent_over_old_rate_ratio_delisting=float(extra['shift_ratio'][0]),recent_over_old_rate_ratio_recovery=float(extra['shift_ratio'][1]))
+            if K==3:audit.update(recent_over_old_rate_ratio_delisting_trading=float(extra['shift_ratio'][2]),delisting_ratio_is_other_type=True)
+        if season=='exact':
+            names=['delisting_other','recovery','delisting_trading'] if typed else ['delisting','recovery']
+            audit.update(season_causes=causes_mode,season_bins='24 half-months (1-15, 16-end)',season_phase='landmark day of year',**{f'season_profile_{n}':[float(x) for x in profiles[i]] for i,n in enumerate(names)},
+                **{k:v for k,v in season_info.items() if k not in ('mode',)})
+        if typed:audit.update(delisting_types=type_counts)
         if season=='calendar':audit.update(season_factor_delisting=[float(x) for x in s_profile[0]],season_factor_recovery=[float(x) for x in s_profile[1]],season_floor=0.01)
     savejson(out/f'audit/fit_{year}.json',audit)
 

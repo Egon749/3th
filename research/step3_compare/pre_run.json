@@ -1,0 +1,12 @@
+{
+  "base_commit": "984cf7b85f93c37dd4c0eb2de49a76f89aaa8f0b",
+  "patch_sha256": "1f0ad1f89e7d721050a22c6fd7309b867c47a3f4d923ee91889c45dd476ffcc6",
+  "git_apply_check": "passed",
+  "python_AST": "passed",
+  "rules_sha256": "7efa01341639f7d079c21abd730865a8130960c2a24191b5baace9239c210d67",
+  "no_rho_search": true,
+  "no_training": true,
+  "season_floor": 0.01,
+  "season_bins": "half-month",
+  "mixture_window_years": 3
+}

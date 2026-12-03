@@ -1,0 +1,796 @@
+diff --git a/.gitignore b/.gitignore
+index 3e1b09d..429a937 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -16,3 +16,8 @@ research/step2_leaf/
+ research/step2_shift/
+ research/step2_season/
+ research/step2_regression/*/
++research/step3_exact_*/
++research/step3_shift_*/
++research/step3_typed/
++research/step3_regression/*/
++**/delisting_types*.csv
+diff --git a/research/README_ZH.md b/research/README_ZH.md
+index 55df6f2..ab0dbd9 100644
+--- a/research/README_ZH.md
++++ b/research/README_ZH.md
+@@ -95,3 +95,46 @@ sbatch -J s2_compare --dependency=afterok:$j1:$j2:$j3 run_step2.slurm compare
+ 2. **次要检验（时期偏移）**：`shift:Pooled − allg:Pooled` 说明一个全局风险比能否吸收系统偏移；`shift:Evidence_param` 对 `allg:Recent` 和 `leaf:Evidence_param` 的差说明校正后旧数据是否重新有用。无论结果如何都报告，不用来替代主检验。
+ 3. **季节**：主指标是 `season:Pooled − allg:Pooled` 的 6 个月联合 IBS（区间上限 < 0 为改善）；同时报告 6 个月恢复 O/E 在 6–9、9–12 相位的变化，以及 Recent、Evidence 的同样对比。
+ 4. 24 个月只有 2023、2024 年，2025 年 18 个月样本几乎全在戴帽初期，二者都单独解读，不作为主要依据。
++
++## 第 3 步：精确日历季节、借用与季节组合、退市类型
++
++第 2 步的季节模块按“landmark 当月 15 日 + 区间中点”把事件归到月份，误差可达约 ±30 天。结果是 5 月集中发生的事件被抹到 3、4 月；同时同一条季节曲线被套在了全年都可能发生的交易类退市上（12 月、1 月退市因子落到 1% 下限）。第 3 步把这两点分开处理，并把有效的改动组合起来。所有运行都基于 all_global 全周口径。
++
++**精确日历季节（`--season exact`）**：日历因子定义在 24 个半月（每月 1–15 日、16 日至月末）上。训练周的暴露按实际日历日精确积分，用“区间 × 半月”的 Poisson 模型交替精确更新估计；预测时按 landmark 的日历日（一年中的第几天）取各 30 日区间内日历因子的精确平均，因此每个区间端点上的累积风险是精确的。季节因子下限仍为 1%。`--season-causes` 决定哪些原因有季节：
++
++| 取值 | 退市 | 恢复 |
++|---|---|---|
++| `both` | 季节 | 季节 |
++| `recovery` | 常数 | 季节 |
++| `recovery_mix` | (1−w) + w·季节曲线；w 用部署年前 3 年内 landmark 的训练周、按剖面似然估计 | 季节 |
++| `typed` | 财务、规范等退市：季节；交易类退市：常数（内部三个原因，预测时相加） | 季节 |
++
++`typed` 需要 `--delisting-types`：一个 CSV，列为 `code,delisting_type`，每家公司一行；`trading` 表示交易类强制退市（面值、市值、成交量、股东人数等），其他任何取值都按非交易类处理，未列出的退市公司也按非交易类处理并计数。shift_leaf 与季节组合时，每个内部原因各估一个近期/旧期风险比；某原因在一侧没有事件时风险比取 1。
++
++| 运行 | 参数 | 回答的问题 |
++|---|---|---|
++| `step3_exact_both` | `--season exact --season-causes both` | 精确日历本身（对照第 2 步 `step2_season`） |
++| `step3_exact_recovery` | `… --season-causes recovery` | 只给恢复加季节 |
++| `step3_exact_mix` | `… --season-causes recovery_mix` | 退市取季节与常数的混合 |
++| `step3_shift_exact_mix` | 上一行 + `--evidence shift_leaf` | 时期偏移校正 + 叶层面证据 + 季节 |
++| `step3_shift_exact_recovery` | `exact_recovery` + `--evidence shift_leaf` | 同上，退市不带季节 |
++| `step3_typed` | `… --season-causes typed --delisting-types FILE` | 退市分类型（有类型数据时） |
++| `step3_shift_typed` | 上一行 + `--evidence shift_leaf` | 分类型 + 偏移校正 + 证据 |
++
++```bash
++cd research
++export FROZEN_RUN=/absolute/path/to/validation_full V1_ROOT=/absolute/path/to/validation_full/private/input_v1
++export ALLG_RUN=/absolute/path/to/allweeks_all_global
++export DELISTING_TYPES=/absolute/path/to/delisting_types.csv   # 没有类型数据时不设，并跳过 typed 两组
++mkdir -p logs;ids=();V="exact_both exact_recovery exact_mix shift_exact_mix shift_exact_recovery"
++[ -n "${DELISTING_TYPES:-}" ] && V="$V typed shift_typed"
++for v in $V; do ids+=($(sbatch --parsable -J s3_$v run_step3.slurm $v)); done
++sbatch -J s3_compare --dependency=afterok:$(IFS=:;echo "${ids[*]}") run_step3.slurm compare
++```
++
++季节运行按 landmark 的日历日逐日计算预测，评分比之前慢，每组约 20–60 分钟。`compare` 作业先跑 `solver_selftest.py`（新增三原因求解、精确日历估计与暴露、混合权重的自检）和 `regression_check.py`（用当前代码重拟合 2024 年的冻结、all_global 与第 2 步三组运行并逐项比对；核对第 2、3 步各运行中不应改变的方法的逐周评分），再输出两种评价口径：
++
++- `step3_compare_all/`：2023–2025 年合并（与前两步相同的口径）；
++- `step3_compare_2024on/`：只含 2024、2025 年。
++
++两份 `phase_summary.md` 开头都是固定的配对比较表，回答上表各行的问题；完整数字在 `phase_compare_pairs.csv`，各运行的季节曲线、混合权重、风险比和类型计数在 `audit/fit_{year}.json`。
+diff --git a/research/code/analyze.py b/research/code/analyze.py
+index da0b16f..4d42971 100644
+--- a/research/code/analyze.py
++++ b/research/code/analyze.py
+@@ -18,7 +18,7 @@ def run(out):
+         phases=None
+         if 'season' in model:
+             test=pd.read_parquet(out/f'private/input_v1/baseline/data/{y}_test_rows.parquet',columns=['row_id','landmark']);assert np.array_equal(test.row_id,rt['row_ids'])
+-            phases=landmark_phase(test.landmark)
++            phases=season_phase(model,test.landmark)
+         tailfraction=np.zeros(len(base));eqtime=np.zeros(len(base));eqforest=np.zeros(len(base));maxdiff=np.zeros(len(base))
+         for hh in np.unique(h):
+             ii=h==hh;alltail=W@((np.maximum(0,hh-model['tau'])/hh)*(~model['fallback']))
+diff --git a/research/code/core.py b/research/code/core.py
+index 30944d7..4b93e69 100644
+--- a/research/code/core.py
++++ b/research/code/core.py
+@@ -119,6 +119,7 @@ def leaf_predict(model,method,times,phase=None):
+     if 'season' in model:
+         if phase is None:raise ValueError('Seasonal model: landmark phase required')
+         rates=rates*model['season'][int(phase)][None]
++    if rates.shape[-1]==3:rates=np.stack([rates[...,0]+rates[...,2],rates[...,1]],-1)  # D_other+D_trade, R
+     tau=model['tau'];fallback=model['fallback'];edges=model['edges'];left=np.r_[0.,edges[:-1]]
+     dt=np.clip(tau[:,None]-left[None,:],0,30)
+     total=rates.sum(-1);surv=np.exp(-total*dt)
+@@ -161,9 +162,13 @@ def row_predict(model,method,W,times,phases=None):
+     times=np.asarray(times,float);n,N=W.shape
+     if 'season' not in model or method not in METHODS:
+         l=leaf_predict(model,method,times);return (W@l.reshape(len(l),-1)).reshape(n,len(times),3)
+-    out=np.empty((n,len(times),3))
++    out=np.empty((n,len(times),3));doy=str(model.get('season_phase',''))=='doy'
+     for m in np.unique(phases):
+-        idx=np.flatnonzero(phases==m);l=leaf_predict(model,method,times,int(m))
++        idx=np.flatnonzero(phases==m)
++        if doy:  # day-of-year models: only the leaves these rows reach
++            Wm=W[idx];used=np.unique(Wm.indices);l=leaf_predict(submodel(model,used),method,times,int(m))
++            out[idx]=(Wm[:,used]@l.reshape(len(used),-1)).reshape(len(idx),len(times),3);continue
++        l=leaf_predict(model,method,times,int(m))
+         out[idx]=(W[idx]@l.reshape(N,-1)).reshape(len(idx),len(times),3)
+     return out
+ 
+@@ -215,12 +220,12 @@ def continuous_vec(Eo,do,En,dn,r,check_scan=False):
+     for E_,d_ in [(Eo,do),(En,dn)]:
+         if np.any(E_<0) or np.any((E_==0)&(d_>0)):raise ValueError('Invalid exposure/events')
+         assert (E_>0).all() or (E_==0).all(),'cause-specific exposures must share their zero pattern'
+-    if Eo.sum()+En.sum()==0:return dict(lam=np.full(2,np.nan),a=np.nan,J=np.nan,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='unidentified')
++    if Eo.sum()+En.sum()==0:return dict(lam=np.full(len(do),np.nan),a=np.nan,J=np.nan,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='unidentified')
+     if En.sum()==0:return dict(lam=do/Eo,a=r,J=0.,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='old_only')
+     if Eo.sum()==0 or r==0:return dict(lam=dn/En,a=r,J=0.,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='recent_only')
+     if r==1:
+         lp=(do+dn)/(Eo+En);return dict(lam=lp,a=1.,J=logR_vec(lp,Eo,do)+logR_vec(lp,En,dn),roots=0,critical=0,self_error=0.,scan_gap=0.,kind='pooled')
+-    if (do+dn).sum()==0:return dict(lam=np.zeros(2),a=r,J=0.,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='zero_events')
++    if (do+dn).sum()==0:return dict(lam=np.zeros(len(do)),a=r,J=0.,roots=0,critical=0,self_error=0.,scan_gap=0.,kind='zero_events')
+     def lam(a):return (dn+a*do)/(En+a*Eo)
+     def objective(a):return interval_objective(lam(a),Eo,do,En,dn,r)
+     def hp(a):return logR_vec(lam(a),Eo,do)-logit(a)+logit(r)
+@@ -311,3 +316,117 @@ def common_rate_ratio(do,Eo,dn,En):
+     if dn.sum()==0 or do.sum()==0:return np.nan
+     f=lambda z:dn.sum()-((do+dn)*np.exp(z)*En/(np.exp(z)*En+Eo)).sum()
+     return float(np.exp(brentq(f,-30,30,xtol=1e-14)))
++
++
++# ---------------------------------------------------------------------------------------------
++# Step 3: exact calendar season. Profiles live on 24 half-month calendar bins (1-15, 16-end of each month).
++# A row with landmark day-of-year p has hazard theta_k(h) * profile_k(bin(p+u)) at time u since landmark;
++# exposures are integrated exactly by day, and each 30-day interval uses the exact average over its own
++# calendar days (cumulative hazard exact at every interval edge). Phase = landmark day of year (0-364).
++
++def halfmonth_of_doy():
++    d=pd.date_range('2001-01-01','2001-12-31');return (2*(d.month-1)+(d.day>15)).to_numpy()
++
++def landmark_doy(dates):
++    """Day of year 0-364 of the landmark (Asia/Shanghai local date); 29 February counts as 28 February."""
++    t=pd.to_datetime(pd.Series(dates))
++    if getattr(t.dt,'tz',None) is not None:t=t.dt.tz_convert('Asia/Shanghai')
++    day=t.dt.day.where(~((t.dt.month==2)&(t.dt.day==29)),28)
++    return (pd.to_datetime(dict(year=np.full(len(t),2001),month=t.dt.month,day=day)).dt.dayofyear-1).to_numpy(np.int64)
++
++def season_phase(model,landmarks):
++    """Phase index a seasonal model expects for each landmark; None for non-seasonal models."""
++    if 'season' not in model:return None
++    return landmark_doy(landmarks) if str(model.get('season_phase','month'))=='doy' else landmark_phase(landmarks)
++
++def calendar_integrals(profiles,days):
++    """V[k,p,d] = profile_k(half-month of day p+d); Q[k,p,x] = exact integral over [0,x] at integer x."""
++    hb=halfmonth_of_doy();idx=(np.arange(365)[:,None]+np.arange(days)[None,:])%365
++    V=np.asarray(profiles,float)[:,hb[idx]]
++    Q=np.concatenate([np.zeros(V.shape[:2]+(1,)),np.cumsum(V,axis=-1)],axis=-1)
++    return Q,V
++
++def integral_at(Q,V,p,x):
++    """Exact profile integral over [0,x] days from landmark phase p; p and x broadcast; returns (...,K)."""
++    ix=np.minimum(np.floor(x).astype(np.int64),V.shape[-1]-1);fr=x-ix
++    return np.moveaxis(Q[:,p,ix]+fr*V[:,p,ix],0,-1)
++
++def submodel(model,leaves):
++    """Model restricted to the given leaves (prediction arrays only), for routed subsets of rows."""
++    sub={k:model[k] for k in ('edges','season','season_phase') if k in model}
++    sub.update(rates=model['rates'][:,leaves],tau=model['tau'][leaves],fallback=model['fallback'][leaves],reference=model['reference'][leaves]);return sub
++
++def season_table(Q,edges):
++    """g[p,h,k]: exact average of profile_k over the calendar days of interval h for landmark phase p."""
++    e=np.asarray(edges,float).astype(np.int64);return np.moveaxis((Q[:,:,e]-Q[:,:,e-30])/30.,0,-1)
++
++def effective_exposure(tt,w,p,edges,tau,Q,V):
++    """Sum_i w_i * integral of profile_k over interval h intersected with [0,min(t_i,tau)] -> (H,K)."""
++    left=np.asarray(edges,float)-30;right=np.maximum(np.minimum(edges,tau),left)
++    if len(tt)==0:return np.zeros((len(left),Q.shape[0]))
++    x=np.clip(np.asarray(tt,float)[:,None],left[None,:],right[None,:]);P=np.broadcast_to(np.asarray(p)[:,None],x.shape)
++    val=integral_at(Q,V,P,x)-integral_at(Q,V,P,np.broadcast_to(left[None,:],x.shape))
++    return np.einsum('i,ihk->hk',np.asarray(w,float),val)
++
++def halfmonth_tables(times,causes,weights,phases,edges,K):
++    """Exposure E[h,b] and events D[h,b,k] by 30-day interval h and calendar half-month b (exact by day)."""
++    t=np.asarray(times,float);c=np.asarray(causes,int);w=np.asarray(weights,float);ph=np.asarray(phases,int)
++    edges=np.asarray(edges,float);H=len(edges);days=int(edges[-1]);hb=halfmonth_of_doy();left=edges-30
++    E=np.zeros((H,24));D=np.zeros((H,24,K))
++    for p in np.unique(ph):
++        r=np.flatnonzero(ph==p);seq=hb[(p+np.arange(days))%365]
++        C=np.zeros((days+1,24));C[1:]=np.cumsum(np.eye(24)[seq],axis=0)
++        x=np.clip(t[r][:,None],left[None,:],edges[None,:]);ix=np.minimum(np.floor(x).astype(np.int64),days-1);fr=x-ix
++        at=lambda ix,fr:C[ix]+fr[...,None]*np.eye(24)[seq[ix]]
++        lx=left.astype(np.int64);val=at(ix,fr)-C[lx][None]
++        E+=np.einsum('i,ihb->hb',w[r],val)
++    hix=np.ceil(t/30).astype(int)-1;ok=(c>0)&(hix<H)
++    b=hb[(ph[ok]+np.floor(t[ok]).astype(np.int64))%365];np.add.at(D,(hix[ok],b,c[ok]-1),w[ok])
++    return E,D
++
++def ipf_profile(E,D,iters=5000,tol=1e-13):
++    """Poisson lambda(h,b)=alpha(h)*s(b) by alternating exact updates; s has exposure-weighted mean 1."""
++    H,B=E.shape;s=np.ones(B);alpha=np.zeros(H);total=E.sum()
++    if D.sum()==0:return alpha,s
++    for it in range(iters):
++        den=E@s;alpha=np.divide(D.sum(1),den,out=np.zeros(H),where=den>0)
++        den=alpha@E;new=np.divide(D.sum(0),den,out=np.ones(B),where=den>0)
++        sc=(E*new[None]).sum()/total;new/=sc;alpha*=sc
++        done=np.max(np.abs(new-s))<tol;s=new
++        if done:break
++    return alpha,s
++
++def mixture_weight(s,E,D):
++    """Profile-likelihood weight w in [0,1] of the seasonal part: m_w(b)=(1-w)+w*s(b), alpha(h) profiled out."""
++    if D.sum()==0:return 1.,'no events in window; seasonal part kept'
++    Dh=D.sum(1);Db=D
++    def nll(w):
++        m=(1-w)+w*s;den=E@m
++        if np.any((den<=0)&(Dh>0)) or np.any((m<=0)&(Db.sum(0)>0)):return np.inf
++        return -(np.sum(Db*np.log(np.where(Db>0,m[None,:],1.)))-np.sum(Dh*np.log(np.where(Dh>0,den,1.))))
++    grid=np.linspace(0,1,1001);vals=np.array([nll(v) for v in grid]);i=int(np.argmin(vals))
++    from scipy.optimize import minimize_scalar
++    lo,hi=grid[max(i-1,0)],grid[min(i+1,1000)]
++    if hi>lo:
++        f=minimize_scalar(nll,bounds=(lo,hi),method='bounded',options=dict(xatol=1e-10))
++        if f.fun<=vals[i]:return float(f.x),'profile likelihood'
++    return float(grid[i]),'profile likelihood'
++
++SEASON_CAUSES=['both','recovery','recovery_mix','typed']
++
++def exact_profiles(times,causes,weights,phases,edges,mode,window,floor=0.01):
++    """Calendar profiles (K x 24) for the exact season. causes: 0 none, 1 D (or D_other), 2 R, 3 D_trade.
++    both: D and R seasonal; recovery: R seasonal, D flat; recovery_mix: R seasonal, D=(1-w)+w*s_D with w from
++    the landmark window (pre-specified: last 3 calendar years before the deployment year); typed: D_other and R
++    seasonal, D_trade flat. Seasonal profiles are floored at `floor` after normalisation."""
++    K=3 if mode=='typed' else 2;E,D=halfmonth_tables(times,causes,weights,phases,edges,K)
++    seasonal=[ipf_profile(E,D[:,:,k])[1] for k in range(K)];seasonal=[np.maximum(x,floor) for x in seasonal]
++    info=dict(mode=mode,floor=floor)
++    if mode=='both':prof=[seasonal[0],seasonal[1]]
++    elif mode=='recovery':prof=[np.ones(24),seasonal[1]]
++    elif mode=='recovery_mix':
++        Ew,Dw=halfmonth_tables(np.asarray(times)[window],np.asarray(causes)[window],np.asarray(weights)[window],np.asarray(phases)[window],edges,K)
++        wgt,how=mixture_weight(seasonal[0],Ew,Dw[:,:,0]);prof=[(1-wgt)+wgt*seasonal[0],seasonal[1]];info.update(mix_weight=wgt,mix_note=how,window_delistings=float(Dw[:,:,0].sum()))
++    elif mode=='typed':prof=[seasonal[0],seasonal[1],np.ones(24)]
++    else:raise ValueError(mode)
++    return np.array(prof),info
+diff --git a/research/code/fit_leaves.py b/research/code/fit_leaves.py
+index ee69cea..5eb778c 100644
+--- a/research/code/fit_leaves.py
++++ b/research/code/fit_leaves.py
+@@ -18,7 +18,26 @@ SAMPLINGS=['first','all_global','all_leaf']
+ #                         all leaves and intervals; Pooled/Fixed borrow the shifted old data too; leaf evidence
+ #   season calendar     : hazard = leaf rate(h) x global calendar-month factor of the interval (core.seasonal_profile);
+ #                         all four methods use the seasonal effective exposures; interval evidence
+-EVIDENCE=['interval','leaf','shift_leaf'];SEASONS=['none','calendar']
++# Step 3 variants:
++#   season exact        : half-month calendar profiles with exact day-level exposure and day-of-year landmark
++#                         phase (core.exact_profiles); --season-causes picks which causes are seasonal:
++#                         both, recovery (D flat), recovery_mix (D = flat + seasonal, weight from the last 3
++#                         years' landmarks), typed (needs delisting types: D_other and R seasonal, D_trade flat;
++#                         three internal causes, summed back to D for prediction).
++#   shift ratios        : one per internal cause; a cause with no events in either source keeps ratio 1.
++EVIDENCE=['interval','leaf','shift_leaf'];SEASONS=['none','calendar','exact']
++
++def exposure_k(tt,jj,w,edges,tau,K):
++    """exposure() for K internal causes coded 1..K."""
++    H=len(edges);E=np.zeros(H);d=np.zeros((H,K));n=np.zeros(H)
++    for h,b in enumerate(edges):
++        a=b-30;b=min(b,tau)
++        if b<=a:continue
++        inside=(tt>a)&(tt<=b)
++        E[h]=(w*np.maximum(0,np.minimum(tt,b)-a)).sum()
++        d[h]=[(w*(inside&(jj==k))).sum() for k in range(1,K+1)]
++        n[h]=(w*(tt>a)).sum()
++    return E,d,n
+ 
+ def phase_exposure(tt,w,ph,edges,tau):
+     """Weighted exposure per interval and landmark phase (H x 12), same truncation at tau as exposure()."""
+@@ -42,6 +61,8 @@ def run(out,year):
+     out=Path(out);v=out/'private/input_v1';cfg=json.loads((out/'config/protocol.json').read_text());r=cfg['rho'][str(year)]
+     sampling=cfg.get('sampling','first');assert sampling in SAMPLINGS,sampling
+     evidence=cfg.get('evidence','interval');season=cfg.get('season','none');assert evidence in EVIDENCE and season in SEASONS
++    causes_mode=cfg.get('season_causes','both');assert causes_mode in SEASON_CAUSES and (season=='exact' or causes_mode=='both')
++    typed=causes_mode=='typed';K=3 if typed else 2
+     variant=evidence!='interval' or season!='none';assert not (variant and sampling=='first'),'step 2 variants need all_* sampling'
+     rows=pd.read_parquet(v/f'baseline/data/{year}_train_rows.parquet',columns=['row_id','code','entry_year','observed_at','annual_event','annual_time','label_cutoff'])
+     X=loadnp(v/f'baseline/data/{year}_train.npz')['X_B'];Xt=loadnp(v/f'baseline/data/{year}_test.npz')['X_B']
+@@ -51,10 +72,23 @@ def run(out,year):
+     assert np.all(rows.annual_time.to_numpy()<=cap+1e-8)
+     assert np.all(rows.annual_time[rows.annual_event>0].to_numpy()<cap[rows.annual_event>0])
+     weeks_per_company=rows.groupby('code').size()
+-    rates=np.zeros((4,N,H,2));tau=np.zeros(N);fallback=np.zeros(N,bool);reason=np.zeros(N,np.int8)
++    rates=np.zeros((4,N,H,K));tau=np.zeros(N);fallback=np.zeros(N,bool);reason=np.zeros(N,np.int8)
+     count=int if sampling=='first' else float
+-    E=np.zeros((N,H,2));d=np.zeros((N,H,2,2),count);nstart=np.zeros((N,H,2),count);scale=np.ones(N)
++    E=np.zeros((N,H,2));d=np.zeros((N,H,2,K),count);nstart=np.zeros((N,H,2),count);scale=np.ones(N)
+     aa=np.full((N,H),np.nan);cohorts=[];checks=[];ident=[];solver=[];offset=0;route_parts=[];train_parts=[]
++    # Internal cause code per training week: 1 D (D_other if typed), 2 R, 3 D_trade.
++    cause_rows=rows.annual_event.to_numpy().astype(int).copy();type_counts={}
++    if typed:
++        types=pd.read_csv(out/'private/delisting_types.csv',dtype=str);assert types.code.is_unique
++        kind=rows.code.map(dict(zip(types.code,types.delisting_type.str.strip().str.lower())))
++        trade=(cause_rows==1)&(kind=='trading').to_numpy();cause_rows[trade]=3
++        delisted=rows.code[cause_rows%2==1].unique();known=set(types.code)
++        type_counts=dict(delisted_training_companies=int(len(delisted)),trading=int(rows.code[cause_rows==3].nunique()),other=int(rows.code[cause_rows==1].nunique()),missing_type_counted_as_other=int(sum(c not in known for c in delisted)))
++    if season=='exact':
++        doy_rows=landmark_doy(rows.observed_at);obs=pd.to_datetime(rows.observed_at)
++        window=((obs>=pd.Timestamp(f'{year-3}-01-01',tz='Asia/Shanghai'))&(obs<pd.Timestamp(f'{year}-01-01',tz='Asia/Shanghai'))).to_numpy()
++        profiles,season_info=exact_profiles(rows.annual_time.to_numpy(),cause_rows,1/rows.code.map(weeks_per_company).to_numpy(float),doy_rows,edges,causes_mode,window)
++        Qcal,Vcal=calendar_integrals(profiles,int(edges[-1]));g_season=season_table(Qcal,edges);Ek_exact=np.zeros((N,H,2,K))
+     if season=='calendar':
+         phase_rows=landmark_phase(rows.observed_at)
+         g_season,s_profile,alpha=seasonal_profile(rows.annual_time.to_numpy(),rows.annual_event.to_numpy(),1/rows.code.map(weeks_per_company).to_numpy(float),phase_rows,edges)
+@@ -89,6 +123,7 @@ def run(out,year):
+             ident.append(dict(year=year,leaf=g,seed=seed,tree=int(tree),node=int(node),companies=cohort.code.nunique(),old_companies=int(cohort.code[cohort.source==0].nunique()),recent_companies=int(recent.code.nunique()),weeks=len(cohort),scale=scale[g],tau=tau[g],fallback=bool(fallback[g]),fallback_reason=int(reason[g])))
+             for source in [0,1]:
+                 cc=cohort.source.to_numpy()==source;tt=cohort.annual_time.to_numpy()[cc];jj=cohort.annual_event.to_numpy()[cc]
++                if typed:jj=cause_rows[cohort.input_index.to_numpy()[cc]]
+                 if sampling=='first':
+                     for h,b in enumerate(edges):
+                         a=b-30;b=min(b,tau[g])
+@@ -98,19 +133,21 @@ def run(out,year):
+                         d[g,h,source]=[(inside&(jj==k)).sum() for k in [1,2]]
+                         nstart[g,h,source]=(tt>a).sum()
+                 else:
+-                    e,dd,n=exposure(tt,jj,w_all[cc],edges,tau[g])
++                    e,dd,n=exposure(tt,jj,w_all[cc],edges,tau[g]) if K==2 else exposure_k(tt,jj,w_all[cc],edges,tau[g],K)
++                    if season=='exact':Ek_exact[g,:,source]=scale[g]*effective_exposure(tt,w_all[cc],doy_rows[cohort.input_index.to_numpy()[cc]],edges,tau[g],Qcal,Vcal)
+                     E[g,:,source]=scale[g]*e;d[g,:,source]=scale[g]*dd;nstart[g,:,source]=scale[g]*n
+                     if season=='calendar':Ephase[g,:,source]=scale[g]*phase_exposure(tt,w_all[cc],phase_rows[cohort.input_index.to_numpy()[cc]],edges,tau[g])
+         offset+=len(cache['locations']);print('Leaf statistics',year,seed,offset,sampling,flush=True)
+     # Effective cause-specific exposures (season, shift); plain E stays the observed weighted exposure.
+     extra={}
+     if variant:
+-        Ek=np.repeat(E[...,None],2,axis=-1)
++        Ek=np.repeat(E[...,None],K,axis=-1)
++        if season=='exact':Ek=Ek_exact;extra.update(season=g_season,season_phase=np.array('doy'),season_profile=profiles,season_causes=np.array(causes_mode),**({'season_mix_weight':np.array(season_info['mix_weight'])} if 'mix_weight' in season_info else {}))
+         if season=='calendar':Ek=np.einsum('ghsm,mhk->ghsk',Ephase,g_season);extra.update(season=g_season,season_profile=s_profile,season_alpha=alpha,E_phase=Ephase)
+         if evidence=='shift_leaf':
+             ok=~fallback[:,None]&(E[:,:,1]>0)
+-            ratio=np.array([common_rate_ratio(d[:,:,0,k][ok],Ek[:,:,0,k][ok],d[:,:,1,k][ok],Ek[:,:,1,k][ok]) for k in range(2)])
+-            assert np.isfinite(ratio).all() and (ratio>0).all(),ratio
++            ratio=np.array([common_rate_ratio(d[:,:,0,k][ok],Ek[:,:,0,k][ok],d[:,:,1,k][ok],Ek[:,:,1,k][ok]) for k in range(K)])
++            ratio=np.where(np.isfinite(ratio),ratio,1.);assert (ratio>0).all(),ratio
+             Ek[:,:,0,:]=Ek[:,:,0,:]/ratio;extra.update(shift_ratio=ratio)
+         extra.update(Ek=Ek)
+     a_leaf=np.full(N,np.nan)
+@@ -158,7 +195,14 @@ def run(out,year):
+         audit.update(evidence=evidence,season=season)
+         if evidence!='interval':
+             al=a_leaf[np.isfinite(a_leaf)];audit.update(leaf_a_mean=float(al.mean()),leaf_a_median=float(np.median(al)),leaf_a_below_half_rho=float((al<r/2).mean()),leaf_a_zero=float((al<1e-12).mean()),leaf_a_at_rho=float((abs(al-r)<1e-10).mean()))
+-        if evidence=='shift_leaf':audit.update(recent_over_old_rate_ratio_delisting=float(extra['shift_ratio'][0]),recent_over_old_rate_ratio_recovery=float(extra['shift_ratio'][1]))
++        if evidence=='shift_leaf':
++            audit.update(recent_over_old_rate_ratio_delisting=float(extra['shift_ratio'][0]),recent_over_old_rate_ratio_recovery=float(extra['shift_ratio'][1]))
++            if K==3:audit.update(recent_over_old_rate_ratio_delisting_trading=float(extra['shift_ratio'][2]),delisting_ratio_is_other_type=True)
++        if season=='exact':
++            names=['delisting_other','recovery','delisting_trading'] if typed else ['delisting','recovery']
++            audit.update(season_causes=causes_mode,season_bins='24 half-months (1-15, 16-end)',season_phase='landmark day of year',**{f'season_profile_{n}':[float(x) for x in profiles[i]] for i,n in enumerate(names)},
++                **{k:v for k,v in season_info.items() if k not in ('mode',)})
++        if typed:audit.update(delisting_types=type_counts)
+         if season=='calendar':audit.update(season_factor_delisting=[float(x) for x in s_profile[0]],season_factor_recovery=[float(x) for x in s_profile[1]],season_floor=0.01)
+     savejson(out/f'audit/fit_{year}.json',audit)
+ 
+diff --git a/research/code/phase_report.py b/research/code/phase_report.py
+index 8b8fa79..035674f 100644
+--- a/research/code/phase_report.py
++++ b/research/code/phase_report.py
+@@ -54,11 +54,11 @@ def table(df,index=True):
+     try:return df.to_markdown(index=index)
+     except ImportError:return '```\n'+df.to_string(index=index)+'\n```'
+ 
+-def run(runs,output,reference='B-grid',reps=1000,seed=20261202,deadline=(4,30),compare=()):
++def run(runs,output,reference='B-grid',reps=1000,seed=20261202,deadline=(4,30),compare=(),years=None):
+     output=Path(output)
+     if output.exists() and any(output.iterdir()):raise SystemExit('Output must be new or empty; existing products are protected')
+     output.mkdir(parents=True,exist_ok=True)
+-    cfg=json.loads((Path(runs[0][1])/'config/protocol.json').read_text());years=cfg['years']
++    cfg=json.loads((Path(runs[0][1])/'config/protocol.json').read_text());all_years=cfg['years'];years=all_years if years is None else [int(y) for y in years];assert set(years)<=set(all_years),years
+     data=load(runs,years)
+     ph=phase_months(data.landmark,*deadline);data['phase_months']=ph
+     data['phase']=pd.cut(ph,[-1e-9,3,6,9,12.5],labels=PHASES,right=False).astype(str)
+@@ -102,23 +102,24 @@ def run(runs,output,reference='B-grid',reps=1000,seed=20261202,deadline=(4,30),c
+     # Week counts by phase show which phases each horizon's mature set actually contains.
+     mix=data[data.phase!='all'].groupby(['year','months','phase']).row_id.nunique().unstack('phase').reindex(columns=PHASES).fillna(0).astype(int)
+     mix.reset_index().to_csv(output/'phase_mix.csv',index=False)
+-    md=['# 按年报相位分层的评分','',f'参照方法：{reference}。相位 = landmark 到下一个 4 月 30 日的月数。公司等权 = 公司内先平均周、再公司等权。','',
++    scope='全部年度' if years==all_years else '、'.join(map(str,years))+' 年'
++    md=['# 按年报相位分层的评分','',f'参照方法：{reference}。'+('' if years==all_years else f'评价年份：{"、".join(map(str,years))}。')+'相位 = landmark 到下一个 4 月 30 日的月数。公司等权 = 公司内先平均周、再公司等权。','',
+         '## 各期限成熟样本的相位构成（周数）','',table(mix.reset_index(),index=False),'']
+     for mo in sorted(scores.months.unique()):
+         t=scores[(scores.year=='all')&(scores.months==mo)&(scores.state=='joint')].pivot(index='method',columns='phase',values='company').reindex(columns=[*PHASES,'all'])
+-        md+=[f'## {mo} 个月联合 IBS（全部年度合并，公司等权）','',table(t.round(4)),'']
++        md+=[f'## {mo} 个月联合 IBS（{scope}合并，公司等权）','',table(t.round(4)),'']
+         r=pairs[(pairs.year=='all')&(pairs.months==mo)&(pairs.state=='joint')].pivot(index='method',columns='phase',values='relative').reindex(columns=[*PHASES,'all'])
+         md+=[f'## {mo} 个月联合 IBS 相对 {reference} 的变化（负值为改善）','',table((100*r).round(1).astype(str)+'%'),'']
+         for s in ['D','R']:
+             o=cal[(cal.year=='all')&(cal.months==mo)&(cal.state==s)].pivot(index='method',columns='phase',values='O_over_E_company').reindex(columns=[*PHASES,'all'])
+-            md+=[f'## {mo} 个月{"退市" if s=="D" else "恢复"} O/E（全部年度合并，公司等权）','',table(o.round(2)),'']
++            md+=[f'## {mo} 个月{"退市" if s=="D" else "恢复"} O/E（{scope}合并，公司等权）','',table(o.round(2)),'']
+     if compare:
+         cp=pd.DataFrame(cpairs);csv(output/'phase_compare_pairs.csv',cpairs)
+         t=cp[(cp.year=='all')&(cp.phase=='all')&(cp.state=='joint')].copy();t['pair']=t.method+' − '+t.reference
+         t=t[['months','pair','difference','relative','CI_low','CI_high','companies']];t['relative']=(100*t.relative).round(2).astype(str)+'%'
+-        md=md[:4]+['## 预先指定的配对比较（全部年度、全部相位，联合 IBS，负值为前者更好）','',table(t.round(6),index=False),'']+md[4:]
++        md=md[:4]+[f'## 预先指定的配对比较（{scope}、全部相位，联合 IBS，负值为前者更好）','',table(t.round(6),index=False),'']+md[4:]
+     (output/'phase_summary.md').write_text('\n'.join(md)+'\n')
+-    savejson(output/'phase_report.json',dict(status='passed',runs=[[l,str(Path(p).resolve())] for l,p in runs],reference=reference,bootstrap_reps=reps,bootstrap_seed=seed,**({'compare':[list(c) for c in compare]} if compare else {}),deadline=f'{deadline[0]:02d}-{deadline[1]:02d}',phase_bins_months=PHASES,methods=methods,weeks=int(len(data[data.phase=='all']))))
++    savejson(output/'phase_report.json',dict(status='passed',runs=[[l,str(Path(p).resolve())] for l,p in runs],reference=reference,bootstrap_reps=reps,bootstrap_seed=seed,**({} if years==all_years else {'years':years}),**({'compare':[list(c) for c in compare]} if compare else {}),deadline=f'{deadline[0]:02d}-{deadline[1]:02d}',phase_bins_months=PHASES,methods=methods,weeks=int(len(data[data.phase=='all']))))
+     print('Phase report written to',output,flush=True)
+ 
+ if __name__=='__main__':
+@@ -126,8 +127,9 @@ if __name__=='__main__':
+     ap.add_argument('--run',action='append',required=True,help='label=path to a completed full-run output directory; repeatable')
+     ap.add_argument('--output',type=Path,required=True);ap.add_argument('--reference',default='B-grid')
+     ap.add_argument('--reps',type=int,default=1000);ap.add_argument('--seed',type=int,default=20261202)
++    ap.add_argument('--years',type=int,nargs='+',default=None,help='evaluation years to include (default: all years of the first run)')
+     ap.add_argument('--compare',action='append',default=[],help='method=reference paired contrast, e.g. leaf:Evidence_param=allg:Recent; repeatable')
+     a=ap.parse_args();runs=[tuple(x.split('=',1)) for x in a.run]
+     assert all(len(r)==2 for r in runs),'--run must be label=path'
+     compare=[tuple(x.split('=',1)) for x in a.compare];assert all(len(c)==2 for c in compare),'--compare must be method=reference'
+-    run(runs,a.output,a.reference,a.reps,a.seed,compare=compare)
++    run(runs,a.output,a.reference,a.reps,a.seed,compare=compare,years=a.years)
+diff --git a/research/code/prepare.py b/research/code/prepare.py
+index 0c2d627..7f70216 100644
+--- a/research/code/prepare.py
++++ b/research/code/prepare.py
+@@ -5,7 +5,7 @@ COHORT={'first':'first eligible in-bag landmark per company per fixed leaf; unit
+   'all_global':'all in-bag landmark weeks per fixed leaf; weight bootstrap count / company training weeks; leaf scaled to distinct companies',
+   'all_leaf':'all in-bag landmark weeks per fixed leaf; weight bootstrap count / company weeks in leaf; leaf scaled to distinct companies'}
+ 
+-def run(root,out,sampling='first',evidence='interval',season='none'):
++def run(root,out,sampling='first',evidence='interval',season='none',season_causes='both',delisting_types=None):
+     root=Path(root);out=Path(out);cfg=json.loads((root/'config.json').read_text());rho=pd.read_csv(root/'rho_by_year.csv')
+     assert cfg['seeds']==[17,43,101] and cfg['years']==[2023,2024,2025]
+     assert (rho.rho_recent==1).all()
+@@ -25,6 +25,13 @@ def run(root,out,sampling='first',evidence='interval',season='none'):
+     if sampling!='first':protocol['sampling']=sampling
+     if evidence!='interval':protocol['evidence']=evidence
+     if season!='none':protocol['season']=season
++    if season_causes!='both':protocol['season_causes']=season_causes
++    if (season_causes=='typed')!=(delisting_types is not None):raise SystemExit('--season-causes typed and --delisting-types go together')
++    if delisting_types is not None:
++        types=pd.read_csv(delisting_types,dtype=str)
++        if list(types.columns[:2])!=['code','delisting_type'] or not types.code.is_unique:raise SystemExit('delisting types: columns code,delisting_type with one row per company')
++        (out/'private').mkdir(parents=True,exist_ok=True);shutil.copyfile(delisting_types,out/'private/delisting_types.csv')
++        savejson(out/'audit/delisting_types.json',dict(sha256=sha(out/'private/delisting_types.csv'),companies=len(types),counts={str(k):int(v) for k,v in types.delisting_type.str.strip().str.lower().value_counts().items()},rule="'trading' = trading-type forced delisting; any other value = other"))
+     savejson(out/'config/protocol.json',protocol)
+     rels=['config.json','rho_by_year.csv','comparison.csv']
+     for y in cfg['years']:
+@@ -40,4 +47,4 @@ def run(root,out,sampling='first',evidence='interval',season='none'):
+     savejson(out/'audit/input_manifest.json',manifest)
+     print('Input snapshot ready',len(manifest),flush=True)
+ 
+-if __name__=='__main__':run(sys.argv[1],sys.argv[2],*(sys.argv[3:6]))
++if __name__=='__main__':run(sys.argv[1],sys.argv[2],*(sys.argv[3:7]))
+diff --git a/research/code/regression_check.py b/research/code/regression_check.py
+index 29032d6..2220350 100644
+--- a/research/code/regression_check.py
++++ b/research/code/regression_check.py
+@@ -1,14 +1,15 @@
+-"""Step-2 regression check on the real frozen inputs.
++"""Regression check on the real frozen inputs (steps 2 and 3).
+ 
+-1. Refit one year with the current code for sampling=first and sampling=all_global and compare every
+-   leaf product (model, routes, cohorts, solver, leaves) with the frozen run and the step-1 all_global run.
+-2. Compare private week scores of methods whose computation step 2 does not change:
++1. Refit one year with the current code using each reference run's own protocol (frozen first-landmark run,
++   step-1 all_global run, and any --refit runs such as the step-2 variants) and compare every leaf product
++   (model, routes, cohorts, solver, leaves) with that run byte for byte.
++2. Compare private week scores of methods whose computation a later step does not change:
+    step2_leaf  : Recent, Pooled, Fixed, B-grid, B-native, V1_Evidence identical to all_global
+    step2_shift : Recent and the three baselines identical
+-   step2_season: the three baselines identical
++   step2_season and every step3_* run: the three baselines identical
+ Any difference stops with a non-zero exit. Usage (from research/):
+-  python -B code/regression_check.py --v1-root V1 --frozen-run validation_full --allg-run allweeks_all_global \
+-      --work step2_regression --step2-root .
++  python -B code/regression_check.py --v1-root V1 --frozen-run validation_full --allg-run allweeks_all_global \\
++      --work step3_regression --refit step2_season --refit step2_shift --step2-root . --step3-root .
+ """
+ from core import *
+ import argparse,filecmp,sys
+@@ -32,34 +33,41 @@ def fit_products(new,ref,year):
+     if not (list(a.columns)==list(b.columns) and a.equals(b)):issues[f'cohorts_{year}.parquet']='differ'
+     return issues
+ 
++STEP3=['step3_exact_both','step3_exact_recovery','step3_exact_mix','step3_shift_exact_mix','step3_shift_exact_recovery','step3_typed','step3_shift_typed']
++OPTIONAL={'step3_typed','step3_shift_typed'}   # only when delisting types exist
++
+ def main():
+     ap=argparse.ArgumentParser();ap.add_argument('--v1-root',type=Path,required=True);ap.add_argument('--frozen-run',type=Path,required=True)
+     ap.add_argument('--allg-run',type=Path,required=True);ap.add_argument('--work',type=Path,required=True);ap.add_argument('--year',type=int,default=2024)
+-    ap.add_argument('--step2-root',type=Path,default=None);a=ap.parse_args()
++    ap.add_argument('--refit',type=Path,action='append',default=[],help='additional completed run to refit with its own protocol')
++    ap.add_argument('--step2-root',type=Path,default=None);ap.add_argument('--step3-root',type=Path,default=None);a=ap.parse_args()
+     if a.work.exists() and any(a.work.iterdir()):raise SystemExit('work directory must be new or empty')
+     from prepare import run as prepare
+     from fit_leaves import run as fit
+     report=dict(year=a.year,fit={},scores={})
+-    for sampling,ref in [('first',a.frozen_run),('all_global',a.allg_run)]:
+-        out=a.work/sampling
++    for ref in [a.frozen_run,a.allg_run,*a.refit]:
++        p=json.loads((ref/'config/protocol.json').read_text());name=ref.resolve().name;out=a.work/name
+         for d in ['config','private','results','audit']:(out/d).mkdir(parents=True,exist_ok=True)
+-        prepare(a.v1_root,out,sampling);fit(out,a.year)
+-        report['fit'][sampling]=dict(reference=str(ref.resolve()),issues=fit_products(out,ref,a.year))
+-        print('fit',sampling,'identical' if not report['fit'][sampling]['issues'] else report['fit'][sampling]['issues'],flush=True)
+-    base=['B-grid','B-native','V1_Evidence']
+-    plan={'step2_leaf':['Recent','Pooled','Fixed',*base],'step2_shift':['Recent',*base],'step2_season':base}
+-    if a.step2_root is not None:
+-        years=json.loads((a.allg_run/'config/protocol.json').read_text())['years']
+-        for run,methods in plan.items():
+-            path=a.step2_root/run
+-            if not (path/'private').exists():report['scores'][run]='missing';continue
+-            diff=[]
+-            for y in years:
+-                for m in methods:
+-                    x=pd.read_parquet(path/f'private/scores_{y}_{m}.parquet');z=pd.read_parquet(a.allg_run/f'private/scores_{y}_{m}.parquet')
+-                    if not x.equals(z):diff.append(f'{y}:{m}')
+-            report['scores'][run]=dict(methods=methods,differences=diff);print('scores',run,'identical' if not diff else diff,flush=True)
+-    ok=all(not v['issues'] for v in report['fit'].values()) and all(isinstance(v,dict) and not v['differences'] for v in report['scores'].values())
++        prepare(a.v1_root,out,p.get('sampling','first'),p.get('evidence','interval'),p.get('season','none'),p.get('season_causes','both'),
++                (ref/'private/delisting_types.csv') if p.get('season_causes')=='typed' else None)
++        fit(out,a.year)
++        report['fit'][name]=dict(reference=str(ref.resolve()),issues=fit_products(out,ref,a.year))
++        print('fit',name,'identical' if not report['fit'][name]['issues'] else report['fit'][name]['issues'],flush=True)
++    base=['B-grid','B-native','V1_Evidence'];plan={}
++    if a.step2_root is not None:plan.update({a.step2_root/'step2_leaf':['Recent','Pooled','Fixed',*base],a.step2_root/'step2_shift':['Recent',*base],a.step2_root/'step2_season':base})
++    if a.step3_root is not None:plan.update({a.step3_root/n:base for n in STEP3})
++    years=json.loads((a.allg_run/'config/protocol.json').read_text())['years']
++    for path,methods in plan.items():
++        name=path.name
++        if not (path/'private').exists():
++            report['scores'][name]='skipped: not run' if name in OPTIONAL else 'missing';continue
++        diff=[]
++        for y in years:
++            for m in methods:
++                x=pd.read_parquet(path/f'private/scores_{y}_{m}.parquet');z=pd.read_parquet(a.allg_run/f'private/scores_{y}_{m}.parquet')
++                if not x.equals(z):diff.append(f'{y}:{m}')
++        report['scores'][name]=dict(methods=methods,differences=diff);print('scores',name,'identical' if not diff else diff,flush=True)
++    ok=all(not v['issues'] for v in report['fit'].values()) and all((isinstance(v,dict) and not v['differences']) or (isinstance(v,str) and v.startswith('skipped')) for v in report['scores'].values())
+     report['status']='passed' if ok else 'failed';savejson(a.work/'regression_check.json',report)
+     print('REGRESSION',report['status'],flush=True)
+     if not ok:sys.exit(1)
+diff --git a/research/code/score.py b/research/code/score.py
+index 3cc2595..dc875f6 100644
+--- a/research/code/score.py
++++ b/research/code/score.py
+@@ -7,6 +7,17 @@ from frozen_scoring import losses,primitive
+ 
+ def native_integrals(model,method,W,stops,q,phases=None):
+     n=W.shape[0];z,w=leggauss(q);I=np.zeros((n,len(stops),3));I2=np.zeros_like(I)
++    if str(model.get('season_phase',''))=='doy':
++        # Day-of-year seasonal models: landmark phase outer, blocks of intervals inner (same quadrature).
++        for m in np.unique(phases):
++            idx=np.flatnonzero(phases==m);Wm=W[idx];used=np.unique(Wm.indices);sub=submodel(model,used);Wm=Wm[:,used]
++            for start in range(0,len(stops)-1,256):
++                end=min(start+256,len(stops)-1);a=stops[start:end];b=stops[start+1:end+1]
++                x=((a+b)[:,None]/2+(b-a)[:,None]/2*z).ravel();leaf=leaf_predict(sub,method,x,int(m))
++                p=(Wm@leaf.reshape(len(leaf),-1)).reshape(len(idx),end-start,q,3)
++                val=np.einsum('nbqk,q,b->nbk',p,w,(b-a)/2);val2=np.einsum('nbqk,nbqk,q,b->nbk',p,p,w,(b-a)/2)
++                I[idx,start+1:end+1]=I[idx,start,None]+np.cumsum(val,axis=1);I2[idx,start+1:end+1]=I2[idx,start,None]+np.cumsum(val2,axis=1)
++        return I,I2
+     for start in range(0,len(stops)-1,24):
+         end=min(start+24,len(stops)-1);a=stops[start:end];b=stops[start+1:end+1]
+         x=((a+b)[:,None]/2+(b-a)[:,None]/2*z).ravel()
+@@ -22,7 +33,7 @@ def run(out,year,method):
+     d=pd.read_parquet(v/f'baseline/data/{year}_test_rows.parquet')
+     rt=loadnp(out/f'private/routes_{year}.npz');assert np.array_equal(d.row_id,rt['row_ids']) and np.array_equal(d.code,rt['company_ids'])
+     model=loadnp(out/f'private/model_{year}.npz');W=routing_matrix(rt['routes'],len(model['tau']))
+-    phases=landmark_phase(d.landmark) if 'season' in model else None  # seasonal models: landmark month
++    phases=season_phase(model,d.landmark)  # seasonal models: landmark month (step 2) or day of year (step 3)
+     tm=d.annual_time.to_numpy(float);event=d.annual_event.to_numpy(int);obs=pd.to_datetime(d.landmark)+pd.Timedelta(hours=15)
+     end=pd.to_datetime(d.administrative_cutoff)+pd.Timedelta(hours=23,minutes=59,seconds=59)
+     hs={m:((pd.to_datetime(d.landmark)+pd.DateOffset(months=m))-pd.to_datetime(d.landmark)).dt.days.to_numpy(float) for m in cfg['months']}
+@@ -89,9 +100,12 @@ def run(out,year,method):
+             summary.append(dict(year=year,months=hi,window=f'{lo}_{hi}',method=method,metric='IBS',state=state,value=float(cc.mean()) if len(cc) else np.nan,companies=len(cc),weeks=int(mask.sum())))
+     # Curves on the fixed 18-calendar-month mature set, plot time as fraction of each row's natural horizon.
+     mask=eligible[18];h=hs[18];ii=np.flatnonzero(mask);codes=d.code.to_numpy()[mask]
++    doy_model=method in METHODS and str(model.get('season_phase',''))=='doy'
++    if doy_model:allt=np.unique(np.concatenate([f*h for f in np.linspace(0,1,37)]));ppall=row_predict(model,method,W,allt,phases)  # one pass over phases
+     for fraction in np.linspace(0,1,37):
+         tt=fraction*h;unique=np.unique(tt)
+-        if method in METHODS:pp=row_predict(model,method,W,unique,phases)
++        if doy_model:pp=ppall[:,np.searchsorted(allt,unique)]
++        elif method in METHODS:pp=row_predict(model,method,W,unique,phases)
+         else:leaf=step(pack['leaf_point'],pack['grid'],unique);pp=(W@leaf.reshape(len(leaf),-1)).reshape(len(d),len(unique),3)
+         pp=pp[np.arange(len(d)),np.searchsorted(unique,tt)]
+         yy=np.eye(3)[np.where((event>0)&(tm<=tt),event,0)]
+diff --git a/research/code/solver_selftest.py b/research/code/solver_selftest.py
+index 8f23b63..bf75882 100644
+--- a/research/code/solver_selftest.py
++++ b/research/code/solver_selftest.py
+@@ -45,7 +45,37 @@ def main(out):
+         u=rng.exponential(1/lam);hit=u<30;idx=np.flatnonzero(alive)[hit];t[idx]=edges[h]-30+u[hit];e[idx]=1
+     g,s,alpha=seasonal_profile(t,e,np.ones(n),ph,edges);est=s[0]/np.average(s[0])
+     res['season']=dict(true=list(np.round(s_true/np.average(s_true),3)),estimate=list(np.round(est,3)),max_relative_error=float(np.max(np.abs(est/(s_true/np.average(s_true))-1))))
+-    ok=(res['vector_vs_frozen']['max_rate_difference']<1e-12 and res['vector_vs_frozen']['max_a_difference']<1e-10 and res['vector_dense_scan']['max_scan_gap']<1e-9
++    # 5. Step 3: three internal causes in both solvers; exact calendar profile and exposure; mixture weight.
++    gap3=0.;dom3=np.inf
++    for i in range(500):
++        f=continuous_vec(rng.uniform(1,300,3),rng.poisson(2,3)*rng.uniform(.2,1.2,3),rng.uniform(1,300,3),rng.poisson(2,3)*rng.uniform(.2,1.2,3),.9,check_scan=True);gap3=max(gap3,f['scan_gap'])
++    z3=np.zeros(3);edge=[continuous_vec(np.ones(3)*5,z3,np.ones(3)*7,z3,.9)['lam'].shape==(3,),continuous_vec(z3,z3,np.ones(3)*7,np.array([1.,0,2]),.9)['lam'].shape==(3,)]
++    for i in range(100):
++        H=int(rng.integers(5,60));Eo=rng.uniform(0,60,(H,3))*(rng.random((H,1))<.9);En=rng.uniform(1,60,(H,3))
++        do=rng.poisson(.05*Eo/30)*rng.uniform(.3,1,(H,3));dn=rng.poisson(.05*En/30)*rng.uniform(.3,1,(H,3));do[Eo==0]=0
++        f=leaf_evidence(Eo,do,En,dn,.9);gap3=max(gap3,f['scan_gap'])
++        dom3=min(dom3,f['J']-max(leaf_objective(l,Eo,do,En,dn,.9) for l in [dn/En,(do+dn)/(Eo+En),(dn+.9*do)/(En+.9*Eo)]))
++    hb=halfmonth_of_doy();edges=30.*np.arange(1,41);H=len(edges);days=int(edges[-1])
++    s24=np.ones(24);s24[8:10]=4.;s24[10:12]=.1;s24[0:2]=.3;m=60000;phs=rng.integers(0,365,m);alpha=.002*np.exp(-np.arange(H)/30)
++    tt=np.full(m,float(days));cc=np.zeros(m,int);alive=np.ones(m,bool)
++    for dd in range(days):
++        lam=alpha[dd//30]*s24[hb[(phs+dd)%365]];u=rng.exponential(1/lam);hit=alive&(u<1);tt[hit]=dd+u[hit];cc[hit]=1+(rng.random(hit.sum())<.5);alive&=~hit
++    cz=rng.uniform(100,days,m);cens=cz<tt;tt[cens]=cz[cens];cc[cens]=0
++    E,D=halfmonth_tables(tt,cc,np.ones(m),phs,edges,2);_,est=ipf_profile(E,D.sum(-1))
++    wts=E.sum(0);rel=(est/np.average(est,weights=wts))/(s24/np.average(s24,weights=wts))-1;big=s24>=1
++    Q,V=calendar_integrals(np.array([s24,np.ones(24)]),days);idx=rng.choice(m,100,replace=False);tau=900.3
++    ee=effective_exposure(tt[idx],np.ones(100),phs[idx],edges,tau,Q,V);bf=np.zeros((H,2))
++    for i in idx:
++        for h in range(H):
++            a0=edges[h]-30;b0=min(edges[h],tau,tt[i])
++            if b0<=a0:continue
++            g_=np.linspace(a0,b0,4001);mid=(g_[:-1]+g_[1:])/2;bf[h,0]+=np.sum(s24[hb[(phs[i]+np.floor(mid).astype(int))%365]]*np.diff(g_));bf[h,1]+=b0-a0
++    wmix,_=mixture_weight(s24,E,D[:,:,0]);flat,_=mixture_weight(s24,E,np.where(E>0,E*.001,0.))
++    res['step3']=dict(three_cause_max_scan_gap=gap3,three_cause_min_objective_advantage=float(dom3),season_profile_max_rel_error_main_bins=float(np.max(np.abs(rel[big]))),
++        effective_exposure_max_rel_error=float(np.max(np.abs(ee-bf)/np.maximum(1,bf))),mix_weight_seasonal_truth=wmix,mix_weight_flat_truth=flat)
++    res['step3_edge_cases_shape_ok']=bool(all(edge))
++    ok3=all(edge) and gap3<1e-9 and dom3>-1e-9 and res['step3']['season_profile_max_rel_error_main_bins']<.1 and res['step3']['effective_exposure_max_rel_error']<1e-4 and wmix>.9 and flat<.1
++    ok=ok3 and (res['vector_vs_frozen']['max_rate_difference']<1e-12 and res['vector_vs_frozen']['max_a_difference']<1e-10 and res['vector_dense_scan']['max_scan_gap']<1e-9
+         and res['leaf_evidence']['single_interval_max_difference']<1e-10 and res['leaf_evidence']['max_scan_gap']<1e-9 and res['leaf_evidence']['min_objective_advantage']>-1e-9
+         and abs(hr/1.7-1)<.05 and res['season']['max_relative_error']<.15)
+     res['status']='passed' if ok else 'failed';savejson(out/'solver_selftest.json',res);print('SOLVER SELFTEST',res['status'],flush=True)
+diff --git a/research/code/verify.py b/research/code/verify.py
+index 175fd0c..4a84b5e 100644
+--- a/research/code/verify.py
++++ b/research/code/verify.py
+@@ -16,6 +16,7 @@ def run(out):
+         assert qerr<1e-14
+         cohort=pd.read_parquet(out/f'private/cohorts_{y}.parquet')
+         weighted='w' in cohort.columns
++        dm=model['d'] if model['d'].shape[-1]==2 else np.stack([model['d'][...,0]+model['d'][...,2],model['d'][...,1]],-1)  # typed: D_other+D_trade
+         for g,f in cohort.groupby('leaf'):
+             if weighted:
+                 # All-weeks designs: weighted sums times the leaf factor; factor restores distinct-company total.
+@@ -27,18 +28,27 @@ def run(out):
+                     w=cc.w.to_numpy()*model['scale'][g]
+                     ee=(w*np.minimum(t,tau)).sum();eerr=abs(ee-model['E'][g,:,source].sum())/max(1.,ee)
+                     ds=np.array([(w*((t<=tau)&(j==k))).sum() for k in [1,2]])
+-                    assert eerr<1e-10 and np.allclose(ds,model['d'][g,:,source].sum(0),rtol=1e-10,atol=1e-10)
++                    assert eerr<1e-10 and np.allclose(ds,dm[g,:,source].sum(0),rtol=1e-10,atol=1e-10)
+                 else:
+                     ee=np.minimum(t,tau).sum();eerr=abs(ee-model['E'][g,:,source].sum())
+                     ds=np.array([((t<=tau)&(j==k)).sum() for k in [1,2]])
+-                    assert eerr<1e-7 and np.array_equal(ds,model['d'][g,:,source].sum(0))
++                    assert eerr<1e-7 and np.array_equal(ds,dm[g,:,source].sum(0))
+                 cohortchecks.append(dict(year=y,leaf=int(g),source=source,exposure_error=eerr))
+         if 'Ek' in model:
+             # Effective exposures: sum over landmark months equals observed exposure; season and shift as stored.
+             Ek=np.repeat(model['E'][...,None],2,axis=-1)
+-            if 'season' in model:
++            Ek=np.repeat(model['E'][...,None],model['d'].shape[-1],axis=-1)
++            if 'E_phase' in model:
+                 assert np.allclose(model['E_phase'].sum(-1),model['E'],rtol=1e-11,atol=1e-9)
+                 Ek=np.einsum('ghsm,mhk->ghsk',model['E_phase'],model['season'])
++            if str(model.get('season_phase',''))=='doy':
++                # Exact calendar: recompute every leaf's effective exposure from the stored profiles and the cohorts.
++                Q,V=calendar_integrals(model['season_profile'],int(model['edges'][-1]));assert np.array_equal(season_table(Q,model['edges']),model['season'])
++                doy=landmark_doy(cohort.observed_at);Ek=np.zeros_like(model['Ek'])
++                for g,f in cohort.groupby('leaf'):
++                    for source in [0,1]:
++                        m=(f.source==source).to_numpy();ff=f[m]
++                        Ek[g,:,source]=model['scale'][g]*effective_exposure(ff.annual_time.to_numpy(),ff.w.to_numpy(),doy[f.index.to_numpy()[m]],model['edges'],model['tau'][g],Q,V)
+             if 'shift_ratio' in model:Ek[:,:,0,:]=Ek[:,:,0,:]/model['shift_ratio']
+             assert np.allclose(Ek,model['Ek'],rtol=1e-12,atol=1e-12)
+         testtimes=np.unique(np.r_[0.,np.arange(0,model['edges'][-1]+1,7.5),model['tau'],np.nextafter(model['tau'],np.inf)])
+@@ -46,14 +56,20 @@ def run(out):
+         probes=X[np.unique(np.linspace(0,len(X)-1,32,dtype=int))].copy()
+         probes=np.r_[probes,np.full((1,X.shape[1]),np.nan)]
+         trainids=np.unique(np.linspace(0,len(X)-1,256,dtype=int));times=np.unique(np.r_[0,30,90,180,360,540,730,model['edges'][-1]])
+-        seasonal='season' in model
++        seasonal='season' in model;doy_phase=str(model.get('season_phase',''))=='doy'
++        # Probability checks run for every phase; the order-two expansion is checked and saved for 12 phases
++        # (monthly models: each month; day-of-year models: the 1st of each month).
++        firsts=[int(x) for x in pd.date_range('2001-01-01',periods=12,freq='MS').dayofyear-1]
++        phases=(range(365) if doy_phase else range(12)) if seasonal else [None]
+         for method in METHODS:
+           # Seasonal models: each landmark month (0-11) has its own leaf curves; all checks run per month.
+           worst=dict(min_probability=np.inf,max_sum_error=0.,min_CIF_increment=np.inf,max_D_plus_R=0.,reconstruction_error=0.,reload_error=0.)
+-          for phase in (range(12) if seasonal else [None]):
++          for phase in phases:
+             leaf=leaf_predict(model,method,testtimes,phase)
+             assert leaf.min()>-1e-12 and abs(leaf.sum(-1)-1).max()<1e-12
+             assert np.diff(leaf[:,:,1:],axis=1).min()>-1e-12 and np.diff(leaf[:,:,0],axis=1).max()<1e-12
++            worst.update(min_probability=min(worst['min_probability'],float(leaf.min())),max_sum_error=max(worst['max_sum_error'],float(abs(leaf.sum(-1)-1).max())),min_CIF_increment=min(worst['min_CIF_increment'],float(np.diff(leaf[:,:,1:],axis=1).min())),max_D_plus_R=max(worst['max_D_plus_R'],float(leaf[:,:,1:].sum(-1).max())))
++            if doy_phase and phase not in firsts:continue
+             expected=(W@leaf_predict(model,method,times,phase).reshape(len(leaf),-1)).reshape(len(routes['routes']),len(times),3)
+             exp=CIFExpansion()
+             for attr in ['n_features','reference_n','features','low','high','missing','mass']:setattr(exp,attr,getattr(exp0,attr).copy() if isinstance(getattr(exp0,attr),np.ndarray) else getattr(exp0,attr))
+@@ -65,7 +81,7 @@ def run(out):
+             for j in exp.mains:components+=exp.component(probes,(j,))
+             for pair in exp.pairs:components+=exp.component(probes,pair)
+             errors.append(float(abs(components-exp.predict(probes)).max()))
+-            pth=out/(f'private/expansion_{y}_{method}.npz' if phase is None else f'private/expansion_{y}_{method}_m{phase+1:02d}.npz');exp.save(pth);reload=CIFExpansion.load(pth)
++            pth=out/(f'private/expansion_{y}_{method}.npz' if phase is None else f'private/expansion_{y}_{method}_d{phase:03d}.npz' if doy_phase else f'private/expansion_{y}_{method}_m{phase+1:02d}.npz');exp.save(pth);reload=CIFExpansion.load(pth)
+             re=float(abs(reload.predict(probes)-exp.predict(probes)).max());assert re==0 and max(errors)<1e-10
+             worst.update(min_probability=min(worst['min_probability'],float(leaf.min())),max_sum_error=max(worst['max_sum_error'],float(abs(leaf.sum(-1)-1).max())),min_CIF_increment=min(worst['min_CIF_increment'],float(np.diff(leaf[:,:,1:],axis=1).min())),
+                 max_D_plus_R=max(worst['max_D_plus_R'],float(leaf[:,:,1:].sum(-1).max())),reconstruction_error=max(worst['reconstruction_error'],max(errors)),reload_error=max(worst['reload_error'],re))
+@@ -74,7 +90,7 @@ def run(out):
+           for seed,g in info.groupby('seed'):
+               ids=g.leaf.to_numpy(int)
+               np.savez_compressed(out/f'private/member_{y}_{seed}_{method}.npz',rates=model['rates'][METHODS.index(method),ids],tau=model['tau'][ids],fallback=model['fallback'][ids],edges=model['edges'],reference=model['reference'][ids],features=exp.features[ids],low=exp.low[ids],high=exp.high[ids],missing=exp.missing[ids],tree=g.tree.to_numpy(int),node=g.node.to_numpy(int),member_weight=1/3,tree_weight=1/32,**({'season':model['season']} if seasonal else {}))
+-          if seasonal:records.append(dict(year=y,method=method,**worst,Q_mass_error=qerr,q_max=2,trees=96,evaluation_rows=len(expected),landmark_phases=12))
++          if seasonal:records.append(dict(year=y,method=method,**worst,Q_mass_error=qerr,q_max=2,trees=96,evaluation_rows=len(expected),landmark_phases=365 if doy_phase else 12,expansion_phases=12))
+           else:records.append(dict(year=y,method=method,min_probability=float(leaf.min()),max_sum_error=float(abs(leaf.sum(-1)-1).max()),min_CIF_increment=float(np.diff(leaf[:,:,1:],axis=1).min()),max_D_plus_R=float(leaf[:,:,1:].sum(-1).max()),reconstruction_error=max(errors),reload_error=re,Q_mass_error=qerr,q_max=2,trees=96,evaluation_rows=len(expected)))
+         informative=np.isfinite(model['a'])&(model['E'][:,:,0]>0)&(model['E'][:,:,1]>0)
+         a=model['a'][informative];r=float(model['rho'])
+diff --git a/research/run_comparison.py b/research/run_comparison.py
+index 369b554..01a3d44 100644
+--- a/research/run_comparison.py
++++ b/research/run_comparison.py
+@@ -45,7 +45,11 @@ def main():
+     ap=argparse.ArgumentParser();ap.add_argument('--mode',choices=['full','light'],default='light');ap.add_argument('--v1-root',type=Path);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--workers',type=int,default=3)
+     ap.add_argument('--sampling',choices=['first','all_global','all_leaf'],default='first',help='leaf training sample; first = frozen 2026-12-02 design')
+     ap.add_argument('--evidence',choices=['interval','leaf','shift_leaf'],default='interval',help='compatibility unit for Evidence_param; step 2')
+-    ap.add_argument('--season',choices=['none','calendar'],default='none',help='calendar-month hazard factor; step 2');a=ap.parse_args()
++    ap.add_argument('--season',choices=['none','calendar','exact'],default='none',help='calendar: step-2 monthly factor; exact: step-3 half-month factor with exact day-level exposure')
++    ap.add_argument('--season-causes',choices=['both','recovery','recovery_mix','typed'],default='both',help='with --season exact: which causes are seasonal')
++    ap.add_argument('--delisting-types',type=Path,default=None,help='CSV code,delisting_type (trading/other); required by --season-causes typed');a=ap.parse_args()
++    if a.season_causes!='both' and a.season!='exact':ap.error('--season-causes needs --season exact')
++    if (a.season_causes=='typed')!=(a.delisting_types is not None):ap.error('--season-causes typed and --delisting-types go together')
+     if (a.evidence!='interval' or a.season!='none') and a.sampling=='first':ap.error('--evidence/--season variants need --sampling all_global or all_leaf')
+     out=a.output.resolve()
+     if out.exists() and any(out.iterdir()):raise SystemExit('Output must be new or empty; existing products are protected')
+@@ -61,7 +65,7 @@ def main():
+     from verify import run as verify
+     from summarize import run as summarize
+     from analyze import run as analyze
+-    prepare(a.v1_root,out,a.sampling,a.evidence,a.season)
++    prepare(a.v1_root,out,a.sampling,a.evidence,a.season,a.season_causes,a.delisting_types)
+     with ProcessPoolExecutor(max_workers=a.workers) as pool:list(pool.map(year_run,[(out,y) for y in [2023,2024,2025]]))
+     verify(out);summarize(out);analyze(out)
+     if a.sampling=='first':
+@@ -74,6 +78,6 @@ def main():
+         phase([('run',out)],out/'results/phase')
+     changed=[r['path'] for r in json.loads((out/'audit/input_manifest.json').read_text()) if sha(a.v1_root/r['path'])!=r['sha256']]
+     assert not changed
+-    savejson(out/'audit/full_entrypoint.json',dict(status='passed',mode='full',original_inputs_unchanged=True,**({} if a.sampling=='first' else {'sampling':a.sampling}),**({} if a.evidence=='interval' else {'evidence':a.evidence}),**({} if a.season=='none' else {'season':a.season})))
++    savejson(out/'audit/full_entrypoint.json',dict(status='passed',mode='full',original_inputs_unchanged=True,**({} if a.sampling=='first' else {'sampling':a.sampling}),**({} if a.evidence=='interval' else {'evidence':a.evidence}),**({} if a.season=='none' else {'season':a.season}),**({} if a.season_causes=='both' else {'season_causes':a.season_causes})))
+ 
+ if __name__=='__main__':main()
+diff --git a/research/run_step3.slurm b/research/run_step3.slurm
+new file mode 100644
+index 0000000..c288c98
+--- /dev/null
++++ b/research/run_step3.slurm
+@@ -0,0 +1,48 @@
++#!/bin/bash
++#SBATCH --job-name=fdrsf_step3
++#SBATCH --partition=compute
++#SBATCH --nodelist=lemon
++#SBATCH --cpus-per-task=3
++#SBATCH --mem=16G
++#SBATCH --time=24:00:00
++#SBATCH --output=logs/step3_%x_%j.log
++# Step 3. Run from research/. One variant per job, then the comparison (see README_ZH.md, 第 3 步).
++#   for v in exact_both exact_recovery exact_mix shift_exact_mix shift_exact_recovery; do sbatch -J s3_$v run_step3.slurm $v; done
++#   with delisting types (DELISTING_TYPES=/abs/path.csv): also typed and shift_typed
++#   then: sbatch -J s3_compare --dependency=afterok:<all job ids> run_step3.slurm compare
++# Needs ALLG_RUN (step-1 all_global), FROZEN_RUN (frozen first-landmark), V1_ROOT, and step2_leaf/shift/season in research/.
++set -euo pipefail
++export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
++PY=${PY:-/home/lemon/miniforge3/bin/python}
++V1=${V1_ROOT:-private/input_v1}
++ALLG=${ALLG_RUN:-allweeks_all_global}
++FROZEN=${FROZEN_RUN:-validation_full}
++RUN="$PY -B run_comparison.py --mode full --v1-root $V1 --workers 3 --sampling all_global"
++for d in "$ALLG" step2_shift step2_season; do test -f "$d/private/scores_2024_Recent.parquet" || { echo "required run not found: $d"; exit 1; }; done
++case "${1:?variant}" in
++  exact_both)           $RUN --output step3_exact_both           --season exact --season-causes both ;;
++  exact_recovery)       $RUN --output step3_exact_recovery       --season exact --season-causes recovery ;;
++  exact_mix)            $RUN --output step3_exact_mix            --season exact --season-causes recovery_mix ;;
++  shift_exact_mix)      $RUN --output step3_shift_exact_mix      --season exact --season-causes recovery_mix --evidence shift_leaf ;;
++  shift_exact_recovery) $RUN --output step3_shift_exact_recovery --season exact --season-causes recovery --evidence shift_leaf ;;
++  typed)                $RUN --output step3_typed                --season exact --season-causes typed --delisting-types "${DELISTING_TYPES:?}" ;;
++  shift_typed)          $RUN --output step3_shift_typed          --season exact --season-causes typed --delisting-types "${DELISTING_TYPES:?}" --evidence shift_leaf ;;
++  compare)
++    $PY -B code/solver_selftest.py step3_selftest
++    $PY -B code/regression_check.py --v1-root "$V1" --frozen-run "$FROZEN" --allg-run "$ALLG" --work step3_regression \
++      --refit step2_leaf --refit step2_shift --refit step2_season --step2-root . --step3-root .
++    RUNS=(--run allg="$ALLG" --run shift=step2_shift --run season=step2_season --run exB=step3_exact_both --run exR=step3_exact_recovery
++          --run exM=step3_exact_mix --run sxM=step3_shift_exact_mix --run sxR=step3_shift_exact_recovery)
++    PAIRS=(--compare exB:Pooled=season:Pooled --compare exR:Pooled=allg:Pooled --compare exM:Pooled=allg:Pooled --compare exM:Pooled=exB:Pooled
++           --compare exR:Recent=allg:Recent --compare exM:Recent=allg:Recent
++           --compare sxM:Evidence_param=shift:Evidence_param --compare sxR:Evidence_param=shift:Evidence_param
++           --compare sxM:Evidence_param=allg:Recent --compare sxM:Evidence_param=allg:Pooled --compare sxM:Evidence_param=exM:Recent
++           --compare sxR:Evidence_param=allg:Recent --compare sxR:Evidence_param=exR:Recent)
++    if [ -f step3_typed/private/scores_2024_Recent.parquet ] && [ -f step3_shift_typed/private/scores_2024_Recent.parquet ]; then
++      RUNS+=(--run ty=step3_typed --run sty=step3_shift_typed)
++      PAIRS+=(--compare ty:Pooled=exM:Pooled --compare ty:Recent=exM:Recent --compare sty:Evidence_param=sxM:Evidence_param --compare sty:Evidence_param=allg:Recent)
++    fi
++    $PY -B code/phase_report.py "${RUNS[@]}" "${PAIRS[@]}" --output step3_compare_all
++    $PY -B code/phase_report.py "${RUNS[@]}" "${PAIRS[@]}" --years 2024 2025 --output step3_compare_2024on ;;
++  *) echo "unknown variant $1"; exit 2 ;;
++esac

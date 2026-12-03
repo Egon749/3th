@@ -1,0 +1,16 @@
+{
+  "incidents": [
+    {
+      "kind": "executor_transport_disconnect",
+      "operation": "read-only monitoring command on Oliver",
+      "error": "Failed to create unified exec process: exec-server transport disconnected",
+      "recovery_verified_utc": "2026-12-03T14:11:13.584827+00:00",
+      "action": "reattached the same Oliver environment and checked Lemon watcher",
+      "watcher_pid_after_recovery": 3064565,
+      "watcher_snapshot_age_seconds": 6.751682,
+      "watcher_failure": null,
+      "experiment_jobs_resubmitted": false,
+      "experiment_code_changed": false
+    }
+  ]
+}

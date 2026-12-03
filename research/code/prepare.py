@@ -5,7 +5,7 @@ COHORT={'first':'first eligible in-bag landmark per company per fixed leaf; unit
   'all_global':'all in-bag landmark weeks per fixed leaf; weight bootstrap count / company training weeks; leaf scaled to distinct companies',
   'all_leaf':'all in-bag landmark weeks per fixed leaf; weight bootstrap count / company weeks in leaf; leaf scaled to distinct companies'}
 
-def run(root,out,sampling='first',evidence='interval',season='none'):
+def run(root,out,sampling='first',evidence='interval',season='none',season_causes='both',delisting_types=None):
     root=Path(root);out=Path(out);cfg=json.loads((root/'config.json').read_text());rho=pd.read_csv(root/'rho_by_year.csv')
     assert cfg['seeds']==[17,43,101] and cfg['years']==[2023,2024,2025]
     assert (rho.rho_recent==1).all()
@@ -25,6 +25,13 @@ def run(root,out,sampling='first',evidence='interval',season='none'):
     if sampling!='first':protocol['sampling']=sampling
     if evidence!='interval':protocol['evidence']=evidence
     if season!='none':protocol['season']=season
+    if season_causes!='both':protocol['season_causes']=season_causes
+    if (season_causes=='typed')!=(delisting_types is not None):raise SystemExit('--season-causes typed and --delisting-types go together')
+    if delisting_types is not None:
+        types=pd.read_csv(delisting_types,dtype=str)
+        if list(types.columns[:2])!=['code','delisting_type'] or not types.code.is_unique:raise SystemExit('delisting types: columns code,delisting_type with one row per company')
+        (out/'private').mkdir(parents=True,exist_ok=True);shutil.copyfile(delisting_types,out/'private/delisting_types.csv')
+        savejson(out/'audit/delisting_types.json',dict(sha256=sha(out/'private/delisting_types.csv'),companies=len(types),counts={str(k):int(v) for k,v in types.delisting_type.str.strip().str.lower().value_counts().items()},rule="'trading' = trading-type forced delisting; any other value = other"))
     savejson(out/'config/protocol.json',protocol)
     rels=['config.json','rho_by_year.csv','comparison.csv']
     for y in cfg['years']:
@@ -40,4 +47,4 @@ def run(root,out,sampling='first',evidence='interval',season='none'):
     savejson(out/'audit/input_manifest.json',manifest)
     print('Input snapshot ready',len(manifest),flush=True)
 
-if __name__=='__main__':run(sys.argv[1],sys.argv[2],*(sys.argv[3:6]))
+if __name__=='__main__':run(sys.argv[1],sys.argv[2],*(sys.argv[3:7]))

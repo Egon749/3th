@@ -95,3 +95,46 @@ sbatch -J s2_compare --dependency=afterok:$j1:$j2:$j3 run_step2.slurm compare
 2. **次要检验（时期偏移）**：`shift:Pooled − allg:Pooled` 说明一个全局风险比能否吸收系统偏移；`shift:Evidence_param` 对 `allg:Recent` 和 `leaf:Evidence_param` 的差说明校正后旧数据是否重新有用。无论结果如何都报告，不用来替代主检验。
 3. **季节**：主指标是 `season:Pooled − allg:Pooled` 的 6 个月联合 IBS（区间上限 < 0 为改善）；同时报告 6 个月恢复 O/E 在 6–9、9–12 相位的变化，以及 Recent、Evidence 的同样对比。
 4. 24 个月只有 2023、2024 年，2025 年 18 个月样本几乎全在戴帽初期，二者都单独解读，不作为主要依据。
+
+## 第 3 步：精确日历季节、借用与季节组合、退市类型
+
+第 2 步的季节模块按“landmark 当月 15 日 + 区间中点”把事件归到月份，误差可达约 ±30 天。结果是 5 月集中发生的事件被抹到 3、4 月；同时同一条季节曲线被套在了全年都可能发生的交易类退市上（12 月、1 月退市因子落到 1% 下限）。第 3 步把这两点分开处理，并把有效的改动组合起来。所有运行都基于 all_global 全周口径。
+
+**精确日历季节（`--season exact`）**：日历因子定义在 24 个半月（每月 1–15 日、16 日至月末）上。训练周的暴露按实际日历日精确积分，用“区间 × 半月”的 Poisson 模型交替精确更新估计；预测时按 landmark 的日历日（一年中的第几天）取各 30 日区间内日历因子的精确平均，因此每个区间端点上的累积风险是精确的。季节因子下限仍为 1%。`--season-causes` 决定哪些原因有季节：
+
+| 取值 | 退市 | 恢复 |
+|---|---|---|
+| `both` | 季节 | 季节 |
+| `recovery` | 常数 | 季节 |
+| `recovery_mix` | (1−w) + w·季节曲线；w 用部署年前 3 年内 landmark 的训练周、按剖面似然估计 | 季节 |
+| `typed` | 财务、规范等退市：季节；交易类退市：常数（内部三个原因，预测时相加） | 季节 |
+
+`typed` 需要 `--delisting-types`：一个 CSV，列为 `code,delisting_type`，每家公司一行；`trading` 表示交易类强制退市（面值、市值、成交量、股东人数等），其他任何取值都按非交易类处理，未列出的退市公司也按非交易类处理并计数。shift_leaf 与季节组合时，每个内部原因各估一个近期/旧期风险比；某原因在一侧没有事件时风险比取 1。
+
+| 运行 | 参数 | 回答的问题 |
+|---|---|---|
+| `step3_exact_both` | `--season exact --season-causes both` | 精确日历本身（对照第 2 步 `step2_season`） |
+| `step3_exact_recovery` | `… --season-causes recovery` | 只给恢复加季节 |
+| `step3_exact_mix` | `… --season-causes recovery_mix` | 退市取季节与常数的混合 |
+| `step3_shift_exact_mix` | 上一行 + `--evidence shift_leaf` | 时期偏移校正 + 叶层面证据 + 季节 |
+| `step3_shift_exact_recovery` | `exact_recovery` + `--evidence shift_leaf` | 同上，退市不带季节 |
+| `step3_typed` | `… --season-causes typed --delisting-types FILE` | 退市分类型（有类型数据时） |
+| `step3_shift_typed` | 上一行 + `--evidence shift_leaf` | 分类型 + 偏移校正 + 证据 |
+
+```bash
+cd research
+export FROZEN_RUN=/absolute/path/to/validation_full V1_ROOT=/absolute/path/to/validation_full/private/input_v1
+export ALLG_RUN=/absolute/path/to/allweeks_all_global
+export DELISTING_TYPES=/absolute/path/to/delisting_types.csv   # 没有类型数据时不设，并跳过 typed 两组
+mkdir -p logs;ids=();V="exact_both exact_recovery exact_mix shift_exact_mix shift_exact_recovery"
+[ -n "${DELISTING_TYPES:-}" ] && V="$V typed shift_typed"
+for v in $V; do ids+=($(sbatch --parsable -J s3_$v run_step3.slurm $v)); done
+sbatch -J s3_compare --dependency=afterok:$(IFS=:;echo "${ids[*]}") run_step3.slurm compare
+```
+
+季节运行按 landmark 的日历日逐日计算预测，评分比之前慢，每组约 20–60 分钟。`compare` 作业先跑 `solver_selftest.py`（新增三原因求解、精确日历估计与暴露、混合权重的自检）和 `regression_check.py`（用当前代码重拟合 2024 年的冻结、all_global 与第 2 步三组运行并逐项比对；核对第 2、3 步各运行中不应改变的方法的逐周评分），再输出两种评价口径：
+
+- `step3_compare_all/`：2023–2025 年合并（与前两步相同的口径）；
+- `step3_compare_2024on/`：只含 2024、2025 年。
+
+两份 `phase_summary.md` 开头都是固定的配对比较表，回答上表各行的问题；完整数字在 `phase_compare_pairs.csv`，各运行的季节曲线、混合权重、风险比和类型计数在 `audit/fit_{year}.json`。

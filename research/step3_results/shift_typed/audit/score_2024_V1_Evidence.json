@@ -1,0 +1,13 @@
+{
+  "integration": "frozen exact step primitive",
+  "status": "passed",
+  "year": 2024,
+  "method": "V1_Evidence",
+  "all_evaluation_weeks": 2541,
+  "mature": {
+    "6": 2389,
+    "12": 2171,
+    "18": 1850,
+    "24": 1081
+  }
+}

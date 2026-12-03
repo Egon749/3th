@@ -1,0 +1,136 @@
+{
+  "timestamp_utc": "2026-12-03T12:14:57.793130+00:00",
+  "cwd": "/home/lemon/LLMworkspace/fdrsf_step3_20261203/repo/research",
+  "environment": {
+    "FROZEN_RUN": "/home/lemon/LLMworkspace/fdrsf_parameter_evidence_full_comparison_v1_20261202/validation_full",
+    "V1_ROOT": "/home/lemon/LLMworkspace/fdrsf_parameter_evidence_full_comparison_v1_20261202/validation_full/private/input_v1",
+    "ALLG_RUN": "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/repo/research/allweeks_all_global",
+    "DELISTING_TYPES": "/home/lemon/LLMworkspace/fdrsf_step3_20261203/private/delisting_types.csv"
+  },
+  "jobs": [
+    {
+      "variant": "exact_both",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "s3_exact_both",
+        "run_step3.slurm",
+        "exact_both"
+      ],
+      "stdout": "2918\n",
+      "stderr": "",
+      "returncode": 0,
+      "job_id": "2918"
+    },
+    {
+      "variant": "exact_recovery",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "s3_exact_recovery",
+        "run_step3.slurm",
+        "exact_recovery"
+      ],
+      "stdout": "2919\n",
+      "stderr": "",
+      "returncode": 0,
+      "job_id": "2919"
+    },
+    {
+      "variant": "exact_mix",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "s3_exact_mix",
+        "run_step3.slurm",
+        "exact_mix"
+      ],
+      "stdout": "2920\n",
+      "stderr": "",
+      "returncode": 0,
+      "job_id": "2920"
+    },
+    {
+      "variant": "shift_exact_mix",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "s3_shift_exact_mix",
+        "run_step3.slurm",
+        "shift_exact_mix"
+      ],
+      "stdout": "2921\n",
+      "stderr": "",
+      "returncode": 0,
+      "job_id": "2921"
+    },
+    {
+      "variant": "shift_exact_recovery",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "s3_shift_exact_recovery",
+        "run_step3.slurm",
+        "shift_exact_recovery"
+      ],
+      "stdout": "2922\n",
+      "stderr": "",
+      "returncode": 0,
+      "job_id": "2922"
+    },
+    {
+      "variant": "typed",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "s3_typed",
+        "run_step3.slurm",
+        "typed"
+      ],
+      "stdout": "2923\n",
+      "stderr": "",
+      "returncode": 0,
+      "job_id": "2923"
+    },
+    {
+      "variant": "shift_typed",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "s3_shift_typed",
+        "run_step3.slurm",
+        "shift_typed"
+      ],
+      "stdout": "2924\n",
+      "stderr": "",
+      "returncode": 0,
+      "job_id": "2924"
+    },
+    {
+      "variant": "compare",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "s3_compare",
+        "--dependency=afterok:2918:2919:2920:2921:2922:2923:2924",
+        "run_step3.slurm",
+        "compare"
+      ],
+      "stdout": "2925\n",
+      "stderr": "",
+      "returncode": 0,
+      "job_id": "2925"
+    }
+  ],
+  "supplied_slurm_sha256": "1e7d97c4e0c8b1c3fd0b2248753257dc04628764517973b171209c486515f593",
+  "experiment_retries": 0,
+  "original_entrypoint_unchanged": true
+}

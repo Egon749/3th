@@ -1,0 +1,44 @@
+SOLVER SELFTEST passed
+Input snapshot ready 45
+Leaf statistics 2024 17 311 first
+Leaf statistics 2024 43 609 first
+Leaf statistics 2024 101 907 first
+Leaf estimates 2024 907 first interval none
+fit validation_full identical
+Input snapshot ready 45
+Leaf statistics 2024 17 311 all_global
+Leaf statistics 2024 43 609 all_global
+Leaf statistics 2024 101 907 all_global
+Leaf estimates 2024 907 all_global interval none
+fit allweeks_all_global identical
+Input snapshot ready 45
+Leaf statistics 2024 17 311 all_global
+Leaf statistics 2024 43 609 all_global
+Leaf statistics 2024 101 907 all_global
+Leaf estimates 2024 907 all_global leaf none
+fit step2_leaf identical
+Input snapshot ready 45
+Leaf statistics 2024 17 311 all_global
+Leaf statistics 2024 43 609 all_global
+Leaf statistics 2024 101 907 all_global
+Leaf estimates 2024 907 all_global shift_leaf none
+fit step2_shift identical
+Input snapshot ready 45
+Leaf statistics 2024 17 311 all_global
+Leaf statistics 2024 43 609 all_global
+Leaf statistics 2024 101 907 all_global
+Leaf estimates 2024 907 all_global interval calendar
+fit step2_season identical
+scores step2_leaf identical
+scores step2_shift identical
+scores step2_season identical
+scores step3_exact_both identical
+scores step3_exact_recovery identical
+scores step3_exact_mix identical
+scores step3_shift_exact_mix identical
+scores step3_shift_exact_recovery identical
+scores step3_typed identical
+scores step3_shift_typed identical
+REGRESSION passed
+Phase report written to step3_compare_all
+Phase report written to step3_compare_2024on

@@ -1,0 +1,66 @@
+Input snapshot ready 45
+Leaf statistics 2023 17 271 all_global
+Leaf statistics 2023 43 562 all_global
+Leaf statistics 2024 17 311 all_global
+Leaf statistics 2025 17 299 all_global
+Leaf statistics 2023 101 844 all_global
+Leaf statistics 2024 43 609 all_global
+Leaf statistics 2025 43 614 all_global
+Leaf statistics 2024 101 907 all_global
+Leaf statistics 2025 101 924 all_global
+Leaf estimates 2023 844 all_global shift_leaf exact
+Leaf estimates 2024 907 all_global shift_leaf exact
+Leaf estimates 2025 924 all_global shift_leaf exact
+SCORED 2025 Recent {'integration_breaks': 503, 'quadrature_order': 8, 'check_order': 16, 'max_integral_difference': 1.226680979016237e-10, 'max_IBS_difference': 2.1516517098201884e-13, 'status': 'passed', 'year': 2025, 'method': 'Recent', 'all_evaluation_weeks': 3410, 'mature': {'6': 2807, '12': 1627, '18': 201, '24': 0}}
+SCORED 2025 Pooled {'integration_breaks': 503, 'quadrature_order': 8, 'check_order': 16, 'max_integral_difference': 2.2737367544323206e-13, 'max_IBS_difference': 1.2562081516200666e-15, 'status': 'passed', 'year': 2025, 'method': 'Pooled', 'all_evaluation_weeks': 3410, 'mature': {'6': 2807, '12': 1627, '18': 201, '24': 0}}
+SCORED 2024 Recent {'integration_breaks': 627, 'quadrature_order': 8, 'check_order': 16, 'max_integral_difference': 3.609557097661309e-12, 'max_IBS_difference': 5.684341886080802e-15, 'status': 'passed', 'year': 2024, 'method': 'Recent', 'all_evaluation_weeks': 2541, 'mature': {'6': 2389, '12': 2171, '18': 1850, '24': 1081}}
+SCORED 2023 Recent {'integration_breaks': 725, 'quadrature_order': 8, 'check_order': 16, 'max_integral_difference': 2.2737367544323206e-13, 'max_IBS_difference': 1.0871692131848528e-15, 'status': 'passed', 'year': 2023, 'method': 'Recent', 'all_evaluation_weeks': 2861, 'mature': {'6': 2772, '12': 2630, '18': 2462, '24': 2167}}
+SCORED 2025 Fixed {'integration_breaks': 503, 'quadrature_order': 8, 'check_order': 16, 'max_integral_difference': 2.2737367544323206e-13, 'max_IBS_difference': 1.0871692131848528e-15, 'status': 'passed', 'year': 2025, 'method': 'Fixed', 'all_evaluation_weeks': 3410, 'mature': {'6': 2807, '12': 1627, '18': 201, '24': 0}}
+SCORED 2024 Pooled {'integration_breaks': 627, 'quadrature_order': 8, 'check_order': 16, 'max_integral_difference': 3.296918293926865e-12, 'max_IBS_difference': 5.2877598940286525e-15, 'status': 'passed', 'year': 2024, 'method': 'Pooled', 'all_evaluation_weeks': 2541, 'mature': {'6': 2389, '12': 2171, '18': 1850, '24': 1081}}
+SCORED 2025 Evidence_param {'integration_breaks': 503, 'quadrature_order': 8, 'check_order': 16, 'max_integral_difference': 1.1871748029079754e-10, 'max_IBS_difference': 2.1395987277087995e-13, 'status': 'passed', 'year': 2025, 'method': 'Evidence_param', 'all_evaluation_weeks': 3410, 'mature': {'6': 2807, '12': 1627, '18': 201, '24': 0}}
+SCORED 2025 B-grid {'integration': 'frozen exact step primitive', 'status': 'passed', 'year': 2025, 'method': 'B-grid', 'all_evaluation_weeks': 3410, 'mature': {'6': 2807, '12': 1627, '18': 201, '24': 0}}
+SCORED 2025 B-native {'integration': 'frozen exact step primitive', 'status': 'passed', 'year': 2025, 'method': 'B-native', 'all_evaluation_weeks': 3410, 'mature': {'6': 2807, '12': 1627, '18': 201, '24': 0}}
+SCORED 2025 V1_Evidence {'integration': 'frozen exact step primitive', 'status': 'passed', 'year': 2025, 'method': 'V1_Evidence', 'all_evaluation_weeks': 3410, 'mature': {'6': 2807, '12': 1627, '18': 201, '24': 0}}
+SCORED 2023 Pooled {'integration_breaks': 725, 'quadrature_order': 8, 'check_order': 16, 'max_integral_difference': 1.7053025658242404e-13, 'max_IBS_difference': 1.2562081516200666e-15, 'status': 'passed', 'year': 2023, 'method': 'Pooled', 'all_evaluation_weeks': 2861, 'mature': {'6': 2772, '12': 2630, '18': 2462, '24': 2167}}
+SCORED 2024 Fixed {'integration_breaks': 627, 'quadrature_order': 8, 'check_order': 16, 'max_integral_difference': 3.325340003357269e-12, 'max_IBS_difference': 5.450738794872001e-15, 'status': 'passed', 'year': 2024, 'method': 'Fixed', 'all_evaluation_weeks': 2541, 'mature': {'6': 2389, '12': 2171, '18': 1850, '24': 1081}}
+SCORED 2024 Evidence_param {'integration_breaks': 627, 'quadrature_order': 8, 'check_order': 16, 'max_integral_difference': 3.467448550509289e-12, 'max_IBS_difference': 5.450738794872001e-15, 'status': 'passed', 'year': 2024, 'method': 'Evidence_param', 'all_evaluation_weeks': 2541, 'mature': {'6': 2389, '12': 2171, '18': 1850, '24': 1081}}
+SCORED 2024 B-grid {'integration': 'frozen exact step primitive', 'status': 'passed', 'year': 2024, 'method': 'B-grid', 'all_evaluation_weeks': 2541, 'mature': {'6': 2389, '12': 2171, '18': 1850, '24': 1081}}
+SCORED 2024 B-native {'integration': 'frozen exact step primitive', 'status': 'passed', 'year': 2024, 'method': 'B-native', 'all_evaluation_weeks': 2541, 'mature': {'6': 2389, '12': 2171, '18': 1850, '24': 1081}}
+SCORED 2024 V1_Evidence {'integration': 'frozen exact step primitive', 'status': 'passed', 'year': 2024, 'method': 'V1_Evidence', 'all_evaluation_weeks': 2541, 'mature': {'6': 2389, '12': 2171, '18': 1850, '24': 1081}}
+SCORED 2023 Fixed {'integration_breaks': 725, 'quadrature_order': 8, 'check_order': 16, 'max_integral_difference': 2.2737367544323206e-13, 'max_IBS_difference': 1.0991821326675583e-15, 'status': 'passed', 'year': 2023, 'method': 'Fixed', 'all_evaluation_weeks': 2861, 'mature': {'6': 2772, '12': 2630, '18': 2462, '24': 2167}}
+SCORED 2023 Evidence_param {'integration_breaks': 725, 'quadrature_order': 8, 'check_order': 16, 'max_integral_difference': 2.2737367544323206e-13, 'max_IBS_difference': 1.3901923090958482e-15, 'status': 'passed', 'year': 2023, 'method': 'Evidence_param', 'all_evaluation_weeks': 2861, 'mature': {'6': 2772, '12': 2630, '18': 2462, '24': 2167}}
+SCORED 2023 B-grid {'integration': 'frozen exact step primitive', 'status': 'passed', 'year': 2023, 'method': 'B-grid', 'all_evaluation_weeks': 2861, 'mature': {'6': 2772, '12': 2630, '18': 2462, '24': 2167}}
+SCORED 2023 B-native {'integration': 'frozen exact step primitive', 'status': 'passed', 'year': 2023, 'method': 'B-native', 'all_evaluation_weeks': 2861, 'mature': {'6': 2772, '12': 2630, '18': 2462, '24': 2167}}
+SCORED 2023 V1_Evidence {'integration': 'frozen exact step primitive', 'status': 'passed', 'year': 2023, 'method': 'V1_Evidence', 'all_evaluation_weeks': 2861, 'mature': {'6': 2772, '12': 2630, '18': 2462, '24': 2167}}
+VERIFIED 12 annual-methods
+year  companies  weeks         method        D        R        S    joint
+2023         36   2462         B-grid 0.206420 0.171603 0.198960 0.576983
+2023         36   2462       B-native 0.205074 0.175307 0.196787 0.577168
+2023         36   2462 Evidence_param 0.195578 0.163656 0.199625 0.558859
+2023         36   2462          Fixed 0.195670 0.163118 0.200445 0.559232
+2023         36   2462         Pooled 0.195683 0.162905 0.200506 0.559095
+2023         36   2462         Recent 0.195719 0.167100 0.199659 0.562477
+2023         36   2462    V1_Evidence 0.207819 0.165607 0.205014 0.578439
+2024         45   1850         B-grid 0.269017 0.159806 0.218016 0.646839
+2024         45   1850       B-native 0.265910 0.163019 0.211678 0.640608
+2024         45   1850 Evidence_param 0.240992 0.135923 0.218015 0.594930
+2024         45   1850          Fixed 0.240731 0.136678 0.218455 0.595864
+2024         45   1850         Pooled 0.240812 0.136724 0.218579 0.596115
+2024         45   1850         Recent 0.240257 0.136327 0.215295 0.591878
+2024         45   1850    V1_Evidence 0.258611 0.147905 0.222764 0.629281
+2025         52    201         B-grid 0.056593 0.116947 0.170358 0.343899
+2025         52    201       B-native 0.057217 0.125577 0.183723 0.366518
+2025         52    201 Evidence_param 0.079254 0.082933 0.166698 0.328886
+2025         52    201          Fixed 0.078148 0.084259 0.167382 0.329789
+2025         52    201         Pooled 0.078045 0.084253 0.167349 0.329646
+2025         52    201         Recent 0.079119 0.081281 0.164428 0.324828
+2025         52    201    V1_Evidence 0.071538 0.083194 0.153389 0.308121
+ all        133   4513         B-grid 0.169021 0.146242 0.194225 0.509488
+ all        133   4513       B-native 0.167849 0.151706 0.196718 0.516273
+ all        133   4513 Evidence_param 0.165464 0.122712 0.192973 0.481149
+ all        133   4513          Fixed 0.164967 0.123340 0.193612 0.481919
+ all        133   4513         Pooled 0.164958 0.123295 0.193657 0.481911
+ all        133   4513         Recent 0.165200 0.123135 0.191174 0.479509
+ all        133   4513    V1_Evidence 0.171722 0.127396 0.190835 0.489953
+Analysis supplements completed
+Phase report written to /home/lemon/LLMworkspace/fdrsf_step3_20261203/repo/research/step3_shift_exact_recovery/results/phase

@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "mode": "full",
+  "original_inputs_unchanged": true,
+  "sampling": "all_global",
+  "evidence": "shift_leaf",
+  "season": "exact",
+  "season_causes": "typed"
+}

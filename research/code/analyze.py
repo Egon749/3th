@@ -18,7 +18,7 @@ def run(out):
         phases=None
         if 'season' in model:
             test=pd.read_parquet(out/f'private/input_v1/baseline/data/{y}_test_rows.parquet',columns=['row_id','landmark']);assert np.array_equal(test.row_id,rt['row_ids'])
-            phases=landmark_phase(test.landmark)
+            phases=season_phase(model,test.landmark)
         tailfraction=np.zeros(len(base));eqtime=np.zeros(len(base));eqforest=np.zeros(len(base));maxdiff=np.zeros(len(base))
         for hh in np.unique(h):
             ii=h==hh;alltail=W@((np.maximum(0,hh-model['tau'])/hh)*(~model['fallback']))

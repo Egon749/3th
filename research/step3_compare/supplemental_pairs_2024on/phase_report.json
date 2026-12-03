@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "runs": [
+    [
+      "allg",
+      "/home/lemon/LLMworkspace/fdrsf_allweeks_step1_20261203/repo/research/allweeks_all_global"
+    ],
+    [
+      "exM",
+      "/home/lemon/LLMworkspace/fdrsf_step3_20261203/repo/research/step3_exact_mix"
+    ],
+    [
+      "exR",
+      "/home/lemon/LLMworkspace/fdrsf_step3_20261203/repo/research/step3_exact_recovery"
+    ],
+    [
+      "sxM",
+      "/home/lemon/LLMworkspace/fdrsf_step3_20261203/repo/research/step3_shift_exact_mix"
+    ],
+    [
+      "sxR",
+      "/home/lemon/LLMworkspace/fdrsf_step3_20261203/repo/research/step3_shift_exact_recovery"
+    ]
+  ],
+  "reference": "B-grid",
+  "bootstrap_reps": 1000,
+  "bootstrap_seed": 20261202,
+  "years": [
+    2024,
+    2025
+  ],
+  "compare": [
+    [
+      "sxM:Evidence_param",
+      "exR:Recent"
+    ],
+    [
+      "sxR:Evidence_param",
+      "allg:Pooled"
+    ],
+    [
+      "sxR:Evidence_param",
+      "exM:Recent"
+    ]
+  ],
+  "deadline": "04-30",
+  "phase_bins_months": [
+    "0-3",
+    "3-6",
+    "6-9",
+    "9-12"
+  ],
+  "methods": [
+    "allg:Recent",
+    "allg:Pooled",
+    "allg:Fixed",
+    "allg:Evidence_param",
+    "B-grid",
+    "B-native",
+    "V1_Evidence",
+    "exM:Recent",
+    "exM:Pooled",
+    "exM:Fixed",
+    "exM:Evidence_param",
+    "exR:Recent",
+    "exR:Pooled",
+    "exR:Fixed",
+    "exR:Evidence_param",
+    "sxM:Recent",
+    "sxM:Pooled",
+    "sxM:Fixed",
+    "sxM:Evidence_param",
+    "sxR:Recent",
+    "sxR:Pooled",
+    "sxR:Fixed",
+    "sxR:Evidence_param"
+  ],
+  "weeks": 278898
+}

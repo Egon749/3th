@@ -1,0 +1,7 @@
+variant,year,delisted_training_companies,trading,other,missing_type_counted_as_other
+typed,2023,28,7,21,0
+typed,2024,43,13,30,0
+typed,2025,68,31,37,0
+shift_typed,2023,28,7,21,0
+shift_typed,2024,43,13,30,0
+shift_typed,2025,68,31,37,0

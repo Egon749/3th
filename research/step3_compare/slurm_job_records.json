@@ -1,0 +1,95 @@
+{
+  "status": "completed",
+  "jobs": [
+    {
+      "variant": "exact_both",
+      "job_id": "2918",
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "00:25:06",
+      "StartTime_UTC": "2026-12-03T12:14:58+00:00",
+      "StartTime_New_York": "2026-12-03T07:14:58-05:00",
+      "EndTime_UTC": "2026-12-03T12:40:04+00:00",
+      "EndTime_New_York": "2026-12-03T07:40:04-05:00"
+    },
+    {
+      "variant": "exact_recovery",
+      "job_id": "2919",
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "00:24:32",
+      "StartTime_UTC": "2026-12-03T12:40:04+00:00",
+      "StartTime_New_York": "2026-12-03T07:40:04-05:00",
+      "EndTime_UTC": "2026-12-03T13:04:36+00:00",
+      "EndTime_New_York": "2026-12-03T08:04:36-05:00"
+    },
+    {
+      "variant": "exact_mix",
+      "job_id": "2920",
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "00:24:49",
+      "StartTime_UTC": "2026-12-03T13:04:36+00:00",
+      "StartTime_New_York": "2026-12-03T08:04:36-05:00",
+      "EndTime_UTC": "2026-12-03T13:29:25+00:00",
+      "EndTime_New_York": "2026-12-03T08:29:25-05:00"
+    },
+    {
+      "variant": "shift_exact_mix",
+      "job_id": "2921",
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "00:24:30",
+      "StartTime_UTC": "2026-12-03T13:29:25+00:00",
+      "StartTime_New_York": "2026-12-03T08:29:25-05:00",
+      "EndTime_UTC": "2026-12-03T13:53:55+00:00",
+      "EndTime_New_York": "2026-12-03T08:53:55-05:00"
+    },
+    {
+      "variant": "shift_exact_recovery",
+      "job_id": "2922",
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "00:24:22",
+      "StartTime_UTC": "2026-12-03T13:53:55+00:00",
+      "StartTime_New_York": "2026-12-03T08:53:55-05:00",
+      "EndTime_UTC": "2026-12-03T14:18:17+00:00",
+      "EndTime_New_York": "2026-12-03T09:18:17-05:00"
+    },
+    {
+      "variant": "typed",
+      "job_id": "2923",
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "00:25:23",
+      "StartTime_UTC": "2026-12-03T14:18:17+00:00",
+      "StartTime_New_York": "2026-12-03T09:18:17-05:00",
+      "EndTime_UTC": "2026-12-03T14:43:40+00:00",
+      "EndTime_New_York": "2026-12-03T09:43:40-05:00"
+    },
+    {
+      "variant": "shift_typed",
+      "job_id": "2924",
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "00:26:01",
+      "StartTime_UTC": "2026-12-03T14:43:40+00:00",
+      "StartTime_New_York": "2026-12-03T09:43:40-05:00",
+      "EndTime_UTC": "2026-12-03T15:09:41+00:00",
+      "EndTime_New_York": "2026-12-03T10:09:41-05:00"
+    },
+    {
+      "variant": "compare",
+      "job_id": "2925",
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "00:06:11",
+      "StartTime_UTC": "2026-12-03T15:09:41+00:00",
+      "StartTime_New_York": "2026-12-03T10:09:41-05:00",
+      "EndTime_UTC": "2026-12-03T15:15:52+00:00",
+      "EndTime_New_York": "2026-12-03T10:15:52-05:00"
+    }
+  ],
+  "experiment_failures": [],
+  "experiment_reruns": []
+}
