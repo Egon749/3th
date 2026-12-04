@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "zip_sha256": "b134f58d144c6d05420a7028fa5c04e579c82c2782532e1814013b5d7a59fcc5",
+  "all_manifest_hashes_verified": true,
+  "actual_zip_unpacked_entrypoint": true,
+  "stdout": "SELFTEST PASSED 12\nSAFE SELFTEST PASSED 5\n",
+  "stderr": ""
+}

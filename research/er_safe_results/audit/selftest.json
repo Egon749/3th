@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "tests": [
+    {
+      "case": "quadratic_identity_and_independent_event_time_integration",
+      "max_quadratic_error": 5.828670879282072e-16,
+      "max_integration_error": 5.828670879282072e-16
+    },
+    {
+      "case": "interior_boundary_and_identity_optima",
+      "status": "passed"
+    },
+    {
+      "case": "analytic_minimum_vs_1001_point_independent_search",
+      "gamma": 0.369790025668163,
+      "status": "passed"
+    },
+    {
+      "case": "guard_accept_reject_and_exact_identity",
+      "status": "passed"
+    },
+    {
+      "case": "correct_baseline_never_forced_away",
+      "status": "passed"
+    }
+  ],
+  "ER_selftest_status": "passed"
+}

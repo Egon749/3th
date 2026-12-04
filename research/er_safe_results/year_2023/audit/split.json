@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "year": 2023,
+  "split_before_training": true,
+  "company_sets_pairwise_disjoint": true,
+  "cutoff": "2023-01-01 00:00:00+08:00",
+  "source_hashes": {
+    "baseline/data/2023_train.npz": "de4c7f7c8b717b7b84eab2039d3dfb8c4ce0f742acc2f9cff7c78f4b17bc459c",
+    "baseline/data/2023_train_rows.parquet": "0ca8ea6e3bc4a28c307deab6d0c40f5bb221a3dd2f58d590b57f85b337c4a975",
+    "config.json": "f5833e6d29c77902e049b089dd40448800cb9be5aa866645615e3f42d1b8b338"
+  },
+  "no_nonadministrative_censoring": true,
+  "no_unclipped_future_outcome_columns_loaded": true,
+  "counts": {
+    "train": 249,
+    "tune": 32,
+    "certify": 28
+  }
+}

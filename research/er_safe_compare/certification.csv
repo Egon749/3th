@@ -1,0 +1,4 @@
+gamma_deployed,reason,mean_difference_normalized,upper_bound_normalized,radius_normalized,n_companies,accepted,year,gamma_tuned,alpha,target,locked_at_utc,status
+0.0,exact_baseline_identity,0.0,0.0,0.0,28,True,2023,0.0,0.016666666666666666,recent-company supported observable curves before deployment,2026-12-04T12:11:39.868198+00:00,passed
+0.0,exact_baseline_identity,0.0,0.0,0.0,29,True,2024,0.0,0.016666666666666666,recent-company supported observable curves before deployment,2026-12-04T12:11:56.853249+00:00,passed
+0.0,insufficient_independent_evidence,-0.008106384464680162,0.5760129356961711,0.5841193201608512,24,False,2025,1.0,0.016666666666666666,recent-company supported observable curves before deployment,2026-12-04T12:12:14.018690+00:00,passed

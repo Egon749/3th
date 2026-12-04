@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "model_failures": [],
+  "retries": [],
+  "threshold_changes": [],
+  "execution_note": "Year jobs submitted after frozen fitting-source manifest and selftests; public reproduce.sh --finish-existing completed audit and comparison. Reporting/orchestration files were completed after fit-source freeze; no fitting source or protocol changed."
+}

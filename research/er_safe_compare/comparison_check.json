@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "methods": 4,
+  "annual_forests_retrained": 9,
+  "matching_rows_and_maturity": true,
+  "calibration_rule_unchanged": true,
+  "all_guarded_equal_baseline": true,
+  "evaluation_weeks": 7968
+}

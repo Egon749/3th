@@ -1,0 +1,14 @@
+{
+  "year": 2025,
+  "gamma_tuned": 1.0,
+  "A": 0.003224382264381631,
+  "B": -0.0052471298451816405,
+  "baseline_objective": 0.4071662459580603,
+  "tuned_objective": 0.39989636853207866,
+  "improvement": 0.007269877425981619,
+  "companies": 36,
+  "weeks": 1918,
+  "direct_quadratic_error": 1.1102230246251565e-16,
+  "status": "passed",
+  "locked_at_utc": "2026-12-04T12:12:13.880929+00:00"
+}

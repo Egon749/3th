@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "year": 2025,
+  "seconds": 94.67842531204224,
+  "forests_retrained": 3,
+  "outer_tree_count": 96,
+  "gamma_tuned": 1.0,
+  "gamma_deployed": 0.0,
+  "original_products_never_written": true,
+  "no_refitting_after_certification": true,
+  "calibration_sample_noninferiority": true
+}

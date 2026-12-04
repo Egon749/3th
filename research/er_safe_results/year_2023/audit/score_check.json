@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "evaluation_started_at_utc": "2026-12-04T12:11:40.703612+00:00",
+  "calibration_locked_before_evaluation": true,
+  "evaluation_company_count": 36,
+  "evaluation_weeks": 2861,
+  "no_evaluation_company_in_train_tune_certify": true,
+  "scoring": "unchanged frozen exact-step integration and natural-month maturity"
+}

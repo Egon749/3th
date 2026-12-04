@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "year": 2024,
+  "split_before_training": true,
+  "company_sets_pairwise_disjoint": true,
+  "cutoff": "2024-01-01 00:00:00+08:00",
+  "source_hashes": {
+    "baseline/data/2024_train.npz": "2fde7ce1307a94a85085cf3ac2553cbdd83646a7985194457b44d3a7e76930af",
+    "baseline/data/2024_train_rows.parquet": "9c41506d818263f34039806b433e0a2f072b19ba071e5913ccdb79596bb20ea4",
+    "config.json": "f5833e6d29c77902e049b089dd40448800cb9be5aa866645615e3f42d1b8b338"
+  },
+  "no_nonadministrative_censoring": true,
+  "no_unclipped_future_outcome_columns_loaded": true,
+  "counts": {
+    "train": 283,
+    "tune": 33,
+    "certify": 29
+  }
+}

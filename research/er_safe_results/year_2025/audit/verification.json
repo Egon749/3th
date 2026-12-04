@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "probability_and_q2_passed": true,
+  "baseline_nested_exactly": true,
+  "full_curve_mix_not_transition_mix": true,
+  "fixed_tree_weights": true,
+  "reference_training_only": true,
+  "max_reconstruction_error": 2.4424906541753444e-15,
+  "max_probability_sum_error": 2.7755575615628914e-15
+}

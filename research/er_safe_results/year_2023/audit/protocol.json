@@ -1,0 +1,143 @@
+{
+  "version": "fdrsf_er_safe_mixture_v1_20261204",
+  "baseline_commit": "e448d6de817d89ad3929b1244fdfb94d13e7efb3",
+  "years": [
+    2023,
+    2024,
+    2025
+  ],
+  "seeds": [
+    17,
+    43,
+    101
+  ],
+  "months": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "outer_split_key": "fdrsf_er_safe_mixture_v1_20261204",
+  "outer_split": "sha256(key:company) first eight bytes big-endian modulo 5; recent buckets 0/1/2 train, 3 tune, 4 certify; all old companies train",
+  "source_boundary": "entry_year >= deployment_year - 3 is recent",
+  "training": "retrain 3 x 32 B trees each year, original config; cut quantiles, AJ, bootstrap and product-Q use only training companies",
+  "er": {
+    "version": "fdrsf_er_symmetric_readout_v1_20261204",
+    "baseline_commit": "4ffc57a708ab6dee582c3fcdba5696ce9f220af0",
+    "years": [
+      2023,
+      2024,
+      2025
+    ],
+    "seeds": [
+      17,
+      43,
+      101
+    ],
+    "months": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "methods": [
+      "ER_Hierarchical",
+      "Linear_Hierarchical",
+      "Recent_AJ",
+      "Pooled_AJ",
+      "Root_AJ"
+    ],
+    "role_seed": 20261204,
+    "roles": 6,
+    "role_assignment": "sha256(role_key_version:code), identical to original ER",
+    "roles_by_layer": {
+      "ancestor": [
+        0,
+        1,
+        2
+      ],
+      "leaf": [
+        3,
+        4,
+        5
+      ]
+    },
+    "root": "inbag pooled weighted AJ; no calibration at root",
+    "evidence_weights": [
+      0.5,
+      0.5
+    ],
+    "confidence_scale_delta": 0.05,
+    "evidence_scale": "sqrt(log(2*K/delta)/(2*n_distinct_companies))",
+    "contour": "epsilon/(epsilon + mean_company_loss - minimum_mean_company_loss)",
+    "reliability": "max(0,1-mean_company_Brier-sqrt(log(4/delta)/(2*n_distinct_companies)))",
+    "reliability_scope": "one value per tree, layer, evidence module; independent reserved OOB company group",
+    "zero_reliability_policy": "disable module; do not claim this follows automatically from ER weight formula",
+    "ER_eta": "w/(1+w-r)",
+    "ER_normalization": "1 - raw_empty_conflict - raw_Phi_residual",
+    "readout": "allocate every focal set uniformly over its members; no ancestor privilege",
+    "sampling": "all weeks, company total base weight 1, original company bootstrap multiplicities; no leaf rescale needed for AJ",
+    "calibration_population": "recent entry years year-3 through year-1; OOB in the same tree; six disjoint company groups",
+    "loss": "conditional three-state Brier / 2, at risk at interval start and calendar maturity at interval end; average applicable records and intervals within company",
+    "grid": "frozen 30-day edges; exact-time weighted AJ then bin; right-continuous grid step prediction",
+    "unsupported": "source unavailable if max follow-up < right edge or conditional survival is zero; root unsupported tails are NaN; joint comparisons require all leaves supported",
+    "source_boundary": "old entry_year < year-3; recent entry_year >= year-3",
+    "bootstrap_reps": 1000,
+    "bootstrap_seed": 20261204,
+    "comparators": [
+      "ER_previous",
+      "Linear_Hierarchical",
+      "Recent_AJ",
+      "Pooled_AJ",
+      "Root_AJ",
+      "B-grid",
+      "B-native",
+      "allg:Recent",
+      "allg:Pooled",
+      "sxR:Evidence_param"
+    ],
+    "primary": "descriptive paired company-equal joint IBS at 6,12,18 natural months: symmetric ER vs previous ER and same-grid controls; no tuning",
+    "secondary": "2024-2025, yearly, 24-month support, D/R/S, O/E; fixed models bootstrap only, no prospective claim",
+    "no_search": true,
+    "no_forest_training": true,
+    "outer_weights": "member 1/3; tree within member 1/32",
+    "numerical_tolerances": {
+      "probability": 1e-12,
+      "decomposition": 1e-10,
+      "AJ_reproduction": 1e-10
+    },
+    "role_key_version": "fdrsf_er_network_v1_20261204",
+    "intervention": "readout operator only; recompute upstream/downstream evidence and reliabilities using unchanged deployment-preceding rules"
+  },
+  "primary_objective": "company-equal joint Brier integrated exactly from 0 to min(calendar maturity at deployment cutoff, training-derived common forest support); average complete supported record IBS within company then companies",
+  "tuning": "one gamma per year; mix complete S/D/R curves at every leaf, constant over x, states, trees and time; exact clipped quadratic optimum",
+  "methods": [
+    "Pooled_AJ",
+    "ER_symmetric",
+    "Tuned_mix",
+    "Guarded_mix"
+  ],
+  "certification": {
+    "loss_normalization": "joint IBS / 2 in [0,1]",
+    "difference_range": [
+      -1,
+      1
+    ],
+    "family_alpha": 0.05,
+    "annual_alpha": 0.016666666666666666,
+    "upper_bound": "mean paired company difference + sqrt(2*log(1/annual_alpha)/n)",
+    "decision": "gamma=0: exact baseline identity; otherwise deploy tuned gamma only if upper bound <= 0; else gamma=0",
+    "assumptions": "iid company clusters from the same supported-curve target population, fixed predictors and gamma independent of certification labels; not an assumption-free guarantee for shifted future cohorts"
+  },
+  "bootstrap_reps": 1000,
+  "bootstrap_seed": 20261204,
+  "no_hyperparameter_search": true,
+  "no_refit_after_certification": true,
+  "prospective_claim": false,
+  "old_products_read_only": true,
+  "numerical_tolerances": {
+    "probability": 1e-12,
+    "decomposition": 1e-10,
+    "objective": 1e-10
+  }
+}

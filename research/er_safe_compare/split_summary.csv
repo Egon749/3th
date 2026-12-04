@@ -1,0 +1,10 @@
+year,role,companies,weeks,recent_companies,D_companies,R_companies,no_observed_event_companies
+2023,train,249,18733,71,24,187,38
+2023,tune,32,2134,32,2,15,15
+2023,certify,28,1805,28,2,11,15
+2024,train,283,22442,51,34,218,31
+2024,tune,33,1969,33,4,9,20
+2024,certify,29,1695,29,5,12,12
+2025,train,330,26370,53,50,245,35
+2025,tune,36,1918,36,11,10,15
+2025,certify,24,1356,24,7,7,10

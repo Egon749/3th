@@ -1,0 +1,4 @@
+year,seed,seconds,trees,leaves,training_companies,training_rows,max_path_variables,reload_error,model_sha256,cutpoints_training_only,bootstrap_verified
+2024,17,4.791319847106934,32,266,283,22442,2,0.0,1904595dd73dadcf003ee951f0e54092b28538e0ed942bea2dcb86d48298c5b8,True,True
+2024,43,4.958985090255737,32,267,283,22442,2,0.0,cb389faafcd9817ebdbfca0841471133f84de32824d3a85e1c3487c39e77470c,True,True
+2024,101,5.14263129234314,32,297,283,22442,2,0.0,32e78aa60413a01d1b9f38237dfce1fbd744206e25eb00a2fb8ab6129fe24c0f,True,True

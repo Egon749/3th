@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "years": [
+    {
+      "year": 2023,
+      "train_companies": 249,
+      "tune_companies": 32,
+      "certify_companies": 28,
+      "cuts_and_bootstrap_training_only": true,
+      "original_training_rows_exact_subset": true,
+      "gamma_independently_recomputed": true,
+      "gate_independently_recomputed": true,
+      "decision_locked_before_test_loading": true
+    },
+    {
+      "year": 2024,
+      "train_companies": 283,
+      "tune_companies": 33,
+      "certify_companies": 29,
+      "cuts_and_bootstrap_training_only": true,
+      "original_training_rows_exact_subset": true,
+      "gamma_independently_recomputed": true,
+      "gate_independently_recomputed": true,
+      "decision_locked_before_test_loading": true
+    },
+    {
+      "year": 2025,
+      "train_companies": 330,
+      "tune_companies": 36,
+      "certify_companies": 24,
+      "cuts_and_bootstrap_training_only": true,
+      "original_training_rows_exact_subset": true,
+      "gamma_independently_recomputed": true,
+      "gate_independently_recomputed": true,
+      "decision_locked_before_test_loading": true
+    }
+  ],
+  "max_independent_integral_error": 6.859747145315787e-16,
+  "max_gamma_error": 0.0,
+  "max_forest_mixture_error": 0.0,
+  "max_full_probability_sum_error": 1.6653345369377348e-15,
+  "code_frozen_during_training": true,
+  "statistical_iid_and_distributional_assumptions_not_empirically_proven": true
+}

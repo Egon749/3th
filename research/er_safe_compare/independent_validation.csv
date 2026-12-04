@@ -1,0 +1,10 @@
+year,method,reference,difference,relative,CI_low,CI_high,companies,scope
+2023,ER_symmetric,Pooled_AJ,0.007589246026270804,0.030240216211317738,0.001701534896559739,0.014026594313540725,28,certification_supported_curves_descriptive
+2023,Tuned_mix,Pooled_AJ,0.0,0.0,0.0,0.0,28,certification_supported_curves_descriptive
+2023,Guarded_mix,Pooled_AJ,0.0,0.0,0.0,0.0,28,certification_supported_curves_descriptive
+2024,ER_symmetric,Pooled_AJ,0.000835879953585133,0.0020941103735941866,-0.002782736551489462,0.004302492666817342,29,certification_supported_curves_descriptive
+2024,Tuned_mix,Pooled_AJ,0.0,0.0,0.0,0.0,29,certification_supported_curves_descriptive
+2024,Guarded_mix,Pooled_AJ,0.0,0.0,0.0,0.0,29,certification_supported_curves_descriptive
+2025,ER_symmetric,Pooled_AJ,-0.016212768929360324,-0.03520169834777158,-0.03492720258159465,0.0005981367868761882,24,certification_supported_curves_descriptive
+2025,Tuned_mix,Pooled_AJ,-0.016212768929360324,-0.03520169834777158,-0.03492720258159465,0.0005981367868761882,24,certification_supported_curves_descriptive
+2025,Guarded_mix,Pooled_AJ,0.0,0.0,0.0,0.0,24,certification_supported_curves_descriptive

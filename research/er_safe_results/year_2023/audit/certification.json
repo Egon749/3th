@@ -1,0 +1,15 @@
+{
+  "gamma_deployed": 0.0,
+  "reason": "exact_baseline_identity",
+  "mean_difference_normalized": 0.0,
+  "upper_bound_normalized": 0.0,
+  "radius_normalized": 0.0,
+  "n_companies": 28,
+  "accepted": true,
+  "year": 2023,
+  "gamma_tuned": 0.0,
+  "alpha": 0.016666666666666666,
+  "target": "recent-company supported observable curves before deployment",
+  "locked_at_utc": "2026-12-04T12:11:39.868198+00:00",
+  "status": "passed"
+}

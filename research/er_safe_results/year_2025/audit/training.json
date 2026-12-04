@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "forests": 3,
+  "trees": 96,
+  "training_only_features_cuts_labels_bootstrap_and_reference": true,
+  "grid_training_only": true
+}
