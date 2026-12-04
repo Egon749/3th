@@ -1,0 +1,14 @@
+{
+  "job_id": "2944",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "-J",
+    "ER_compare_retry",
+    "research/er_network/run_er.slurm",
+    "compare"
+  ],
+  "submitted_utc": "2026-12-04T10:19:07.628684+00:00",
+  "reason": "2943 finished numeric tables but failed at optional tabulate import for Markdown. Added dependency-free Markdown formatter and explicit new output path; no numeric or fit rule changes.",
+  "new_output": "/home/lemon/LLMworkspace/fdrsf_er_network_v1_20261204/run/compare_attempt2"
+}

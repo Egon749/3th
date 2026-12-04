@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "year": 2024,
+  "training_rows": 26106,
+  "training_companies": 345,
+  "evaluation_rows": 2541,
+  "trees": 96,
+  "leaves": 907,
+  "common_support_days": 1680.0,
+  "max_AJ_reproduction_error": 1.532107773982716e-14,
+  "no_forest_training": true,
+  "seconds": 72.56451654434204
+}

@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "tests": [
+    {
+      "case": "finite_support_retains_ignorance",
+      "n": 0,
+      "Theta_mass": 1.0
+    },
+    {
+      "case": "finite_support_retains_ignorance",
+      "n": 1,
+      "Theta_mass": 0.8855294000249394
+    },
+    {
+      "case": "finite_support_retains_ignorance",
+      "n": 10,
+      "Theta_mass": 0.7098334075612162
+    },
+    {
+      "case": "finite_support_retains_ignorance",
+      "n": 100,
+      "Theta_mass": 0.43617080074696746
+    },
+    {
+      "case": "finite_support_retains_ignorance",
+      "n": 1000,
+      "Theta_mass": 0.19654812096507657
+    },
+    {
+      "case": "full_ER_matches_independent_formula",
+      "replicates": 1000,
+      "max_error": 2.220446049250313e-16
+    },
+    {
+      "case": "no_evidence_or_zero_reliability_returns_ancestor",
+      "status": "passed"
+    },
+    {
+      "case": "unsupported_source_never_treated_as_zero_risk",
+      "status": "passed"
+    },
+    {
+      "case": "zero_recent_D_allows_positive_ancestor_D",
+      "recent_D": 0.0,
+      "ER_D": 0.1,
+      "unsupported_tail": "NaN"
+    },
+    {
+      "case": "CIF_recursion",
+      "curves": 1000,
+      "intervals": 40000,
+      "max_sum_error": 8.881784197001252e-16
+    },
+    {
+      "case": "exact_IBS_independent_check",
+      "max_error": 2.7755575615628914e-17
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "mature_sets_identical": true,
+  "observed_labels_identical": true,
+  "horizon_days_identical": true,
+  "companies_unique_across_years": true,
+  "annual_method_combinations": 15,
+  "bootstrap_reps": 1000,
+  "evaluation_weeks": 8812
+}

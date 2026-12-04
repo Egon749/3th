@@ -1,0 +1,16 @@
+{
+  "job_id": 2943,
+  "private_output": "run/compare",
+  "new_output": "run/compare_attempt2",
+  "tables": {
+    "scores.csv": "2fb7678a902eb44fb1331681113769b6282e89265104121ffdee1bfaf866189c",
+    "source_weights.csv": "960ab6b201f7fab623b25a583d2a486c4b708babb685263f004e4c1a9ad9cce3",
+    "reliability_summary.csv": "100c82a38c506fe226b9b75a3cba011e8d3b583f1708336e8c1c70531d159fab",
+    "paired_comparisons.csv": "d87ff0ea4264a2dc566f95f82712c9254eb21f1a2c0fcc2da1372b647c371a2d",
+    "zero_event_support_bands.csv": "adfead2681a355bc8bfb310a4fb3e89fc3db7ee4ebf69f616b47246ab7283462",
+    "structural_verification.csv": "10c10607bf3ff4dafbb58c9ca6ad99493fa2479dd9e90e70110d8edeea85f27e",
+    "ER_diagnostics.csv": "e11917e34989c18e52a77b43659c0acc30118555e127726d7e40f4ec644a7dfd",
+    "maturity.csv": "9bd77adb3589cb9c68ddfab352c244311db3262a8fddc6fd4b5a840267901253"
+  },
+  "numeric_tables_identical": true
+}

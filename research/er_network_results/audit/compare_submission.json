@@ -1,0 +1,14 @@
+{
+  "job_id": "2943",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "-J",
+    "ER_compare",
+    "--dependency=afterok:2940:2941:2942",
+    "research/er_network/run_er.slurm",
+    "compare"
+  ],
+  "submitted_utc": "2026-12-04T10:17:19.784976+00:00",
+  "compare_code_sha256": "e2be0a3d7906987f231338f4aaa4937452f26c8376714872bed545e86bb50083"
+}

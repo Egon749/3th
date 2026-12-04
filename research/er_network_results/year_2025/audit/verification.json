@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "max_reconstruction_error": 2.3314683517128287e-15,
+  "max_probability_sum_error": 4.218847493575595e-15,
+  "fixed_routes": true,
+  "fixed_Q": true,
+  "root_unsupported_tail_is_NaN": true
+}

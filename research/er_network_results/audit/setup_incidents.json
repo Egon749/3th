@@ -1,0 +1,7 @@
+[
+  {
+    "stage": "setup",
+    "reason": "Remote previous run is a source snapshot without .git; local git clone path rejected before any fit. Two dependent setup commands also returned nonzero.",
+    "resolution": "Copied clean baseline plus isolated new code from Oliver by rsync; original directories untouched."
+  }
+]

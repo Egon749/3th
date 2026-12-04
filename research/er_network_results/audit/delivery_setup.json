@@ -1,0 +1,6 @@
+{
+  "initial_commit": "not created; git author identity absent in new clone",
+  "exit_code": 128,
+  "resolution": "Reused user.name and user.email already configured in prior authorized Step 3 checkout, repository-local only",
+  "experiment_results_unchanged": true
+}

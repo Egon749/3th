@@ -1,0 +1,14 @@
+{
+  "research/er_network/run_er.slurm": "9e3176496d9aa962926dc7936d25afaa507556727c4fa8cf6f90668fbe693792",
+  "research/er_network/audit_run.py": "629360f17a55030582a429ce1cf879bc544fd08bb6c9354f6a6cca335ea842ff",
+  "research/er_network/requirements.txt": "0895c17131572f20ce12f9b73016d6a6f90094dc346f3c29502c74901b69535d",
+  "research/er_network/er.py": "cf6a906136a004229cce76b1b5526efab6a8d79afba1dec24af0631df4af23cf",
+  "research/er_network/finalize.py": "f53e3ad497c4f652a7b9f71a5d48798481962d51c99f487a5203531859697105",
+  "research/er_network/README_ZH.md": "e6ae370dd1227e8f936427c29bf084f9ad43ba44a30ece28329081016ff7da05",
+  "research/er_network/compare.py": "0a522d18f689c94d96d711fcfe41e6603144e0316498a1e1e1c49725bacd4c0c",
+  "research/er_network/preserve.py": "ae8610c73830e189f44cbbc29ce3a205396e81869bef1665d20d029701611333",
+  "research/er_network/selftest.py": "86ff8bf1953099c34e97df6af27c126a70a6eead4cb43f1bc353f5c62163bba6",
+  "research/er_network/protocol.json": "c1403f3877646d4c637c671452c21e88770645424aef4753378ed20c0131160c",
+  "research/er_network/run.py": "92318f5b03fc1aa2aedf6fb82348465a24dc83d67e51057049c371b89bc2f118",
+  "research/er_network/reproduce.sh": "1218738b64ffd0119d450e49d44d87f01dd64ea9e75bf54e3b80faabe8bf1786"
+}

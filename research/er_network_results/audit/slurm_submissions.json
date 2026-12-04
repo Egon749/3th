@@ -1,0 +1,41 @@
+[
+  {
+    "year": 2023,
+    "job_id": "2940",
+    "submitted_utc": "2026-12-04T10:15:45.259932+00:00",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "-J",
+      "ER_2023",
+      "research/er_network/run_er.slurm",
+      "2023"
+    ]
+  },
+  {
+    "year": 2024,
+    "job_id": "2941",
+    "submitted_utc": "2026-12-04T10:15:46.235417+00:00",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "-J",
+      "ER_2024",
+      "research/er_network/run_er.slurm",
+      "2024"
+    ]
+  },
+  {
+    "year": 2025,
+    "job_id": "2942",
+    "submitted_utc": "2026-12-04T10:15:47.027119+00:00",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "-J",
+      "ER_2025",
+      "research/er_network/run_er.slurm",
+      "2025"
+    ]
+  }
+]

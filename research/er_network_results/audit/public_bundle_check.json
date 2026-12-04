@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "zip_sha256": "cba5eb10ddc9be386bdf5131405bafb1f0a1586a6ba921530045905325611e3c",
+  "bytes": 358745,
+  "private_data_absent": true,
+  "zip_integrity": "passed",
+  "unpacked_selftest_entrypoint": "passed",
+  "full_private_replay_from_public_zip": "not possible without private inputs"
+}
