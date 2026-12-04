@@ -3,5 +3,7 @@
   "staged_files_checked": 73,
   "only_new_ER_directories": true,
   "company_details_models_predictions_scores_absent": true,
-  "zip_entries_checked": 80
+  "zip_entries_checked": 80,
+  "additional_execution_logs_checked": 6,
+  "git_global_log_ignore_handled_explicitly": true
 }

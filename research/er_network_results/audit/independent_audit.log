@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "fit_code_and_protocol_unchanged": true,
+  "rerun_identical_numeric_tables": [
+    "scores.csv",
+    "source_weights.csv",
+    "reliability_summary.csv",
+    "paired_comparisons.csv",
+    "zero_event_support_bands.csv",
+    "structural_verification.csv",
+    "ER_diagnostics.csv",
+    "maturity.csv"
+  ],
+  "max_full_supported_probability_sum_error": 4.3298697960381105e-15,
+  "max_mass_readout_error": 2.220446049250313e-16,
+  "independent_branch": {
+    "year": 2024,
+    "seed": 17,
+    "tree": 0,
+    "node": 4,
+    "ancestor": 1,
+    "beta_cases": 244,
+    "max_beta_error": 3.3306690738754696e-16,
+    "max_transition_error": 2.220446049250313e-16,
+    "max_CIF_error": 3.3306690738754696e-16
+  },
+  "identical_transition_mixture_idempotent": true
+}
