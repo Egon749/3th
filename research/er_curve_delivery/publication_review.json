@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "files_reviewed_before_this_record": 229,
+  "manual_log_review": "passed: counts, timings, status and one retained serialization traceback only",
+  "csv_company_level_columns_absent": true,
+  "private_models_routes_scores_and_predictions_absent": true,
+  "zip_manifest_matches_sources_and_aggregates": true,
+  "zip_sha256": "3360fc47939e4e5b852bfa8d5a01604f33e8d6cc0462c19d8ec1beb4e6b292c4",
+  "base_commit": "016896c715d10380d10da7ee23f5dcdb7537f8b7"
+}

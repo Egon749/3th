@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "tests": [
+    {
+      "case": "vacuity_returns_Pooled_without_changing_evidence",
+      "frames": 8,
+      "status": "passed"
+    },
+    {
+      "case": "actual_ER_equals_independent_formula",
+      "replicates": 250,
+      "max_error": 2.220446049250313e-16
+    },
+    {
+      "case": "zero_reliability_policy_and_old_n2_collapse",
+      "status": "passed"
+    },
+    {
+      "case": "finite_scale_valid_consonant_masses",
+      "status": "passed"
+    },
+    {
+      "case": "previous_counterexample_corrected",
+      "anchor_excess_Brier": 0.0
+    },
+    {
+      "case": "zero_events_retained_unsupported_tail_identified",
+      "status": "passed"
+    },
+    {
+      "case": "complete_curve_integral_independent_check",
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "case": "conditional_objective_fixed_eligibility",
+      "status": "passed"
+    }
+  ]
+}

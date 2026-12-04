@@ -1,0 +1,228 @@
+{
+  "version": "fdrsf_er_curve_objective_v1_20261204",
+  "base_commit": "016896c715d10380d10da7ee23f5dcdb7537f8b7",
+  "years": [
+    2023,
+    2024,
+    2025
+  ],
+  "seeds": [
+    17,
+    43,
+    101
+  ],
+  "months": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "outer_roles": "reuse er_safe company split exactly: recent buckets 0/1/2 train, 3 tune, 4 certify; old all train",
+  "outer_role_key": "fdrsf_er_safe_mixture_v1_20261204",
+  "crossfit_folds": 5,
+  "fold_key": "fdrsf_er_curve_objective_v1_20261204:fold",
+  "candidates": [
+    "Pooled",
+    "Recent_with_supported_tail_fallback",
+    "Old_with_supported_tail_fallback",
+    "Ancestor_Pooled"
+  ],
+  "hierarchy": "root pooled AJ -> first-feature ancestor pooled AJ -> leaf candidate curves; anchors fixed before ER; ER only at leaf, not recursive learned ancestor ER",
+  "hierarchy_reason": "Common coherent expert dictionary for all ablations and ordinary combination; avoids using calibration labels through a learned ancestor. This is a shared redesign relative to the older recursive network, not attributed to readout alone.",
+  "conditional_candidates": "native source conditional transitions when supported; missing source support is excluded from conditional ER; Pooled uses fixed ancestor continuation where native conditional transition unavailable",
+  "complete_curve_candidates": "native source transitions followed by fixed ancestor pooled transitions when unsupported, then coherent recursion; no extrapolation beyond root common support; source-empty expert is a labelled fallback copy, not fabricated exposure",
+  "frame_bits": {
+    "Pooled": 1,
+    "Recent": 2,
+    "Old": 4,
+    "Ancestor": 8
+  },
+  "local_roles_key": "fdrsf_er_network_v1_20261204",
+  "local_roles": [
+    3,
+    4,
+    5
+  ],
+  "local_reliability": "original max(0,1-company_mean_conditional_Brier/2-sqrt(log(80)/(2*n))); per tree and evidence module",
+  "shared_panel_key": "fdrsf_er_curve_objective_v1_20261204:panel",
+  "shared_panels": 2,
+  "evidence": "two disjoint OOB recent-company panels; nested level sets from epsilon*tau/(epsilon*tau+candidate_loss-minimum_loss); epsilon=sqrt(log(2*K/.05)/(2*n)); scores are predictive indices, not confidence levels",
+  "ER": "actual focal intersections with eta=w/(1+w-r), Phi residual and normalization 1-conflict-residual; weights .5/.5; r=0 or vacuous module disabled explicitly",
+  "ignorance_readout": "entire available frame mass reads Pooled; proper nonempty focal sets allocated uniformly within members; evidence mass itself remains unchanged",
+  "parameters": [
+    {
+      "r": 0,
+      "tau": 1
+    },
+    {
+      "r": 0,
+      "tau": 0.1
+    },
+    {
+      "r": 0,
+      "tau": 0.01
+    },
+    {
+      "r": 0.25,
+      "tau": 1
+    },
+    {
+      "r": 0.25,
+      "tau": 0.1
+    },
+    {
+      "r": 0.25,
+      "tau": 0.01
+    },
+    {
+      "r": 0.5,
+      "tau": 1
+    },
+    {
+      "r": 0.5,
+      "tau": 0.1
+    },
+    {
+      "r": 0.5,
+      "tau": 0.01
+    },
+    {
+      "r": 0.75,
+      "tau": 1
+    },
+    {
+      "r": 0.75,
+      "tau": 0.1
+    },
+    {
+      "r": 0.75,
+      "tau": 0.01
+    },
+    {
+      "r": 1,
+      "tau": 1
+    },
+    {
+      "r": 1,
+      "tau": 0.1
+    },
+    {
+      "r": 1,
+      "tau": 0.01
+    }
+  ],
+  "linear_grid": [
+    {
+      "N": 0.0,
+      "O": 0.0,
+      "A": 1.0
+    },
+    {
+      "N": 0.0,
+      "O": 0.25,
+      "A": 0.75
+    },
+    {
+      "N": 0.0,
+      "O": 0.5,
+      "A": 0.5
+    },
+    {
+      "N": 0.0,
+      "O": 0.75,
+      "A": 0.25
+    },
+    {
+      "N": 0.0,
+      "O": 1.0,
+      "A": 0.0
+    },
+    {
+      "N": 0.25,
+      "O": 0.0,
+      "A": 0.75
+    },
+    {
+      "N": 0.25,
+      "O": 0.25,
+      "A": 0.5
+    },
+    {
+      "N": 0.25,
+      "O": 0.5,
+      "A": 0.25
+    },
+    {
+      "N": 0.25,
+      "O": 0.75,
+      "A": 0.0
+    },
+    {
+      "N": 0.5,
+      "O": 0.0,
+      "A": 0.5
+    },
+    {
+      "N": 0.5,
+      "O": 0.25,
+      "A": 0.25
+    },
+    {
+      "N": 0.5,
+      "O": 0.5,
+      "A": 0.0
+    },
+    {
+      "N": 0.75,
+      "O": 0.0,
+      "A": 0.25
+    },
+    {
+      "N": 0.75,
+      "O": 0.25,
+      "A": 0.0
+    },
+    {
+      "N": 1.0,
+      "O": 0.0,
+      "A": 0.0
+    }
+  ],
+  "shared_parameter_scope": "one r and one tau per deployment year, shared across all trees/leaves/evidence modules; r is not probability of correctness",
+  "selection": "candidate predictions formed entirely without validation-fold companies; choose shared_conditional by OOF conditional Brier, shared_curve and Linear by OOF supported full-curve joint IBS. Selected OOF losses are training objectives, not independent performance estimates.",
+  "tie_tolerance": 1e-12,
+  "ER_tie": "smaller r then larger tau",
+  "linear_tie": "closest to uniform weights then lexicographic N,O,A",
+  "methods": [
+    "Pooled_AJ",
+    "ER_local_uniform",
+    "ER_local_anchor",
+    "ER_shared_conditional",
+    "ER_shared_curve",
+    "Linear_curve",
+    "Tuned_ER",
+    "Tuned_linear",
+    "Guarded_ER"
+  ],
+  "tuning": "on the same untouched tune companies fit one complete-curve gamma for selected ER_shared_curve and one for selected Linear_curve, each toward Pooled, by exact quadratic optimum",
+  "primary": "paired retrospective 6/12/18-month joint IBS: Tuned_ER vs Pooled and Tuned_linear; report all methods and years; fixed model company bootstrap 1000",
+  "certificate": {
+    "alpha_per_year": 0.016666666666666666,
+    "normalization": "joint IBS/2",
+    "bound": "mean difference + sqrt(2*log(1/alpha)/n)",
+    "policy": "ER adoption only; same bound and threshold as er_safe; gamma=0 exact identity, else require bound<=0"
+  },
+  "no_test_selection": true,
+  "no_refit_after_certification": true,
+  "no_ancestor_learning": true,
+  "bootstrap_reps": 1000,
+  "bootstrap_seed": 20261204,
+  "tolerances": {
+    "probability": 1e-12,
+    "decomposition": 1e-10,
+    "objective": 1e-10
+  },
+  "public": "aggregate outputs, source and logs only; all models, company assignments, routes, predictions, OOF records and weekly scores remain Lemon/private",
+  "interpretation": "retrospective development; sample isolation does not erase prior use of historical data or prove company independence/distribution stability",
+  "conditional_selection_definition": "Equal member/tree average of leaf conditional transitions, scored jointly on fixed at-risk and calendar-mature positions; this is the local-transition objective ablated against full forest CIF IBS, not a claim that it equals the conditional law of the CIF ensemble."
+}

@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "fit_job_failures": 0,
+  "fit_job_restarts": 0,
+  "postfit_failures": [
+    {
+      "log": "independent_audit.log",
+      "sha256": "f13283491bbe7870be1e42a73d92d4cd7b5a64c4cb88806a5cd62ca6eebf6256",
+      "category": "postfit_audit_reader",
+      "reason": "Derived pandas string/object IDs required trusted local artifact reader",
+      "affects_fitted_models": false
+    }
+  ],
+  "scientific_threshold_changes": [],
+  "fixes": "Only postfit audit reader updated; frozen fitting files and protocol unchanged",
+  "accounting": "sacct disabled; all 21 scontrol completion records obtained",
+  "report_clarification": "User asked purpose of 6 months; clarified full-curve target and early-calibration role without changing scoring horizons or selection",
+  "orchestration_limit": "The 21 scientific jobs and finish entrypoint ran; automatic submission of a dependent finish job was packaged but not used for a second complete experiment"
+}

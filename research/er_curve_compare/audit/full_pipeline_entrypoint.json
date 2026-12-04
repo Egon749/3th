@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "entrypoint": "research/er_curve/reproduce.sh finish",
+  "completed_at_utc": "2026-12-04T16:22:58.225883+00:00",
+  "all_existing_markers_checked": true,
+  "fit_code_unchanged": true
+}

@@ -1,0 +1,10 @@
+year,method,scope,companies,weeks,P_weight,N_weight,O_weight,A_weight
+2023,ER_shared_curve,all_evaluation_routes_company_equal,36,2861,0.29162969557214785,0.2211948259143939,0.16098636273658076,0.3261891157768774
+2023,Tuned_ER,all_evaluation_routes_company_equal,36,2861,1.0,0.0,0.0,0.0
+2023,Guarded_ER,all_evaluation_routes_company_equal,36,2861,1.0,0.0,0.0,0.0
+2024,ER_shared_curve,all_evaluation_routes_company_equal,45,2541,1.0,0.0,0.0,0.0
+2024,Tuned_ER,all_evaluation_routes_company_equal,45,2541,1.0,0.0,0.0,0.0
+2024,Guarded_ER,all_evaluation_routes_company_equal,45,2541,1.0,0.0,0.0,0.0
+2025,ER_shared_curve,all_evaluation_routes_company_equal,53,3410,0.3297084308423699,0.303965082444643,0.12619135207999702,0.24013513463299
+2025,Tuned_ER,all_evaluation_routes_company_equal,53,3410,0.3297084308423699,0.303965082444643,0.12619135207999702,0.24013513463299
+2025,Guarded_ER,all_evaluation_routes_company_equal,53,3410,1.0,0.0,0.0,0.0

@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "years": [
+    {
+      "year": 2023,
+      "contexts": [
+        {
+          "fold": -1,
+          "train_companies": 249,
+          "held_companies": 0
+        },
+        {
+          "fold": 0,
+          "train_companies": 205,
+          "held_companies": 44
+        },
+        {
+          "fold": 1,
+          "train_companies": 205,
+          "held_companies": 44
+        },
+        {
+          "fold": 2,
+          "train_companies": 183,
+          "held_companies": 66
+        },
+        {
+          "fold": 3,
+          "train_companies": 196,
+          "held_companies": 53
+        },
+        {
+          "fold": 4,
+          "train_companies": 207,
+          "held_companies": 42
+        }
+      ],
+      "OOF_recent_companies": 71,
+      "tune_companies": 32,
+      "certify_companies": 28,
+      "independently_checked_selection": true,
+      "decisions_locked_before_test": true
+    },
+    {
+      "year": 2024,
+      "contexts": [
+        {
+          "fold": -1,
+          "train_companies": 283,
+          "held_companies": 0
+        },
+        {
+          "fold": 0,
+          "train_companies": 228,
+          "held_companies": 55
+        },
+        {
+          "fold": 1,
+          "train_companies": 235,
+          "held_companies": 48
+        },
+        {
+          "fold": 2,
+          "train_companies": 214,
+          "held_companies": 69
+        },
+        {
+          "fold": 3,
+          "train_companies": 219,
+          "held_companies": 64
+        },
+        {
+          "fold": 4,
+          "train_companies": 236,
+          "held_companies": 47
+        }
+      ],
+      "OOF_recent_companies": 51,
+      "tune_companies": 33,
+      "certify_companies": 29,
+      "independently_checked_selection": true,
+      "decisions_locked_before_test": true
+    },
+    {
+      "year": 2025,
+      "contexts": [
+        {
+          "fold": -1,
+          "train_companies": 330,
+          "held_companies": 0
+        },
+        {
+          "fold": 0,
+          "train_companies": 266,
+          "held_companies": 64
+        },
+        {
+          "fold": 1,
+          "train_companies": 271,
+          "held_companies": 59
+        },
+        {
+          "fold": 2,
+          "train_companies": 254,
+          "held_companies": 76
+        },
+        {
+          "fold": 3,
+          "train_companies": 254,
+          "held_companies": 76
+        },
+        {
+          "fold": 4,
+          "train_companies": 275,
+          "held_companies": 55
+        }
+      ],
+      "OOF_recent_companies": 53,
+      "tune_companies": 36,
+      "certify_companies": 24,
+      "independently_checked_selection": true,
+      "decisions_locked_before_test": true
+    }
+  ],
+  "auxiliary_forests_retrained": 45,
+  "final_forests_reused": 9,
+  "max_OOF_integral_error": 4.440892098500626e-16,
+  "max_tuning_integral_error": 7.433290094560618e-16,
+  "max_gamma_error": 4.440892098500626e-16,
+  "max_route_average_error": 4.440892098500626e-16,
+  "max_test_integral_error": 6.661338147750939e-16,
+  "max_prediction_probability_sum_error": 1.1102230246251565e-15,
+  "code_frozen_during_training": true,
+  "statistical_company_independence_and_deployment_stationarity_not_proven": true
+}

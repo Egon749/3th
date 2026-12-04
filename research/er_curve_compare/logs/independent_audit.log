@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/lemon/LLMworkspace/fdrsf_er_curve_objective_v1_20261204/repo/research/er_curve/audit.py", line 115, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--v1-root',type=Path,required=True);p.add_argument('--previous',type=Path,required=True);a=p.parse_args();run(a.run,a.v1_root,a.previous)
+                                                                                                                                                                                                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lemon/LLMworkspace/fdrsf_er_curve_objective_v1_20261204/repo/research/er_curve/audit.py", line 38, in run
+    c=root/f'contexts/{y}_{"full" if fold<0 else "fold"+str(fold)}';z=load(c/'private/roles.npz');fit=train if fold<0 else train&(folds!=fold);held=train&(folds==fold) if fold>=0 else np.zeros(len(df),bool)
+                                                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lemon/LLMworkspace/fdrsf_er_curve_objective_v1_20261204/repo/research/er_curve/common.py", line 15, in load
+    def load(p):return dict(np.load(p,allow_pickle=False))
+                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lemon/miniforge3/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 257, in __getitem__
+    return format.read_array(
+           ~~~~~~~~~~~~~~~~~^
+        bytes,
+        ^^^^^^
+    ...<2 lines>...
+        max_header_size=self.max_header_size
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/lemon/miniforge3/lib/python3.13/site-packages/numpy/lib/_format_impl.py", line 833, in read_array
+    raise ValueError("Object arrays cannot be loaded when "
+                     "allow_pickle=False")
+ValueError: Object arrays cannot be loaded when allow_pickle=False

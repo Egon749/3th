@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "max_reconstruction_error": 2.7755575615628914e-15,
+  "max_probability_sum_error": 3.552713678800501e-15,
+  "q_max": 2,
+  "outer_tree_weight": 0.010416666666666666,
+  "reference_training_only": true
+}

@@ -1,0 +1,167 @@
+[
+  {
+    "year": 2023,
+    "fold": -1,
+    "stage": "context",
+    "job_id": "2956",
+    "name": "EC_2023_full",
+    "submitted_at_utc": "2026-12-04T16:14:10.364658+00:00"
+  },
+  {
+    "year": 2023,
+    "fold": 0,
+    "stage": "context",
+    "job_id": "2957",
+    "name": "EC_2023_f0",
+    "submitted_at_utc": "2026-12-04T16:14:10.875250+00:00"
+  },
+  {
+    "year": 2023,
+    "fold": 1,
+    "stage": "context",
+    "job_id": "2958",
+    "name": "EC_2023_f1",
+    "submitted_at_utc": "2026-12-04T16:14:11.386175+00:00"
+  },
+  {
+    "year": 2023,
+    "fold": 2,
+    "stage": "context",
+    "job_id": "2959",
+    "name": "EC_2023_f2",
+    "submitted_at_utc": "2026-12-04T16:14:11.897467+00:00"
+  },
+  {
+    "year": 2023,
+    "fold": 3,
+    "stage": "context",
+    "job_id": "2960",
+    "name": "EC_2023_f3",
+    "submitted_at_utc": "2026-12-04T16:14:12.407823+00:00"
+  },
+  {
+    "year": 2023,
+    "fold": 4,
+    "stage": "context",
+    "job_id": "2961",
+    "name": "EC_2023_f4",
+    "submitted_at_utc": "2026-12-04T16:14:12.919106+00:00"
+  },
+  {
+    "year": 2023,
+    "stage": "finalize",
+    "job_id": "2962",
+    "name": "EC_2023_final",
+    "submitted_at_utc": "2026-12-04T16:14:13.434894+00:00"
+  },
+  {
+    "year": 2024,
+    "fold": -1,
+    "stage": "context",
+    "job_id": "2963",
+    "name": "EC_2024_full",
+    "submitted_at_utc": "2026-12-04T16:14:13.946329+00:00"
+  },
+  {
+    "year": 2024,
+    "fold": 0,
+    "stage": "context",
+    "job_id": "2964",
+    "name": "EC_2024_f0",
+    "submitted_at_utc": "2026-12-04T16:14:14.456744+00:00"
+  },
+  {
+    "year": 2024,
+    "fold": 1,
+    "stage": "context",
+    "job_id": "2965",
+    "name": "EC_2024_f1",
+    "submitted_at_utc": "2026-12-04T16:14:14.969175+00:00"
+  },
+  {
+    "year": 2024,
+    "fold": 2,
+    "stage": "context",
+    "job_id": "2966",
+    "name": "EC_2024_f2",
+    "submitted_at_utc": "2026-12-04T16:14:15.480690+00:00"
+  },
+  {
+    "year": 2024,
+    "fold": 3,
+    "stage": "context",
+    "job_id": "2967",
+    "name": "EC_2024_f3",
+    "submitted_at_utc": "2026-12-04T16:14:15.992190+00:00"
+  },
+  {
+    "year": 2024,
+    "fold": 4,
+    "stage": "context",
+    "job_id": "2968",
+    "name": "EC_2024_f4",
+    "submitted_at_utc": "2026-12-04T16:14:16.504405+00:00"
+  },
+  {
+    "year": 2024,
+    "stage": "finalize",
+    "job_id": "2969",
+    "name": "EC_2024_final",
+    "submitted_at_utc": "2026-12-04T16:14:17.015313+00:00"
+  },
+  {
+    "year": 2025,
+    "fold": -1,
+    "stage": "context",
+    "job_id": "2970",
+    "name": "EC_2025_full",
+    "submitted_at_utc": "2026-12-04T16:14:17.526442+00:00"
+  },
+  {
+    "year": 2025,
+    "fold": 0,
+    "stage": "context",
+    "job_id": "2971",
+    "name": "EC_2025_f0",
+    "submitted_at_utc": "2026-12-04T16:14:18.037990+00:00"
+  },
+  {
+    "year": 2025,
+    "fold": 1,
+    "stage": "context",
+    "job_id": "2972",
+    "name": "EC_2025_f1",
+    "submitted_at_utc": "2026-12-04T16:14:18.549096+00:00"
+  },
+  {
+    "year": 2025,
+    "fold": 2,
+    "stage": "context",
+    "job_id": "2973",
+    "name": "EC_2025_f2",
+    "submitted_at_utc": "2026-12-04T16:14:19.060799+00:00"
+  },
+  {
+    "year": 2025,
+    "fold": 3,
+    "stage": "context",
+    "job_id": "2974",
+    "name": "EC_2025_f3",
+    "submitted_at_utc": "2026-12-04T16:14:19.572563+00:00"
+  },
+  {
+    "year": 2025,
+    "fold": 4,
+    "stage": "context",
+    "job_id": "2975",
+    "name": "EC_2025_f4",
+    "submitted_at_utc": "2026-12-04T16:14:20.087095+00:00"
+  },
+  {
+    "year": 2025,
+    "stage": "finalize",
+    "job_id": "2976",
+    "name": "EC_2025_final",
+    "submitted_at_utc": "2026-12-04T16:14:20.597894+00:00"
+  }
+]

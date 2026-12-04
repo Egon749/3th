@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "year": 2023,
+  "fold": 1,
+  "fit_seconds": 33.90011811256409,
+  "training_companies": 205,
+  "held_companies": 44,
+  "all_held_and_outer_tune_certify_excluded": true,
+  "cutpoints_reference_bootstrap_labels_training_only": true,
+  "max_probability_sum_error": 3.9968028886505635e-15,
+  "max_path_variables": 2,
+  "source_column_whitelist": [
+    "row_id",
+    "code",
+    "entry_year",
+    "landmark",
+    "observed_at",
+    "annual_time",
+    "annual_event",
+    "label_cutoff"
+  ],
+  "evaluation_year_labels_not_loaded": true,
+  "OOF_predictions_are_fixed_candidate_predictions_not_unbiased_selected_model_scores": true
+}

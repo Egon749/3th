@@ -1,0 +1,93 @@
+{
+  "created_at_utc": "2026-12-04T16:14:08.942200+00:00",
+  "files": [
+    {
+      "path": "research/er_curve/common.py",
+      "sha256": "0feaf3b88780ceb6cf6b3654ae67ee073adf1da449f24fe02a2fa743b3fa507e"
+    },
+    {
+      "path": "research/er_curve/evidence.py",
+      "sha256": "b44e7a31ab56afa9f854fb667ce0ad0b40f4f1368f53220713e31cb71cb89648"
+    },
+    {
+      "path": "research/er_curve/network.py",
+      "sha256": "3ac96b025f5c4c110efe3283da66bf1b65832dbd7d25b8e2f13503ef86cc7911"
+    },
+    {
+      "path": "research/er_curve/run.py",
+      "sha256": "71f860284715f516cc516f770627cb2db71b2c80fe740619b3a77e71cdc197a2"
+    },
+    {
+      "path": "research/er_curve/protocol.json",
+      "sha256": "4a4644deb3039cb6b27dbc8a12c753648c88d5770f17e04125389c0aff61de1f"
+    },
+    {
+      "path": "research/er_curve/selftest.py",
+      "sha256": "dedb4482e1f3c0cf951548d241eb77f1a7943aa3c24c1ea22eac07a045538044"
+    },
+    {
+      "path": "research/er_curve/preserve.py",
+      "sha256": "49c4147f8a40e8def644941ca6d4725e94e352d33a18de7f28d12e38b06c563f"
+    },
+    {
+      "path": "research/er_curve/run_context.slurm",
+      "sha256": "b25b56912e2ad05ea1941ac69cbed6f06023689120a46c18817aea23cad15393"
+    },
+    {
+      "path": "research/er_curve/run_year.slurm",
+      "sha256": "30e76412462aa7e9dd25f0c978e860f673084dcc94d8ebdfc104aadeddce7ad5"
+    },
+    {
+      "path": "research/er_curve/submit.py",
+      "sha256": "48f09b10ef82f725a526a362962fcc0ada40bbd1f6bb0635855998bba574ccf9"
+    },
+    {
+      "path": "research/er_safe/training/crforest/__init__.py",
+      "sha256": "47dbc68d4920b7db74b9648e56a3089aec57d2506043e8d430ba5e76bc0329a3"
+    },
+    {
+      "path": "research/er_safe/training/crforest/core.py",
+      "sha256": "54bef89866bb4faed2019d7358370dedf19afe84dc162cf7242fbfef41501b35"
+    },
+    {
+      "path": "research/er_safe/training/crforest/functions.py",
+      "sha256": "d7c6459fa66b94da0871a3bb6155b421b70e64c43e741857739e6e5073385208"
+    },
+    {
+      "path": "research/er_safe/training/crforest/higher_order.py",
+      "sha256": "9003256be4c5dbc4d57bae850adfbd8c7f3f9bccaadc9ba5fd8c6220b2cb4fcd"
+    },
+    {
+      "path": "research/er_safe/training/crforest/partition.py",
+      "sha256": "590eada8a1c6518bd220ee9128c04ddc84e666394db6cb47156a23644d2adfec"
+    },
+    {
+      "path": "research/er_safe/training/crforest/shrinkage.py",
+      "sha256": "269b01f50c1a29d27ab4364d618c5362bf2a6be6795aaf80525da554f331d2f6"
+    },
+    {
+      "path": "research/er_safe/training/crforest/temporal_leaf.py",
+      "sha256": "df93a8de3d05d547d90bdc2bcb81254b3f62535b23bc19c0fd1e3e6bfe86aa7b"
+    },
+    {
+      "path": "research/er_safe/training/weighted_forest.py",
+      "sha256": "2a58ea26d9460715c0b7f0de09ba51d423d423fe15c612995e57973de1f8b4f7"
+    },
+    {
+      "path": "research/er_safe/mixture.py",
+      "sha256": "9a755dc58c1b005b600fbe0665872bb7efe8327edb95767638953d2e4f9e5bc4"
+    },
+    {
+      "path": "research/code/core.py",
+      "sha256": "339ecdf5940d7ded9912183a75084ca7c0e55bf0032cfe8be6454efd6f2ccc1e"
+    },
+    {
+      "path": "research/vendor/exact_decomposition.py",
+      "sha256": "d7c6459fa66b94da0871a3bb6155b421b70e64c43e741857739e6e5073385208"
+    },
+    {
+      "path": "research/vendor/frozen_scoring.py",
+      "sha256": "adfd25fc970dd63ed2a33e8e8e57cabd89de090a6af16333ab65c88690c87e3d"
+    }
+  ]
+}

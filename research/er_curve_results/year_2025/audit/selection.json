@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "selected": {
+    "COND": "COND_14",
+    "CURVE": "CURVE_14",
+    "LINEAR": "LINEAR_14"
+  },
+  "selected_at_utc": "2026-12-04T16:17:02.260843+00:00",
+  "OOF_candidate_count": 45
+}

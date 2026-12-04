@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "year": 2024,
+  "seconds": 4.336021423339844,
+  "selected": {
+    "COND": "COND_0",
+    "CURVE": "CURVE_0",
+    "LINEAR": "LINEAR_11"
+  },
+  "gamma_ER": 0.0,
+  "gamma_linear": 1.0,
+  "gamma_deployed": 0.0,
+  "no_test_selection": true,
+  "no_refit_after_certification": true
+}

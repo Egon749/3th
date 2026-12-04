@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "methods": 9,
+  "evaluation_weeks": 7968,
+  "matching_rows_and_maturity": true,
+  "company_equal_after_week_average": true,
+  "bootstrap_reps": 1000,
+  "bootstrap_scope": "fixed fitted models; descriptive; no multiple-comparison adjustment"
+}

@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "year": 2025,
+  "fold": 4,
+  "fit_seconds": 45.74798107147217,
+  "training_companies": 275,
+  "held_companies": 55,
+  "all_held_and_outer_tune_certify_excluded": true,
+  "cutpoints_reference_bootstrap_labels_training_only": true,
+  "max_probability_sum_error": 2.6645352591003757e-15,
+  "max_path_variables": 2,
+  "source_column_whitelist": [
+    "row_id",
+    "code",
+    "entry_year",
+    "landmark",
+    "observed_at",
+    "annual_time",
+    "annual_event",
+    "label_cutoff"
+  ],
+  "evaluation_year_labels_not_loaded": true,
+  "OOF_predictions_are_fixed_candidate_predictions_not_unbiased_selected_model_scores": true
+}

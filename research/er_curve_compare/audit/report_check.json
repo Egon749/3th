@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "inputs": "locked aggregate CSVs",
+  "no_selection_after_evaluation": true,
+  "Chinese_report": true
+}

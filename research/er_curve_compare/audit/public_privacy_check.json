@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "files_scanned": 201,
+  "forbidden_private_and_model_file_types_absent": true,
+  "company_level_column_names_absent": true,
+  "manual_log_review_required": true
+}

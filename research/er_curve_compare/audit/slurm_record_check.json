@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "jobs": 21,
+  "controller_records": 21,
+  "accounting_returncode": 1,
+  "accounting_message": "Slurm accounting storage is disabled",
+  "record_source": "scontrol; audit files if controller record expired"
+}
