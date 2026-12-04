@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "integration": "unchanged frozen exact step primitive",
+  "mature_weeks": {
+    "6": 2807,
+    "12": 1627,
+    "18": 201,
+    "24": 0
+  },
+  "all_routes": 3410,
+  "common_support_days": 2070.0,
+  "no_nonadministrative_censoring": true
+}

@@ -1,0 +1,13 @@
+{
+  "job_id": "2948",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "-J",
+    "SYM_compare",
+    "--dependency=afterok:2945:2946:2947",
+    "research/er_symmetric/run_er.slurm",
+    "compare"
+  ],
+  "submitted_utc": "2026-12-04T10:56:29.460464+00:00"
+}

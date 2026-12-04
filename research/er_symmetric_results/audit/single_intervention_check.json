@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "changed_model_functions": [
+    "er.readout"
+  ],
+  "metadata_only_function_change": "run.roles retains old hash prefix",
+  "unchanged_config_fields_verified": true,
+  "changed_metadata_or_readout_fields": [
+    "version",
+    "baseline_commit",
+    "role_assignment",
+    "readout",
+    "comparators",
+    "primary",
+    "role_key_version",
+    "intervention"
+  ]
+}

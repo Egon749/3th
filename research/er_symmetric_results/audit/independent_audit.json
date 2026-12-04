@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "fit_code_and_protocol_unchanged": true,
+  "frozen_controls_and_routes_verified": true,
+  "company_roles_identical": true,
+  "max_full_supported_probability_sum_error": 3.552713678800501e-15,
+  "max_mass_readout_error": 1.1102230246251565e-16,
+  "independent_branch": {
+    "year": 2024,
+    "seed": 17,
+    "tree": 0,
+    "node": 4,
+    "ancestor": 1,
+    "beta_cases": 244,
+    "max_beta_error": 3.3306690738754696e-16,
+    "max_transition_error": 2.220446049250313e-16,
+    "max_CIF_error": 1.1102230246251565e-16
+  },
+  "identical_transition_mixture_idempotent": true
+}

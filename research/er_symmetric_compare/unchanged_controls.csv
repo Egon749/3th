@@ -1,0 +1,13 @@
+year,method,full_leaf_curves_identical,conditional_transitions_identical,weekly_scores_identical
+2023,Linear_Hierarchical,True,True,True
+2023,Recent_AJ,True,True,True
+2023,Pooled_AJ,True,True,True
+2023,Root_AJ,True,True,True
+2024,Linear_Hierarchical,True,True,True
+2024,Recent_AJ,True,True,True
+2024,Pooled_AJ,True,True,True
+2024,Root_AJ,True,True,True
+2025,Linear_Hierarchical,True,True,True
+2025,Recent_AJ,True,True,True
+2025,Pooled_AJ,True,True,True
+2025,Root_AJ,True,True,True

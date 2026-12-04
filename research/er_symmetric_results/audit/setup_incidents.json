@@ -1,0 +1,8 @@
+[
+  {
+    "stage": "upload",
+    "exit_code": 11,
+    "cause": "new remote parent directory did not yet exist",
+    "resolution": "Created the new experiment directory, then repeated rsync; no model run started and old directories untouched"
+  }
+]

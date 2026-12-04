@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "maturity_labels_horizons_identical": true,
+  "control_regression": "passed",
+  "methods": 11,
+  "evaluation_weeks": 8812,
+  "bootstrap_reps": 1000
+}
