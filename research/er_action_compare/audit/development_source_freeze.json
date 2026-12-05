@@ -1,0 +1,33 @@
+{
+  "frozen_at_utc": "2026-12-05T06:42:41.047196+00:00",
+  "files": [
+    {
+      "path": "select_gates.py",
+      "sha256": "7459bb6b509233159f5711c35552c363d2a81c0dbe4767c9be909d60cfd1be72"
+    },
+    {
+      "path": "select_selftest.py",
+      "sha256": "c2dddbb6d5b39733bcd6aa32f3538af808d6b6f819e9ebae6947791089c63b95"
+    },
+    {
+      "path": "gates.py",
+      "sha256": "7752a7254cc078c3a8ae9f66d8b0e656e08aac8ca571fabe8d9d548975f1aafd"
+    },
+    {
+      "path": "gates_selftest.py",
+      "sha256": "ebdaa3ed27f00d2be6f8bc3e5abb78960e01588a233b70cc4fe52712b8b09832"
+    },
+    {
+      "path": "data_adapter.py",
+      "sha256": "395bb6a241cd2d607ff94ed7e575a859bf510e86a7651bd322239241b63173ce"
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "bb287d9ea962f0f430d1e6344da163b3afcbe63b8fad6f3449e977ae73d11ece"
+    },
+    {
+      "path": "experiment_registry.json",
+      "sha256": "21981f289e13132d3fcb383499827147c4b4b2648011a64e5d6529b04eefb15c"
+    }
+  ]
+}

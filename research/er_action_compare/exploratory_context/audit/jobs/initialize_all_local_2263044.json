@@ -1,0 +1,11 @@
+{
+  "stage": "initialize",
+  "year": "all",
+  "job_id": "local_2263044",
+  "slurm_restart_count": "0",
+  "start_utc": "2026-12-05T07:04:00.365450+00:00",
+  "end_utc": "2026-12-05T07:04:00.420815+00:00",
+  "seconds": 0.055365993990562856,
+  "exit_code": 0,
+  "status": "passed"
+}

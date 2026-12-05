@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "recovery_2025_18_months": [
+    {
+      "scope": "2025",
+      "months": 18,
+      "method": "Pooled_AJ",
+      "state": "R",
+      "IBS": 0.132253719721607,
+      "prediction": 0.6477810411050632,
+      "observed": 0.5192307692307693,
+      "O_over_E": 0.8015528956281318,
+      "companies": 52,
+      "weeks": 201
+    },
+    {
+      "scope": "2025",
+      "months": 18,
+      "method": "Protected_ER_increment",
+      "state": "R",
+      "IBS": 0.1237572898633002,
+      "prediction": 0.6237167069696379,
+      "observed": 0.5192307692307693,
+      "O_over_E": 0.8324785330081675,
+      "companies": 52,
+      "weeks": 201
+    },
+    {
+      "scope": "2025",
+      "months": 18,
+      "method": "Protected_linear",
+      "state": "R",
+      "IBS": 0.1249193942338785,
+      "prediction": 0.6271928966247162,
+      "observed": 0.5192307692307693,
+      "O_over_E": 0.8278645565424084,
+      "companies": 52,
+      "weeks": 201
+    },
+    {
+      "scope": "2025",
+      "months": 18,
+      "method": "Protected_linear_increment",
+      "state": "R",
+      "IBS": 0.1188461635897187,
+      "prediction": 0.6079699267625617,
+      "observed": 0.5192307692307693,
+      "O_over_E": 0.8540402187254094,
+      "companies": 52,
+      "weeks": 201
+    }
+  ],
+  "ER_increment_2025_joint": [
+    {
+      "scope": "2025",
+      "months": 0,
+      "method": "Protected_ER_increment",
+      "reference": "Protected_linear",
+      "state": "joint",
+      "difference": 0.0001831735820959,
+      "relative": 0.0004727640633026,
+      "CI_low": -0.0004093480525495,
+      "CI_high": 0.0007546397049471,
+      "companies": 53
+    },
+    {
+      "scope": "2025",
+      "months": 18,
+      "method": "Protected_ER_increment",
+      "reference": "Protected_linear",
+      "state": "joint",
+      "difference": -0.0025238576525918,
+      "relative": -0.0071864690709101,
+      "CI_low": -0.0030084369114174,
+      "CI_high": -0.0020269955399516,
+      "companies": 52
+    }
+  ],
+  "read_only_previous_published_results": true
+}

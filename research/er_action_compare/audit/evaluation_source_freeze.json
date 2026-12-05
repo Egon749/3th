@@ -1,0 +1,85 @@
+{
+  "frozen_at_utc": "2026-12-05T06:43:44.626842+00:00",
+  "files": [
+    {
+      "path": "README_ZH.md",
+      "sha256": "196a89a465f6edd74f30cfe65d4590e445b30a03d872b77a7577e8ce5829b753"
+    },
+    {
+      "path": "case_example.py",
+      "sha256": "1cc527fad07d15b6c1ede007d0f2901a43898ff70b9be78875c7f1a114ffc194"
+    },
+    {
+      "path": "compare.py",
+      "sha256": "7f148c8208eb731b2678db7514ec621c8da34c629437afe0c25e1cfb78b1220c"
+    },
+    {
+      "path": "data_adapter.py",
+      "sha256": "395bb6a241cd2d607ff94ed7e575a859bf510e86a7651bd322239241b63173ce"
+    },
+    {
+      "path": "data_audit_notes.md",
+      "sha256": "6835cf852508cdc00e0285c138dcb43daee09bd9f52b46ddbd6c162de112009e"
+    },
+    {
+      "path": "driver.py",
+      "sha256": "728c98a2b5b64010b6cff35d3675014c7aa9fc17ba3e84fb56620c17f29c08c7"
+    },
+    {
+      "path": "evaluate.py",
+      "sha256": "0d7ae013adfa52c777411889957d28cf126421cc67649207ab08aec734e7ce30"
+    },
+    {
+      "path": "execute_stage.py",
+      "sha256": "263a52dc214ccb3e5b409a04fd913f1403f4a3a012484c22ea92d7d33bd23022"
+    },
+    {
+      "path": "experiment_registry.json",
+      "sha256": "21981f289e13132d3fcb383499827147c4b4b2648011a64e5d6529b04eefb15c"
+    },
+    {
+      "path": "gates.py",
+      "sha256": "7752a7254cc078c3a8ae9f66d8b0e656e08aac8ca571fabe8d9d548975f1aafd"
+    },
+    {
+      "path": "gates_selftest.py",
+      "sha256": "ebdaa3ed27f00d2be6f8bc3e5abb78960e01588a233b70cc4fe52712b8b09832"
+    },
+    {
+      "path": "math_notes.md",
+      "sha256": "bb9ae628506a7c89f996b6681ccb2d03f4fca5da7e7414b0f260fc8d914fcd24"
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "bb287d9ea962f0f430d1e6344da163b3afcbe63b8fad6f3449e977ae73d11ece"
+    },
+    {
+      "path": "reproduce.sh",
+      "sha256": "8eb7258136c62fdd2a1507e416782b6b52191807fc6b3455c55869a1475694e8"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "5f9cd6ab94584147017b56ec0ad6bd8a649b11c795e91d5706890a72e73e8925"
+    },
+    {
+      "path": "run_stage.slurm",
+      "sha256": "ab23309ea72e8cb2432db5eaa25c1d1baabf5da4cd998f89b57bcbdf3234bdee"
+    },
+    {
+      "path": "select_gates.py",
+      "sha256": "7459bb6b509233159f5711c35552c363d2a81c0dbe4767c9be909d60cfd1be72"
+    },
+    {
+      "path": "select_selftest.py",
+      "sha256": "c2dddbb6d5b39733bcd6aa32f3538af808d6b6f819e9ebae6947791089c63b95"
+    },
+    {
+      "path": "support_diagnostics.py",
+      "sha256": "dfc6cff5c7e8185ccf70d007a0a23064feba0e179d838f3491284a37a0da9097"
+    },
+    {
+      "path": "support_diagnostics_notes.md",
+      "sha256": "d5ec2add8b36450958c015995a64890f5d9d86c51d6555b9e6f0fef9869379e3"
+    }
+  ]
+}

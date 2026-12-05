@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "year": 2025,
+  "h_values": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "old_selection": {
+    "COND": "COND_14",
+    "CURVE": "CURVE_14",
+    "LINEAR": "LINEAR_14"
+  },
+  "target_directions": {
+    "old_protected_linear_lambda": 0.10401901184332031,
+    "old_cap_one_leaves": 699,
+    "old_cap_below_one_leaves": 195,
+    "recent_reuses_linear_cache": true,
+    "linear": {
+      "raw_max_abs_difference": 0.8941032627721767,
+      "raw_exact_same_leaves": 0,
+      "raw_leaves_at_or_below_1e_14": 0,
+      "analytically_saturated": false,
+      "analytically_saturated_leaves": 0,
+      "normalized_to_identity_leaves": 0,
+      "normalized_max_abs_difference": 0.0,
+      "final_max_abs_difference": 0.8941032627721767,
+      "final_exact_same_leaves": 0
+    },
+    "recent": {
+      "raw_max_abs_difference": 0.8941032627721767,
+      "raw_exact_same_leaves": 0,
+      "raw_leaves_at_or_below_1e_14": 0,
+      "analytically_saturated": false,
+      "analytically_saturated_leaves": 0,
+      "normalized_to_identity_leaves": 0,
+      "normalized_max_abs_difference": 0.0,
+      "final_max_abs_difference": 0.8941032627721767,
+      "final_exact_same_leaves": 0
+    }
+  },
+  "old_certify_role_used_for_new_development": true,
+  "old_certify_retroactively_viewed": true,
+  "old_tune_fitted_B": true,
+  "old_oof_train_scores_used_for_new_validation": false,
+  "old_oof_global_selection_depended_on_held_labels": true,
+  "old_oof_held_excluded_from_fixed_fold_forests": true,
+  "panel_companies_may_have_participated_in_old_global_candidate_selection": true,
+  "panel_hash_key": "fdrsf_er_curve_objective_v1_20261204:panel",
+  "old_r_did_not_close_action_panels": true,
+  "panel_counts_match_old_r_independent_raw_oob_counts": true,
+  "recent_train_companies": 53,
+  "tune_companies": 36,
+  "development_companies": 24,
+  "development_weeks": 1356,
+  "train_reference_weeks": 26370,
+  "support_days": 2070.0,
+  "leaf_count": 894,
+  "observability_grid": {
+    "calendar_training_grid_last_edge_days": 2610.0,
+    "common_root_support_last_edge_days": 2070.0,
+    "max_tree_root_prefix_last_edge_days": 2580.0,
+    "trees_defining_common_root_prefix": 28,
+    "tree_roots_checked": 96
+  },
+  "development_horizon_min_days": 4.375,
+  "development_horizon_max_days": 970.375,
+  "development_weeks_at_or_before_first_edge": 40,
+  "leaf_company_rows": 21360,
+  "leaf_panel_rows": 14304,
+  "leaf_company_rows_per_direction": {
+    "linear": 10680,
+    "recent": 10680
+  },
+  "leaf_panel_rows_per_direction": {
+    "linear": 7152,
+    "recent": 7152
+  },
+  "exact_candidate_same_leaves": 0,
+  "nearzero_energy_diagnostic_threshold": 4.930380657631324e-32,
+  "independent_direct_loss_max_error": 8.049116928532385e-16,
+  "old_certify_aggregate_score_max_error": 1.6653345369377348e-16,
+  "old_evaluation_routes_agree": true,
+  "old_evaluation_weeks": 3410,
+  "test_labels_opened": false,
+  "forests_trained": 0,
+  "historical_receipts": {
+    "curve": {
+      "files": 5244,
+      "fingerprint": "fafa647e3578f038b7147e881027a3f9c73202cb1f7c8f9937a2b0c695231cf3"
+    },
+    "protected": {
+      "files": 5734,
+      "fingerprint": "2d801255af9b8d0c972b69f6135f5cea06cb670dae85e072ea7dda35a46bed2e"
+    }
+  },
+  "input_files_checked_before_after": 59,
+  "cross_year_only_role_inputs": 2,
+  "same_year_input_files_checked": 57,
+  "frozen_forests_loaded": 18,
+  "cross_year_role_lineage": {
+    "development_company_years": 81,
+    "development_distinct_companies": 45,
+    "year_pairs": [
+      {
+        "earlier_year": 2023,
+        "later_year": 2024,
+        "overlap_development_companies": 18,
+        "earlier_development_in_later_training": 10,
+        "earlier_development_in_later_recent_training": 0
+      },
+      {
+        "earlier_year": 2023,
+        "later_year": 2025,
+        "overlap_development_companies": 7,
+        "earlier_development_in_later_training": 21,
+        "earlier_development_in_later_recent_training": 0
+      },
+      {
+        "earlier_year": 2024,
+        "later_year": 2025,
+        "overlap_development_companies": 18,
+        "earlier_development_in_later_training": 11,
+        "earlier_development_in_later_recent_training": 0
+      }
+    ]
+  },
+  "input_fingerprint": "13c94500d58b11c08a733eb6f49bf904b80ada694208d99b2667e8613b911c42",
+  "inputs_unchanged": true
+}

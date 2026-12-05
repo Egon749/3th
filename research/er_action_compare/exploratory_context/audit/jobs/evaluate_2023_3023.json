@@ -1,0 +1,11 @@
+{
+  "stage": "evaluate",
+  "year": 2023,
+  "job_id": "3023",
+  "slurm_restart_count": "0",
+  "start_utc": "2026-12-05T07:07:58.860009+00:00",
+  "end_utc": "2026-12-05T07:10:16.100264+00:00",
+  "seconds": 137.24025749100838,
+  "exit_code": 0,
+  "status": "passed"
+}

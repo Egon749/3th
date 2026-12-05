@@ -1,0 +1,1 @@
+SUPPORT DIAGNOSTICS PASSED 2023 {'base_scores': 0.0, 'fixed_global': 1.2585418818211735e-15, 'matched_global': 8.604228440844963e-16, 'direct_local': 9.853229343548264e-16, 'forest_score': 1.3406701963869505e-15, 'symmetric_square': 3.144186300207963e-18, 'local_additivity': 4.85722573273506e-17}

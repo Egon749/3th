@@ -1,0 +1,80 @@
+[
+  {
+    "year": 2023,
+    "job_id": "3020",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "-J",
+      "context_develop_2023",
+      "-o",
+      "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run/exploratory_context/logs/develop_2023_%j.log",
+      "research/er_action_context/run_stage.slurm",
+      "develop",
+      "--run",
+      "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run/exploratory_context",
+      "--main-run",
+      "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run",
+      "--v1-root",
+      "/home/lemon/LLMworkspace/fdrsf_parameter_evidence_full_comparison_v1_20261202/validation_full/private/input_v1",
+      "--curve-run",
+      "/home/lemon/LLMworkspace/fdrsf_er_curve_objective_v1_20261204/run",
+      "--protected-run",
+      "/home/lemon/LLMworkspace/fdrsf_er_protected_increment_v1_20261205/run_final",
+      "--year",
+      "2023"
+    ]
+  },
+  {
+    "year": 2024,
+    "job_id": "3021",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "-J",
+      "context_develop_2024",
+      "-o",
+      "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run/exploratory_context/logs/develop_2024_%j.log",
+      "research/er_action_context/run_stage.slurm",
+      "develop",
+      "--run",
+      "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run/exploratory_context",
+      "--main-run",
+      "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run",
+      "--v1-root",
+      "/home/lemon/LLMworkspace/fdrsf_parameter_evidence_full_comparison_v1_20261202/validation_full/private/input_v1",
+      "--curve-run",
+      "/home/lemon/LLMworkspace/fdrsf_er_curve_objective_v1_20261204/run",
+      "--protected-run",
+      "/home/lemon/LLMworkspace/fdrsf_er_protected_increment_v1_20261205/run_final",
+      "--year",
+      "2024"
+    ]
+  },
+  {
+    "year": 2025,
+    "job_id": "3022",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "-J",
+      "context_develop_2025",
+      "-o",
+      "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run/exploratory_context/logs/develop_2025_%j.log",
+      "research/er_action_context/run_stage.slurm",
+      "develop",
+      "--run",
+      "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run/exploratory_context",
+      "--main-run",
+      "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run",
+      "--v1-root",
+      "/home/lemon/LLMworkspace/fdrsf_parameter_evidence_full_comparison_v1_20261202/validation_full/private/input_v1",
+      "--curve-run",
+      "/home/lemon/LLMworkspace/fdrsf_er_curve_objective_v1_20261204/run",
+      "--protected-run",
+      "/home/lemon/LLMworkspace/fdrsf_er_protected_increment_v1_20261205/run_final",
+      "--year",
+      "2025"
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+CONTEXT_SELECTION_LOCKED 2023, 2024, 2025
+{"stage": "lock", "year": "all", "job_id": "local_2269091", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:07:57.066929+00:00", "end_utc": "2026-12-05T07:07:58.162969+00:00", "seconds": 1.0960425909142941, "exit_code": 0, "status": "passed"}

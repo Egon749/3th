@@ -1,0 +1,19 @@
+{
+  "recorded_at_utc": "2026-12-05T07:09:16.588958+00:00",
+  "reason": "Postscore descriptive reports and independent E06 exploratory reproduction orchestration; main models, gate selection, evidence and scoring unchanged.",
+  "model_lock_sha256": "d1bd947f973f0b8fcd3ef41b0210616eeab241563a0575c155abfc774d9dc5b1",
+  "development_sources_unchanged": true,
+  "thresholds_unchanged": true,
+  "changed_files": [
+    {
+      "path": "README_ZH.md",
+      "before_sha256": "196a89a465f6edd74f30cfe65d4590e445b30a03d872b77a7577e8ce5829b753",
+      "after_sha256": "2f925808ed1baef8543c69ba09db94d2e0b2e3091a9c2c5892b9a351e5c4e1cf"
+    },
+    {
+      "path": "reproduce.sh",
+      "before_sha256": "08893fd47bfd7ad9b80f80560fcdac23d9e703ebeca7f5a9fc290889a275ec68",
+      "after_sha256": "8291b6a215620a1e6028278744c728053e25363b4fb8899ee9cdcf96286ad057"
+    }
+  ]
+}

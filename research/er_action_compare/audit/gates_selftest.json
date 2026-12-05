@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "parameter_options": 82,
+  "focal_intersection": {
+    "leaves": 64,
+    "positive_parameter_points": 81,
+    "max_mass_delta": 4.440892098500626e-16
+  },
+  "missing_and_single": {
+    "missing_gate": 0.7842513963907043,
+    "scored_neutral_gate": 0.7319679699646574,
+    "singleton_gate": 0.29139147267395504
+  },
+  "limit_and_disabled": {
+    "max_gate_with_c_1e15": 1.0999765605380079e-14
+  },
+  "opposite_panels": {
+    "er_update_mass": 0.29411764705882354,
+    "strict_update_mass": 0.25
+  },
+  "pooled_variance": {
+    "pooled_mean": 0.134,
+    "pooled_std": 0.16364595931461307
+  },
+  "fixed_step_and_forest_aggregation": {
+    "forest_baseline": 0.9800000000000001,
+    "forest_target": 1.1400000000000001,
+    "forest_fixed_step": 0.9600000000000002,
+    "mean_leaf_fixed_step": 0.9612500000000002
+  }
+}

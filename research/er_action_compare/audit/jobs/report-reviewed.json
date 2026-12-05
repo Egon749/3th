@@ -1,0 +1,10 @@
+{
+  "stage": "report-reviewed",
+  "year": "all",
+  "job_id": "local-report-reviewed",
+  "start_utc": "2026-12-05T07:27:23.133790+00:00",
+  "end_utc": "2026-12-05T07:27:23.459001+00:00",
+  "seconds": 0.32521934097167104,
+  "exit_code": 0,
+  "status": "passed"
+}

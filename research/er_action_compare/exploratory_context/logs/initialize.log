@@ -1,0 +1,3 @@
+E06_SOURCE_FREEZE cache_source_freeze.json 68 files
+E06_INITIALIZED b831ecea8ecc672d35ba1dcc3500c651120a05cce19339c888419ca620ad8916
+{"stage": "initialize", "year": "all", "job_id": "local_2263044", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:04:00.365450+00:00", "end_utc": "2026-12-05T07:04:00.420815+00:00", "seconds": 0.055365993990562856, "exit_code": 0, "status": "passed"}

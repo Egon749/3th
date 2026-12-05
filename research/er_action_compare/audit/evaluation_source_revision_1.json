@@ -1,0 +1,31 @@
+{
+  "recorded_at_utc": "2026-12-05T06:46:52.439810+00:00",
+  "reason": "Strict row identifier representation interoperability fix, no scoring or model changes. Integer and validated decimal string IDs normalize before exact order/routing/prediction comparisons. Added separate reporting stages only.",
+  "failed_jobs": [
+    "3002",
+    "3003",
+    "3004"
+  ],
+  "failed_before_new_scores": true,
+  "model_lock_sha256": "d1bd947f973f0b8fcd3ef41b0210616eeab241563a0575c155abfc774d9dc5b1",
+  "development_sources_unchanged": true,
+  "changed_files": [
+    {
+      "path": "driver.py",
+      "before_sha256": "728c98a2b5b64010b6cff35d3675014c7aa9fc17ba3e84fb56620c17f29c08c7",
+      "after_sha256": "8f91671b44816a4594930bd304ee293e20cb7912637eee3a96932111b459a0a5"
+    },
+    {
+      "path": "evaluate.py",
+      "before_sha256": "0d7ae013adfa52c777411889957d28cf126421cc67649207ab08aec734e7ce30",
+      "after_sha256": "a52e45301cb4275651ee424665c5fd4faf85b4520a524dcb7e66df6d06ed7feb"
+    },
+    {
+      "path": "reproduce.sh",
+      "before_sha256": "8eb7258136c62fdd2a1507e416782b6b52191807fc6b3455c55869a1475694e8",
+      "after_sha256": "08893fd47bfd7ad9b80f80560fcdac23d9e703ebeca7f5a9fc290889a275ec68"
+    }
+  ],
+  "old_evaluator_archive": "audit/source_revisions/evaluate_route_identifier_v0.py",
+  "thresholds_unchanged": true
+}

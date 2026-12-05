@@ -1,0 +1,17 @@
+{
+  "job_id": "3027",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "-J",
+    "action_zip_reproduction",
+    "-o",
+    "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run/logs/reproduction_%j.log",
+    "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/reproduce_zip.slurm"
+  ],
+  "script": "#!/bin/bash\n#SBATCH --partition=compute\n#SBATCH --nodelist=lemon\n#SBATCH --cpus-per-task=2\n#SBATCH --mem=8G\n#SBATCH --time=04:00:00\nset -euo pipefail\nexport PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1\nbash /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/replay_from_zip/research/er_action/reproduce.sh /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction /home/lemon/LLMworkspace/fdrsf_parameter_evidence_full_comparison_v1_20261202/validation_full/private/input_v1 /home/lemon/LLMworkspace/fdrsf_er_curve_objective_v1_20261204/run /home/lemon/LLMworkspace/fdrsf_er_protected_increment_v1_20261205/run_final /home/lemon/LLMworkspace/fdrsf_er_protected_increment_v1_20261205/venv/bin/python\n",
+  "source_zip_sha256": "d9001660516ab74354b1bd3b2a83074cf0377656b86798ad6ac05684092c5f51",
+  "source_files": 112,
+  "replay_run": "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction",
+  "replay_source": "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/replay_from_zip"
+}

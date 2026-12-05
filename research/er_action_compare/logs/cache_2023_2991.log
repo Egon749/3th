@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/repo/research/er_action/driver.py", line 72, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/repo/research/er_action/driver.py", line 54, in main
+    elif a.stage=='cache':cache(a.run,a.v1_root,a.curve_run,a.protected_run,a.year)
+                          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/repo/research/er_action/driver.py", line 47, in cache
+    freeze=json.loads((root/'audit/cache_source_freeze.json').read_text());assert all(digest(HERE[f['path']])==f['sha256'] for f in freeze['files'])
+                                                                                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/repo/research/er_action/driver.py", line 47, in <genexpr>
+    freeze=json.loads((root/'audit/cache_source_freeze.json').read_text());assert all(digest(HERE[f['path']])==f['sha256'] for f in freeze['files'])
+                                                                                             ~~~~^^^^^^^^^^^
+TypeError: 'PosixPath' object is not subscriptable

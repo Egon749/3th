@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "synthetic": true,
+  "years": [
+    2023,
+    2024,
+    2025
+  ],
+  "grid_candidates_per_year": 656,
+  "candidates_per_year": 666,
+  "report_methods": 18,
+  "maximum_integrated_score_error": 6.288372600415926e-16,
+  "both_backgrounds_keep_paired_bootstrap_weights": true,
+  "parent_freeze_and_already_scaled_gate_units_verified": true
+}

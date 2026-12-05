@@ -1,0 +1,152 @@
+{
+  "registered_at_utc": "2026-12-05T06:33:10.361273+00:00",
+  "protocol_sha256": "bb287d9ea962f0f430d1e6344da163b3afcbe63b8fad6f3449e977ae73d11ece",
+  "protocol": {
+    "version": "fdrsf_action_evidence_er_v1_20261205",
+    "base_commit": "e8ce3177ef2f12f747b761ffb9516035eee81865",
+    "branch": "research/er-action-evidence-v1-20261205",
+    "years": [
+      2023,
+      2024,
+      2025
+    ],
+    "primary_action": "B is the frozen Protected_linear leaf curve; T preserves its Pooled D and moves its recovery toward frozen raw Linear_curve up to the common-support endpoint capacity; primary h=0.25",
+    "zero_action_identity": "If the prior protected step is exactly 1 and B matches its cap-limited target, repeating the same raw Linear direction has no feasible further action: set T=B analytically, retaining raw floating residual audit. No outcome-dependent near-zero cutoff.",
+    "secondary_direction": "Recent original expert with the same B, endpoint-cap construction, h=.25 and identical gate comparison; pre-registered because linear action is exhausted in 2024. In 2023/2025 raw Linear already equals Recent; verify reuse identity.",
+    "h_values": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "panels": "original two disjoint hash panels of recent modeling-role companies wholly OOB for the corresponding tree; do not inherit the old r=0 switch",
+    "gain": "directly integrate L(B)-L(B+h*(T-B)) on identical weeks/calendar support/outcomes; company mean of weeks, then equal companies; retain S,D,R,joint",
+    "n_definitions": "present, positive-width scorable, and action-evaluable companies are distinct. Action evaluable requires positive integrated squared prediction direction, a label-independent filter. Never filter by gain sign or nonzero gain.",
+    "evidence_scope": "conditional training evidence for a frozen previously selected B/T; original train OOB outcomes entered old global candidate selection, so these panels are not an unbiased end-to-end OOF performance estimate",
+    "gate_development": "old certify role only, 28/29/24 companies, 45 distinct companies across 81 company-years. They are absent from all B/T forests, old raw-candidate/step selection and action panels. Already viewed, retrospective development, never new independent certification.",
+    "selection": "separate by deployment year, full observable-curve forest joint IBS; no new R noninferiority constraint; fixed D protected structurally. All tree probabilities averaged before scoring. Do not use prior tune or train OOF scores as new independent gate validation.",
+    "gate_cv": "five fixed company hash folds; select gate configuration on other development companies, evaluate held companies. Same company uses same fold across years. No cross-year fitting or future-year pooling.",
+    "gate_cv_key": "fdrsf_action_evidence_er_v1_20261205:gate_cv",
+    "parameters": {
+      "c": [
+        1,
+        5,
+        20
+      ],
+      "temp": [
+        0.5,
+        1,
+        2
+      ],
+      "deadzone": [
+        0,
+        0.5,
+        1
+      ],
+      "disagreement_penalty": [
+        0,
+        1,
+        2
+      ]
+    },
+    "candidate_count_per_operator": "81 enabled configurations plus explicit no-update candidate",
+    "evidence_scale": "SE=sample_std/sqrt(n) for n>=2; n=1 scale=.05*h; positive effect floor=.01*h. These are declared engineering scales, not confidence limits. Signed beta uses tanh of a symmetric SE deadzone and panel-disagreement penalty.",
+    "ER": "Keep/Update/Theta focal masses with reliability r=n/(n+c), importance .5 per panel, Phi residual, actual intersections, remove conflict and Phi; Theta reads Keep. Empty/disabled panels eta=0, phi=1. Final gate additionally multiplied by r_star=1-product(1-r), so reliability is not canceled by single-panel normalization.",
+    "strict_ordinary": "same beta,r,eta,Phi,readout,r_star,h; only replace double-active focal intersection with linear mean, preserving single-active branches",
+    "pooled_ordinary": "pool the identical company gains using full within/between-panel dispersion, sample counts and panel disagreement; same four-parameter grid and r_star",
+    "cautious_ER": "declared readout ablation: multiply ER gate by (1-conditional_conflict). It is an extra conflict-averse policy, not a claimed theorem of the ER rule.",
+    "budget": "primary ER vs pooled ordinary 82 each; competitive E_Strong selects ER or cautious_ER (164), D_Strong selects pooled or strict ordinary (164). Identical CV/selection objective, same action and company data. Exact-parameter strict swaps and canonical fixed settings separate composition from parameter selection.",
+    "canonical": {
+      "c": 5,
+      "temp": 1,
+      "deadzone": 0.5,
+      "disagreement_penalty": 1,
+      "disabled": false,
+      "id": "canonical"
+    },
+    "old_evidence_ablation": "use g(1)=L(B)-L(T), the standalone candidate comparison, instead of g(.25), while executing the same h=.25 action; both composition rules retain same information and budget. Do not describe subtracting B from all candidate losses as changing their ranking.",
+    "binary_ablation": "same registered configurations, threshold final support at .5; compare to continuous gates without tuning threshold",
+    "step_ablation": "select global h in .1,.25,.5,1 using only development; equal 4-fold larger budgets for strong ordinary and ER. Attribute additional improvement to action/step selection separately.",
+    "tie": "loss within 1e-12, then smaller mean leaf update magnitude, then lexicographic candidate id; exact no-update is always available",
+    "primary_metric": "complete observable-curve company-equal joint IBS (months=0); also all S,D,R and natural-month 6,12,18,24 mature scores; all years, 2024on, separate years",
+    "bootstrap_reps": 1000,
+    "bootstrap_seed": 202612051,
+    "reselection_uncertainty": "shared company Poisson(1) weights across deployment years resample old-certify development companies, reselect primary D_Strong/E_Strong configurations before outer labels are read; apply the same company weights when company IDs overlap outer cohorts. Includes new gate parameter selection only, not retraining forests, B/T or panels. Report separately from fixed-model paired company bootstrap.",
+    "support_bins": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "support_analysis": "zero separate; predeclared bins for company-mean route support and leaf-path contributions; local leaf action gains distinct from actual forest gain; quadratic cross-products allocated symmetrically, no independent-path inference",
+    "probability_tolerance": 1e-12,
+    "reconstruction_tolerance": 1e-10,
+    "score_tolerance": 1e-10,
+    "no_outer_selection": true,
+    "outer_policy": "all years' configurations, candidate bootstrap choices, hashes and timestamps locked before any new outer scores; future exploratory changes require a separately registered version, retaining all earlier outputs",
+    "stop_rule": "complete all five mechanism experiments and leakage/numerical checks. Stop when remaining proposals only densify the same parameter search or effective companies cannot separate explanations; never stop merely because ER wins.",
+    "publication": "independent branch; public code, protocols, complete aggregate ledgers, reports, audits, failure logs and ZIP; company rows, model/prediction arrays, routing and company evidence stay Lemon"
+  },
+  "registry": {
+    "registration_stage": "before new action evidence computation and before new outer scores",
+    "experiments": [
+      {
+        "id": "E01",
+        "question": "Can historical paired-gain leaf selection improve the same fixed .25 ordinary action, and does ER improve on matched ordinary combination?",
+        "change": "paired action evidence with fixed B/T/h; all-update, count shrink, pooled ordinary, strict ordinary, ER, cautious ER",
+        "direct_comparisons": [
+          "D_Strong vs B_Global_h025",
+          "E_Strong vs D_Strong",
+          "E_ER vs D_Pooled",
+          "E_ER vs Strict_at_E",
+          "Canonical_ER vs Canonical_Strict"
+        ],
+        "falsifier": "ER has no additional company-level gain or is worse than ordinary under same information; identical predictions are non-identification, not a win"
+      },
+      {
+        "id": "E02",
+        "question": "Does evaluating the executed intermediate action add information beyond standalone candidate performance?",
+        "change": "g(.25) vs g(1), same executed action, crossed with ordinary/ER",
+        "direct_comparisons": [
+          "paired vs OldObj with each operator",
+          "Canonical paired/old object x ER/strict"
+        ],
+        "falsifier": "paired evidence does not improve next-company gain discrimination or forest loss relative to standalone-object evidence"
+      },
+      {
+        "id": "E03",
+        "question": "Is apparent benefit from the global step choice rather than ER composition?",
+        "change": "h chosen from four predeclared values on development only",
+        "direct_comparisons": [
+          "Step_DStrong vs D_Strong",
+          "Step_EStrong vs E_Strong",
+          "Step_EStrong vs Step_DStrong"
+        ],
+        "falsifier": "step choice explains benefits equally or better under ordinary combination"
+      },
+      {
+        "id": "E04",
+        "question": "Do continuous weak updates conceal useful keep/update decisions?",
+        "change": "fixed .5 threshold vs continuous support, fixed action h=.25",
+        "direct_comparisons": [
+          "Binary_DStrong vs D_Strong",
+          "Binary_EStrong vs E_Strong",
+          "Binary_EStrong vs Binary_DStrong"
+        ],
+        "falsifier": "hard selection offers no improvement or is mostly inactive due sparse/neutral evidence"
+      },
+      {
+        "id": "E05",
+        "question": "Is zero improvement in 2024 a lack of executable opportunity along the saturated old direction?",
+        "change": "fixed Recent direction for both rules; same B and h=.25; identical to original direction in 2023/2025 if verified",
+        "direct_comparisons": [
+          "Recent_E_Strong vs Recent_D_Strong",
+          "Recent global/count/selected vs fixed linear opportunity"
+        ],
+        "falsifier": "new opportunity exists but ER still cannot identify beneficial updates better than matched ordinary rules; do not infer global ER failure from old direction saturation"
+      }
+    ]
+  }
+}

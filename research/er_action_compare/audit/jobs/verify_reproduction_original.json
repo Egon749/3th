@@ -1,0 +1,10 @@
+{
+  "stage": "verify-reproduction-original",
+  "year": "all",
+  "job_id": "local-verify-original",
+  "start_utc": "2026-12-05T07:26:04.956513+00:00",
+  "end_utc": "2026-12-05T07:26:24.904324+00:00",
+  "seconds": 19.947795085958205,
+  "exit_code": 1,
+  "status": "failed"
+}

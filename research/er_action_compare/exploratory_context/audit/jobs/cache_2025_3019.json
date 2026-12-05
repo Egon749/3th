@@ -1,0 +1,11 @@
+{
+  "stage": "cache",
+  "year": 2025,
+  "job_id": "3019",
+  "slurm_restart_count": "0",
+  "start_utc": "2026-12-05T07:04:03.798528+00:00",
+  "end_utc": "2026-12-05T07:04:11.197457+00:00",
+  "seconds": 7.398930174997076,
+  "exit_code": 0,
+  "status": "passed"
+}

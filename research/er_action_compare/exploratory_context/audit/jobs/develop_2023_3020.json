@@ -1,0 +1,11 @@
+{
+  "stage": "develop",
+  "year": 2023,
+  "job_id": "3020",
+  "slurm_restart_count": "0",
+  "start_utc": "2026-12-05T07:06:08.859843+00:00",
+  "end_utc": "2026-12-05T07:06:13.924154+00:00",
+  "seconds": 5.064312863978557,
+  "exit_code": 0,
+  "status": "passed"
+}

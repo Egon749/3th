@@ -1,0 +1,27 @@
+{
+  "registered_at_utc": "2026-12-05T07:00:17.051205+00:00",
+  "protocol": {
+    "experiment_id": "E06",
+    "role": "pre-computation algebraic control, not a new primary claim",
+    "reason": "OOB background and deployment-tree marginal step both differ from the original standalone leaf action. A same-small-step standalone bridge separates the two changes.",
+    "h": 0.25,
+    "trees": 96,
+    "bridge_gain": "96*[L(B_l)-L(B_l+(h/96)*(T_l-B_l))]",
+    "context_gain": "96*[L(B_OOB)-L(B_OOB+(h/96)*(T_l-B_l))]",
+    "same": "Same original leaf/panel companies, weeks, observable widths and outcomes; exact direct integration; same n_action, common multiplication by 96, same four-operator x 82 gate budget, same development objective and folds. Deployed curves remain B_l+h*z_l*(T_l-B_l) for both evidence backgrounds.",
+    "comparisons": [
+      "context D_Strong - Bridge_D_Strong",
+      "context E_Strong - Bridge_E_Strong",
+      "Bridge_D_Strong - main D_Strong",
+      "Bridge_E_Strong - main E_Strong",
+      "Bridge_E_Strong - Bridge_D_Strong"
+    ],
+    "algebra": "Let Q be per-week observable-width-normalized integral of ||delta||^2. bridge_gain-main_gain = h^2*(1-1/96)*Q; context_gain-bridge_gain = 2*h*<B_l-B_OOB,delta>. Preserve component and joint checks. Main action_energy was not normalized by width and cannot be directly substituted for Q.",
+    "interpretation": "Pure background comparison is context versus bridge; bridge versus main isolates the marginal curvature penalty. Neither single-leaf criterion equals the simultaneous multi-leaf forest action loss.",
+    "no_new_external_selection": true
+  },
+  "source_sha256": "b371300a5ceaa7d2b7cd110c672dc2f6019071969d4262d53c90ac63b0896a24",
+  "main_model_lock_sha256": "d1bd947f973f0b8fcd3ef41b0210616eeab241563a0575c155abfc774d9dc5b1",
+  "context_data_computation_not_started": true,
+  "parent_registration_sha256": "b831ecea8ecc672d35ba1dcc3500c651120a05cce19339c888419ca620ad8916"
+}

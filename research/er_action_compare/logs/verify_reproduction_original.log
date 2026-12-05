@@ -1,0 +1,52 @@
+Traceback (most recent call last):
+  File "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/repo/research/er_action/verify_reproduction.py", line 97, in <module>
+    a=p.parse_args();run(a.original,a.replay,a.source_repo,a.replay_repo)
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/repo/research/er_action/verify_reproduction.py", line 57, in run
+    pd.testing.assert_frame_equal(pd.read_csv(left),pd.read_csv(right),check_exact=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lemon/miniforge3/lib/python3.13/site-packages/pandas/util/_decorators.py", line 220, in wrapper
+    return func(*args, **kwargs)
+  File "/home/lemon/miniforge3/lib/python3.13/site-packages/pandas/_testing/asserters.py", line 1347, in assert_frame_equal
+    assert_series_equal(
+    ~~~~~~~~~~~~~~~~~~~^
+        lcol,
+        ^^^^^
+    ...<12 lines>...
+        check_flags=False,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/lemon/miniforge3/lib/python3.13/site-packages/pandas/util/_decorators.py", line 193, in wrapper
+    return func(*args, **kwargs)
+  File "/home/lemon/miniforge3/lib/python3.13/site-packages/pandas/_testing/asserters.py", line 1037, in assert_series_equal
+    assert_extension_array_equal(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        left_values,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        obj=str(obj),
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/lemon/miniforge3/lib/python3.13/site-packages/pandas/_testing/asserters.py", line 846, in assert_extension_array_equal
+    _testing.assert_almost_equal(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        left_valid,
+        ^^^^^^^^^^^
+    ...<5 lines>...
+        index_values=index_values,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "pandas/_libs/testing.pyx", line 53, in pandas._libs.testing.assert_almost_equal
+  File "pandas/_libs/testing.pyx", line 171, in pandas._libs.testing.assert_almost_equal
+  File "/home/lemon/miniforge3/lib/python3.13/site-packages/pandas/_testing/asserters.py", line 619, in raise_assert_detail
+    raise AssertionError(msg)
+AssertionError: DataFrame.iloc[:, 7] (column name="selection_lock_sha256") are different
+
+DataFrame.iloc[:, 7] (column name="selection_lock_sha256") values are different (100.0 %)
+[index]: [0]
+[left]:  [d1bd947f973f0b8fcd3ef41b0210616eeab241563a0575c155abfc774d9dc5b1]
+[right]: [e6355e96055fe1fd3b01709de5f3d9abd10fab8f46464a8aa043aee2ac01ca2f]
+At positional index 0, first diff: d1bd947f973f0b8fcd3ef41b0210616eeab241563a0575c155abfc774d9dc5b1 != e6355e96055fe1fd3b01709de5f3d9abd10fab8f46464a8aa043aee2ac01ca2f

@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "baseline_weekly_score_rows_matched": true,
+  "max_archived_baseline_score_error": 0.0,
+  "max_score_direct_integral_error": 3.7470027081099033e-16,
+  "max_loss_decomposition_identity_error": 0.0,
+  "max_step_normalization_error": 0.0,
+  "inside_week_integral_normalized_by_scored_days": true,
+  "company_equal_after_week_mean": true,
+  "descriptive_direction_diagnostics": true,
+  "used_evaluation_for_selection": false,
+  "maturity": [
+    {
+      "year": 2024,
+      "months": 0,
+      "companies": 45,
+      "weeks": 2541,
+      "calendar_mature_weeks": 2541,
+      "unsupported_weeks": 0,
+      "h_min": 1.374988425925926,
+      "h_max": 946.374988425926
+    },
+    {
+      "year": 2024,
+      "months": 6,
+      "companies": 45,
+      "weeks": 2389,
+      "calendar_mature_weeks": 2389,
+      "unsupported_weeks": 0,
+      "h_min": 181.0,
+      "h_max": 184.0
+    },
+    {
+      "year": 2024,
+      "months": 12,
+      "companies": 45,
+      "weeks": 2171,
+      "calendar_mature_weeks": 2171,
+      "unsupported_weeks": 0,
+      "h_min": 365.0,
+      "h_max": 365.0
+    },
+    {
+      "year": 2024,
+      "months": 18,
+      "companies": 45,
+      "weeks": 1850,
+      "calendar_mature_weeks": 1850,
+      "unsupported_weeks": 0,
+      "h_min": 546.0,
+      "h_max": 549.0
+    },
+    {
+      "year": 2024,
+      "months": 24,
+      "companies": 45,
+      "weeks": 1081,
+      "calendar_mature_weeks": 1081,
+      "unsupported_weeks": 0,
+      "h_min": 730.0,
+      "h_max": 730.0
+    }
+  ]
+}

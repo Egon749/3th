@@ -1,0 +1,13 @@
+{
+  "stage": "verify-reproduction-metadata-v2",
+  "year": "all",
+  "job_id": "local-verify-v2",
+  "start_utc": "2026-12-05T07:26:42.378767+00:00",
+  "end_utc": "2026-12-05T07:27:09.478793+00:00",
+  "seconds": 27.100030335015617,
+  "exit_code": 0,
+  "status": "passed",
+  "verification_script_sha256": "78e3b15b644388c1ac88f4c542cd97c24c8ef15db90b507573be4a2b09a4f456",
+  "model_sources_changed": false,
+  "scientific_precision_unchanged": true
+}

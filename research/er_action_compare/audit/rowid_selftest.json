@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "source_sha256": "1bc233245621539a5eaeb2a1e8e90a5e287f8ae0e9d7e7d7c4bd794fac05c600",
+  "stdout": "Canonical row ID, route and prediction checks passed.\n"
+}

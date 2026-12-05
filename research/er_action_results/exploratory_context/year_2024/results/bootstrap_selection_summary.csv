@@ -1,0 +1,5 @@
+year,family,candidate_id,candidate_index,model_method,draws
+2024,D,linear_paired_h0.25_g0.25_pooled_c1_t0p5_d0_b0,4,B_Base,1000
+2024,E,linear_paired_h0.25_g0.25_cautious_c1_t0p5_d0_b0,7,B_Base,1000
+2024,Bridge_D,linear_bridge_paired_h0.25_g0.25_pooled_c1_t0p5_d0_b0,332,B_Base,1000
+2024,Bridge_E,linear_bridge_paired_h0.25_g0.25_cautious_c1_t0p5_d0_b0,335,B_Base,1000

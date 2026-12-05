@@ -1,0 +1,2 @@
+E06 COMPARE PASSED 2208 scores, 4224 fixed pairs, 384 reselection rows
+{"stage": "compare", "year": "all", "job_id": "3026", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:12:53.781843+00:00", "end_utc": "2026-12-05T07:13:07.517167+00:00", "seconds": 13.735326939029619, "exit_code": 0, "status": "passed"}

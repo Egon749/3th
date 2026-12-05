@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "year": 2024,
+  "primary_D_identity_leaf_and_forest": true,
+  "baseline_prediction_bitwise_regression": true,
+  "pooled_prediction_bitwise_regression": true,
+  "old_protected_and_curve_routes_matched": true,
+  "canonical_row_ids": {
+    "representation": "canonical_nonnegative_decimal_unicode",
+    "v1_test_parquet": {
+      "row_id_dtype": "int64",
+      "rows": 2541,
+      "unique": true
+    },
+    "v1_test_npz": {
+      "row_id_dtype": "int64",
+      "rows": 2541,
+      "unique": true,
+      "order_matches_v1_parquet": true,
+      "row_id_mismatches": 0
+    },
+    "reroute_dtype": "int32",
+    "route_archives": {
+      "protected": {
+        "row_id_dtype": "<U21",
+        "rows": 2541,
+        "unique": true,
+        "order_matches_v1_parquet": true,
+        "row_id_mismatches": 0,
+        "route_dtype": "int32",
+        "paths": 243936,
+        "route_matrix_exact": true,
+        "route_entry_mismatches": 0,
+        "route_row_mismatches": 0
+      },
+      "curve": {
+        "row_id_dtype": "int64",
+        "rows": 2541,
+        "unique": true,
+        "order_matches_v1_parquet": true,
+        "row_id_mismatches": 0,
+        "route_dtype": "int32",
+        "paths": 243936,
+        "route_matrix_exact": true,
+        "route_entry_mismatches": 0,
+        "route_row_mismatches": 0
+      }
+    },
+    "prediction_archives": {
+      "Protected_linear": {
+        "row_id_dtype": "<U21",
+        "rows": 2541,
+        "unique": true,
+        "order_matches_v1_parquet": true,
+        "row_id_mismatches": 0
+      },
+      "Pooled_AJ": {
+        "row_id_dtype": "<U21",
+        "rows": 2541,
+        "unique": true,
+        "order_matches_v1_parquet": true,
+        "row_id_mismatches": 0
+      },
+      "Protected_ER_increment": {
+        "row_id_dtype": "<U21",
+        "rows": 2541,
+        "unique": true,
+        "order_matches_v1_parquet": true,
+        "row_id_mismatches": 0
+      },
+      "Protected_linear_increment": {
+        "row_id_dtype": "<U21",
+        "rows": 2541,
+        "unique": true,
+        "order_matches_v1_parquet": true,
+        "row_id_mismatches": 0
+      }
+    }
+  },
+  "product_reference_matches_frozen_baseline": true,
+  "max_equal_tree_average_error": 4.440892098500626e-16,
+  "max_q2_error": 2.55351295663786e-15,
+  "q_max": 2,
+  "trees": 96,
+  "explanation_grid_starts_at_day": 0,
+  "evaluation_weeks": 2541,
+  "evaluation_companies": 45
+}

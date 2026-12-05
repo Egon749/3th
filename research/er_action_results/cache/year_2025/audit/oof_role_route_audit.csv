@@ -1,0 +1,6 @@
+fold,train_companies,train_weeks,held_companies,held_weeks,scored_recent_companies,scored_recent_weeks,fixed_routes_verified,held_outside_all_member_forests,year
+0,266,22144,64,4226,11,587,True,True,2025
+1,271,22058,59,4312,10,376,True,True,2025
+2,254,19982,76,6388,10,574,True,True,2025
+3,254,19943,76,6427,15,912,True,True,2025
+4,275,21353,55,5017,7,314,True,True,2025

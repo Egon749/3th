@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "years": [
+    2023,
+    2024,
+    2025
+  ],
+  "synthetic": true,
+  "candidates_per_year": 2313,
+  "max_score_error": 5.898059818321144e-16
+}

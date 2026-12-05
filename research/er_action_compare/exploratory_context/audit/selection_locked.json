@@ -1,0 +1,40 @@
+{
+  "status": "locked",
+  "locked_at_utc": "2026-12-05T07:07:58.087627+00:00",
+  "experiment_id": "E06",
+  "protocol_sha256": "65b45902152595c3f216d4dd9b5acd16cb2c9f50b13da65451fcf12607a89dc4",
+  "registered_protocol_sha256": "b831ecea8ecc672d35ba1dcc3500c651120a05cce19339c888419ca620ad8916",
+  "bridge_protocol_sha256": "b371300a5ceaa7d2b7cd110c672dc2f6019071969d4262d53c90ac63b0896a24",
+  "bridge_registration_sha256": "82b89fddfb15824c07d6f76abb65d26e9b3ba34a7565457d5a6da7ef4b10d3d3",
+  "development_source_freeze_sha256": "8a66e8b075f10307125eef329f563edd7b1dd0b25d918418685f73cb0228de14",
+  "main_model_lock_sha256": "d1bd947f973f0b8fcd3ef41b0210616eeab241563a0575c155abfc774d9dc5b1",
+  "main_comparison_sha256": "16a143b199f361c97d37247a2f87a73e7f2f005fa5e1d5609f02997f157dc2c3",
+  "main_results_already_viewed": true,
+  "years": {
+    "2023": {
+      "model_sha256": "c9b551313461fe0afb6b460f2766cfbef5873368a882e65ac5723e7c80d4476d",
+      "bootstrap_choices_sha256": "413a697d3ee45d0274c36c8f0cc3989d3b328b8b027e06d18653b5346a36ee23",
+      "bootstrap_method_names_sha256": "4b11b2e4b3f7dbc7bff873d5a1e66a09820b7bb67e516de7b1d64e6d05856b3a",
+      "development_scores_sha256": "ffe3bd305a75a646b627aad97673c83c7be103d802d6fdc495532fb043019778",
+      "annual_lock_sha256": "e947a9b467aa1be0e0752a031baf34f4dfdf9ceb67e8f7cd5afaec4379f2360e"
+    },
+    "2024": {
+      "model_sha256": "dc9458bcd446173ac3b3550019da4b729c67d2accc8816c9eb85f0f4b393a2b6",
+      "bootstrap_choices_sha256": "f96ee1ca31e92b0b8e61ed5375151a47d3129700835abbdaf8db2992dc330309",
+      "bootstrap_method_names_sha256": "f6f69fe253438f8f7c04d06a28a9e778be6f50e37e77a8b8a505f1482c1a61c0",
+      "development_scores_sha256": "3ffe168f1d4ab3bc81f7fd801a9014d78cd76343159a833bd6f294549edc1950",
+      "annual_lock_sha256": "47dca8968203838006b2758476ab635aa066ff13b2dcea08cd41e233dbe3e508"
+    },
+    "2025": {
+      "model_sha256": "01db7c7847844dfdf5c0582cc859dc74cf8896c2812b643fc17ad04f21c4de70",
+      "bootstrap_choices_sha256": "25aba5c17d5968198f57ae7d303a9c7408b11918078244ccb5d914fb11acb893",
+      "bootstrap_method_names_sha256": "ee1263ef8ec200bb8f40cab87a8a0f943b4404e6aa0b43590815e9a9738aa304",
+      "development_scores_sha256": "ddadc9d12a5a98a1ac1ad6213069d5de8481aff9477add68309ccdc18a100f02",
+      "annual_lock_sha256": "e0c5925b0d963b1492c7bdbbe939fa2b355bd173ba9584082272214c688b6837"
+    }
+  },
+  "development_companies_distinct": 45,
+  "development_company_years": 81,
+  "all_years_locked_before_outer_scoring": true,
+  "no_primary_replacement": true
+}

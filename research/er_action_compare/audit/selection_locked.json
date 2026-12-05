@@ -1,0 +1,34 @@
+{
+  "status": "locked",
+  "locked_at_utc": "2026-12-05T06:43:35.787359+00:00",
+  "protocol_sha256": "bb287d9ea962f0f430d1e6344da163b3afcbe63b8fad6f3449e977ae73d11ece",
+  "registry_sha256": "21981f289e13132d3fcb383499827147c4b4b2648011a64e5d6529b04eefb15c",
+  "registered_protocol_sha256": "a4ab99f9a0308bf348d5c47122e745e2103902ec4095411f5a8eaf1abe3cc185",
+  "development_source_freeze_sha256": "0a767e889a88c43b853b1cdb4d70207a9332ce53954a95e92061e997c4948839",
+  "years": {
+    "2023": {
+      "model_sha256": "a5ca2fe2c0ac8e7bb38c29ef9c4cf677b48fe1c0559453ecc298b73706152c47",
+      "bootstrap_choices_sha256": "1b18fc0ff9818fa0d7667ae0fc2bbde026125d2e8b653ddd14540709f08c60da",
+      "bootstrap_method_names_sha256": "ae358af072942bda0e65fc201065bdb280ac40419c24e0b29254489aea0be31e",
+      "annual_lock_sha256": "5360a9c68ac1a9178e899e70f58efc8c4eab72a1c01b76323c782b4d80750651",
+      "development_scores_sha256": "4f5420c51e290f0f976dd5e5401b1b436a3db7677999e7927f5f69bee8b46f9a"
+    },
+    "2024": {
+      "model_sha256": "a987ff09b927517f1bb7e9b738a878ee4884713b524f48408e4f754381416b88",
+      "bootstrap_choices_sha256": "87288a5705b64605e8dab96b0fc82b5003a9983854d6da065b003cdf276b8340",
+      "bootstrap_method_names_sha256": "f04ebdb5c702315fd06f41b5990325af3284012af782c3e46223ab53cd360994",
+      "annual_lock_sha256": "9f9bd5c7cebd1765dcc131ba9b571b7e7ca18fe295e3df4055824b96ae5d22aa",
+      "development_scores_sha256": "3f7d8aef250a44623763c15c4d53975d0c180904a031236558ec9f4fa7415a17"
+    },
+    "2025": {
+      "model_sha256": "9910d1c7438a3ca7ac42643aedbb1f3ce396a0094a2085aae55ba9a024cbaee6",
+      "bootstrap_choices_sha256": "4dfb84e16d2a6f796f6ad3d374c5e1c606593ee59c5def8b850ab2a6af5603dc",
+      "bootstrap_method_names_sha256": "3840de435c31e2cbdcb43ce1c1c320bad22556e918c018ca9fe452d412d9e242",
+      "annual_lock_sha256": "3b2c838f964d854db643d2fd7685e8b235e777195adf615e69acace8b4397477",
+      "development_scores_sha256": "cecc954275fd988b24b2961a36800c29891a344b4bdcff3b0fae9acb259413ce"
+    }
+  },
+  "development_companies_distinct": 45,
+  "development_company_years": 81,
+  "all_years_locked_before_outer_scoring": true
+}

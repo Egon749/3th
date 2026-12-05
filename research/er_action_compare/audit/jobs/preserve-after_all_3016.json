@@ -1,0 +1,10 @@
+{
+  "stage": "preserve-after",
+  "year": "all",
+  "job_id": "3016",
+  "start_utc": "2026-12-05T06:50:17.807450+00:00",
+  "end_utc": "2026-12-05T06:50:27.009622+00:00",
+  "seconds": 9.202180147985928,
+  "exit_code": 0,
+  "status": "passed"
+}

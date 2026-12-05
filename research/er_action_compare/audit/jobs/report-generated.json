@@ -1,0 +1,10 @@
+{
+  "stage": "report-generated",
+  "year": "all",
+  "job_id": "local-report-generated",
+  "start_utc": "2026-12-05T07:27:22.639572+00:00",
+  "end_utc": "2026-12-05T07:27:23.133562+00:00",
+  "seconds": 0.4939972029533237,
+  "exit_code": 0,
+  "status": "passed"
+}

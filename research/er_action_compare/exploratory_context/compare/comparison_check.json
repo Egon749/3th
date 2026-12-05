@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "experiment_id": "E06",
+  "selection_lock_sha256": "ec58b032196eb3a4bb7d0043811490298c4c63e530a90ce250d3e8bc0e143087",
+  "main_model_lock_sha256": "d1bd947f973f0b8fcd3ef41b0210616eeab241563a0575c155abfc774d9dc5b1",
+  "protocol_sha256": "65b45902152595c3f216d4dd9b5acd16cb2c9f50b13da65451fcf12607a89dc4",
+  "main_comparison_sha256": "16a143b199f361c97d37247a2f87a73e7f2f005fa5e1d5609f02997f157dc2c3",
+  "bridge_protocol_sha256": "b371300a5ceaa7d2b7cd110c672dc2f6019071969d4262d53c90ac63b0896a24",
+  "bridge_registration_sha256": "82b89fddfb15824c07d6f76abb65d26e9b3ba34a7565457d5a6da7ef4b10d3d3",
+  "post_main_outcome_inspired": true,
+  "retrospective": true,
+  "no_outer_selection": true,
+  "matched_fixed_routes_grid_rows_and_scored_windows": true,
+  "matched_controls_prediction_bitwise": [
+    "B_Base",
+    "B_Global_h025",
+    "C_Count_h025"
+  ],
+  "protected_D_prediction_bitwise": true,
+  "company_equal_after_week_mean": true,
+  "evaluation_weeks": 8812,
+  "bootstrap_reps": 1000,
+  "bootstrap_seed": 202612051,
+  "fixed_bootstrap": "paired company resampling after matching weekly outer rows",
+  "reselection_bootstrap": "within E06 and the bridge, with locked gate reselection and fixed B/T, forests and panels",
+  "discrimination": "company mean routed gate vs paired observed IBS gain of the same fixed global action; descriptive Spearman",
+  "maturity": [
+    {
+      "year": 2023,
+      "months": 0,
+      "companies": 36,
+      "weeks": 2861
+    },
+    {
+      "year": 2023,
+      "months": 6,
+      "companies": 36,
+      "weeks": 2772
+    },
+    {
+      "year": 2023,
+      "months": 12,
+      "companies": 36,
+      "weeks": 2630
+    },
+    {
+      "year": 2023,
+      "months": 18,
+      "companies": 36,
+      "weeks": 2462
+    },
+    {
+      "year": 2023,
+      "months": 24,
+      "companies": 36,
+      "weeks": 2167
+    },
+    {
+      "year": 2024,
+      "months": 0,
+      "companies": 45,
+      "weeks": 2541
+    },
+    {
+      "year": 2024,
+      "months": 6,
+      "companies": 45,
+      "weeks": 2389
+    },
+    {
+      "year": 2024,
+      "months": 12,
+      "companies": 45,
+      "weeks": 2171
+    },
+    {
+      "year": 2024,
+      "months": 18,
+      "companies": 45,
+      "weeks": 1850
+    },
+    {
+      "year": 2024,
+      "months": 24,
+      "companies": 45,
+      "weeks": 1081
+    },
+    {
+      "year": 2025,
+      "months": 0,
+      "companies": 53,
+      "weeks": 3410
+    },
+    {
+      "year": 2025,
+      "months": 6,
+      "companies": 53,
+      "weeks": 2807
+    },
+    {
+      "year": 2025,
+      "months": 12,
+      "companies": 53,
+      "weeks": 1627
+    },
+    {
+      "year": 2025,
+      "months": 18,
+      "companies": 52,
+      "weeks": 201
+    }
+  ]
+}

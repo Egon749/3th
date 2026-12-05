@@ -1,0 +1,10 @@
+{
+  "stage": "complete-zip-reproduction",
+  "year": "all",
+  "job_id": "3027",
+  "start_utc": "2026-12-05T07:09:18+00:00",
+  "end_utc": "2026-12-05T07:25:34+00:00",
+  "seconds": 976,
+  "exit_code": 0,
+  "status": "passed"
+}

@@ -1,0 +1,29 @@
+JobId=3027 JobName=action_zip_reproduction
+   UserId=lemon(1000) GroupId=lemon(1000) MCS_label=N/A
+   Priority=1 Nice=0 Account=(null) QOS=(null)
+   JobState=COMPLETED Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:16:16 TimeLimit=04:00:00 TimeMin=N/A
+   SubmitTime=2026-12-05T07:09:18 EligibleTime=2026-12-05T07:09:18
+   AccrueTime=2026-12-05T07:09:18
+   StartTime=2026-12-05T07:09:18 EndTime=2026-12-05T07:25:34 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-05T07:09:18 Scheduler=Main
+   Partition=compute AllocNode:Sid=192.168.5.3:2271164
+   ReqNodeList=lemon ExcNodeList=(null)
+   NodeList=lemon
+   BatchHost=lemon
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=2 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=2,mem=8G,node=1,billing=2
+   AllocTRES=cpu=2,mem=8G,node=1,billing=2
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=2 MinMemoryNode=8G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/reproduce_zip.slurm
+   SubmitLine=sbatch --parsable -J action_zip_reproduction -o /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run/logs/reproduction_%j.log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/reproduce_zip.slurm
+   WorkDir=/home/lemon
+   StdErr=
+   StdIn=/dev/null
+   StdOut=/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run/logs/reproduction_3027.log
+   TresPerTask=cpu=2
+

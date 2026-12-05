@@ -1,0 +1,13 @@
+year,direction,h,unit,support,state,observations,distinct_companies,mean_main,mean_bridge,mean_context,mean_normalized_q,mean_bridge_minus_main,mean_curvature_component,mean_context_minus_bridge,mean_background_component,mean_context_minus_main,context_vs_bridge_opposite_nonzero_sign,bridge_vs_main_opposite_nonzero_sign,background_negative,background_positive,background_zero
+2024,linear,0.25,company_leaf,all_scorable,S,2289,51.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,2289
+2024,linear,0.25,company_leaf,all_scorable,D,2289,51.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,2289
+2024,linear,0.25,company_leaf,all_scorable,R,2289,51.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,2289
+2024,linear,0.25,company_leaf,all_scorable,joint,2289,51.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,2289
+2024,linear,0.25,company_leaf,action_supported,S,0,0.0,,,,,,,,,,0,0,0,0,0
+2024,linear,0.25,company_leaf,action_supported,D,0,0.0,,,,,,,,,,0,0,0,0,0
+2024,linear,0.25,company_leaf,action_supported,R,0,0.0,,,,,,,,,,0,0,0,0,0
+2024,linear,0.25,company_leaf,action_supported,joint,0,0.0,,,,,,,,,,0,0,0,0,0
+2024,linear,0.25,leaf_panel,action_supported,S,0,,,,,,,,,,,0,0,0,0,0
+2024,linear,0.25,leaf_panel,action_supported,D,0,,,,,,,,,,,0,0,0,0,0
+2024,linear,0.25,leaf_panel,action_supported,R,0,,,,,,,,,,,0,0,0,0,0
+2024,linear,0.25,leaf_panel,action_supported,joint,0,,,,,,,,,,,0,0,0,0,0

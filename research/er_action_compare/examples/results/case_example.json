@@ -1,0 +1,285 @@
+{
+  "example": "Example_01",
+  "source": "conditional training-side recent company OOB",
+  "parameter_status": "registered canonical comparison",
+  "step_h": 0.25,
+  "parameters": {
+    "c": 5,
+    "temp": 1,
+    "deadzone": 0.5,
+    "disagreement_penalty": 1,
+    "disabled": false,
+    "id": "canonical"
+  },
+  "direction": "linear",
+  "opposing_panel_means": true,
+  "panels": [
+    {
+      "panel": "Panel_1",
+      "n_action": 3,
+      "baseline_loss_mean": {
+        "S": 0.17339228774474577,
+        "D": 0.18897989232925702,
+        "R": 0.2898797658997139,
+        "joint": 0.6522519459737168
+      },
+      "actual_U_h_loss_mean": {
+        "S": 0.16824836480870972,
+        "D": 0.18897989232925702,
+        "R": 0.28580731482849653,
+        "joint": 0.6430355719664633
+      },
+      "gain_mean": {
+        "S": 0.005143922936036074,
+        "D": 0.0,
+        "R": 0.004072451071217456,
+        "joint": 0.009216374007253529
+      },
+      "gain_std_ddof1": {
+        "S": 0.00013013304783114236,
+        "D": 0.0,
+        "R": 0.011056581545740704,
+        "joint": 0.010975529177687116
+      },
+      "standard_error": 0.006336724725236249,
+      "signed_commitment": 0.28646787411110214,
+      "beta": {
+        "Keep": 0.0,
+        "Update": 0.28646787411110214,
+        "Theta": 0.7135321258888978
+      },
+      "r": 0.375,
+      "eta": 0.4444444444444444,
+      "phi": 0.5555555555555556,
+      "extended_mass": {
+        "Keep": 0.0,
+        "Update": 0.12731905516048983,
+        "Theta": 0.31712538928395456,
+        "Phi": 0.5555555555555556
+      }
+    },
+    {
+      "panel": "Panel_2",
+      "n_action": 4,
+      "baseline_loss_mean": {
+        "S": 0.11531483735941234,
+        "D": 0.21221338111968296,
+        "R": 0.05439387593553484,
+        "joint": 0.3819220944146302
+      },
+      "actual_U_h_loss_mean": {
+        "S": 0.11395091632171842,
+        "D": 0.21221338111968296,
+        "R": 0.05822632127536313,
+        "joint": 0.3843906187167645
+      },
+      "gain_mean": {
+        "S": 0.0013639210376939213,
+        "D": 0.0,
+        "R": -0.003832445339828278,
+        "joint": -0.0024685243021343663
+      },
+      "gain_std_ddof1": {
+        "S": 0.00263717998635395,
+        "D": 0.0,
+        "R": 0.005048539958536065,
+        "joint": 0.0028396424249486937
+      },
+      "standard_error": 0.0014198212124743469,
+      "signed_commitment": -0.11222284983609107,
+      "beta": {
+        "Keep": 0.11222284983609107,
+        "Update": 0.0,
+        "Theta": 0.8877771501639089
+      },
+      "r": 0.4444444444444444,
+      "eta": 0.47368421052631576,
+      "phi": 0.5263157894736842,
+      "extended_mass": {
+        "Keep": 0.053158192027622085,
+        "Update": 0.0,
+        "Theta": 0.42052601849869364,
+        "Phi": 0.5263157894736842
+      }
+    }
+  ],
+  "operators": {
+    "panel_disagreement": 0.011684898309387895,
+    "pairwise_intersections": [
+      {
+        "left": "Keep",
+        "right": "Keep",
+        "intersection": "Keep",
+        "product": 0.0
+      },
+      {
+        "left": "Keep",
+        "right": "Update",
+        "intersection": "Empty",
+        "product": 0.0
+      },
+      {
+        "left": "Keep",
+        "right": "Theta",
+        "intersection": "Keep",
+        "product": 0.0
+      },
+      {
+        "left": "Keep",
+        "right": "Phi",
+        "intersection": "Keep",
+        "product": 0.0
+      },
+      {
+        "left": "Update",
+        "right": "Keep",
+        "intersection": "Empty",
+        "product": 0.006768050782996727
+      },
+      {
+        "left": "Update",
+        "right": "Update",
+        "intersection": "Update",
+        "product": 0.0
+      },
+      {
+        "left": "Update",
+        "right": "Theta",
+        "intersection": "Update",
+        "product": 0.05354097534565634
+      },
+      {
+        "left": "Update",
+        "right": "Phi",
+        "intersection": "Update",
+        "product": 0.06701002903183675
+      },
+      {
+        "left": "Theta",
+        "right": "Keep",
+        "intersection": "Keep",
+        "product": 0.016857812340390865
+      },
+      {
+        "left": "Theta",
+        "right": "Update",
+        "intersection": "Update",
+        "product": 0.0
+      },
+      {
+        "left": "Theta",
+        "right": "Theta",
+        "intersection": "Theta",
+        "product": 0.1333594773204297
+      },
+      {
+        "left": "Theta",
+        "right": "Phi",
+        "intersection": "Theta",
+        "product": 0.16690809962313397
+      },
+      {
+        "left": "Phi",
+        "right": "Keep",
+        "intersection": "Keep",
+        "product": 0.029532328904234493
+      },
+      {
+        "left": "Phi",
+        "right": "Update",
+        "intersection": "Update",
+        "product": 0.0
+      },
+      {
+        "left": "Phi",
+        "right": "Theta",
+        "intersection": "Theta",
+        "product": 0.2336255658326076
+      },
+      {
+        "left": "Phi",
+        "right": "Phi",
+        "intersection": "Phi",
+        "product": 0.29239766081871343
+      }
+    ],
+    "conjunction_raw": {
+      "Keep": 0.04639014124462536,
+      "Update": 0.1205510043774931,
+      "Theta": 0.5338931427761713,
+      "Phi": 0.29239766081871343,
+      "Empty": 0.006768050782996727
+    },
+    "raw_conflict": 0.006768050782996727,
+    "conditional_conflict": 0.03214824121923446,
+    "removed_phi_mass": 0.29239766081871343,
+    "normalizer_Z": 0.7008342883982899,
+    "normalized_ER_mass": {
+      "Keep": 0.06619273915756453,
+      "Update": 0.17201071119537314,
+      "Theta": 0.7617965496470621
+    },
+    "normalized_strict_mass": {
+      "Keep": 0.05843007884027882,
+      "Update": 0.13731517932598283,
+      "Theta": 0.8042547418337384
+    },
+    "r_star": 0.6527777777777778,
+    "ER_gate": 0.11228476980809084,
+    "strict_gate": 0.08963629761557215,
+    "ER_effective_step": 0.02807119245202271,
+    "strict_effective_step": 0.022409074403893038,
+    "independent_operator_max_error": 1.1102230246251565e-16
+  },
+  "probability_checks": {
+    "B": {
+      "min_probability": 0.0,
+      "max_probability": 1.0,
+      "max_abs_sum_minus_one": 2.220446049250313e-16,
+      "min_D_or_R_increment": 0.0,
+      "max_S_increment": -0.0011733815616468135,
+      "max_D_plus_R": 0.9587368845836359,
+      "D_matches_B_exactly": true
+    },
+    "T": {
+      "min_probability": 0.0,
+      "max_probability": 1.0,
+      "max_abs_sum_minus_one": 1.1102230246251565e-16,
+      "min_D_or_R_increment": 0.0,
+      "max_S_increment": -0.0006179387656916058,
+      "max_D_plus_R": 1.0,
+      "D_matches_B_exactly": true
+    },
+    "U_h": {
+      "min_probability": 0.0,
+      "max_probability": 1.0,
+      "max_abs_sum_minus_one": 2.220446049250313e-16,
+      "min_D_or_R_increment": 0.0,
+      "max_S_increment": -0.0010345208626580116,
+      "max_D_plus_R": 0.969052663437727,
+      "D_matches_B_exactly": true
+    },
+    "Canonical_ER": {
+      "min_probability": 0.0,
+      "max_probability": 1.0,
+      "max_abs_sum_minus_one": 2.220446049250313e-16,
+      "min_D_or_R_increment": 0.0,
+      "max_S_increment": -0.0011577896200254609,
+      "max_D_plus_R": 0.9598951894376588,
+      "D_matches_B_exactly": true
+    },
+    "Canonical_Strict": {
+      "min_probability": 0.0,
+      "max_probability": 1.0,
+      "max_abs_sum_minus_one": 2.220446049250313e-16,
+      "min_D_or_R_increment": 0.0,
+      "max_S_increment": -0.001160934602705145,
+      "max_D_plus_R": 0.9596615528071377,
+      "D_matches_B_exactly": true
+    }
+  },
+  "probability_tolerance": 1e-12,
+  "max_absolute_B_to_T_direction": 0.09968312218065328,
+  "archived_score_reconciliation_max_error": 3.3306690738754696e-16,
+  "frozen_cache_inputs_unchanged": true
+}

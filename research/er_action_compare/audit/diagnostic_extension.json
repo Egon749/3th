@@ -1,0 +1,14 @@
+{
+  "recorded_at_utc": "2026-12-05T06:47:58.003901+00:00",
+  "purpose": "Additional descriptive rule-state diagnostics and public-only figures; no model/evidence/selection changes",
+  "files": [
+    {
+      "path": "rule_states.py",
+      "sha256": "3bfebaaf272fa870a5e053c1594ea841f3ac21ae5282124d469e6c4d586a61e2"
+    },
+    {
+      "path": "make_figures.py",
+      "sha256": "2a69104d55bd4d63efcdaa1ac8c83eaaadbde5b6d542799407ef7ec48a95696f"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/repo/research/er_action/driver.py", line 78, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/repo/research/er_action/driver.py", line 64, in main
+    evaluate_year(a.v1_root,a.curve_run,a.protected_run,a.run/f'cache/year_{a.year}',a.run/f'year_{a.year}',a.year)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/repo/research/er_action/evaluate.py", line 679, in evaluate_year
+    result = _evaluate(
+        v1_root, curve_run, protected_run, cache_dir, out, stage, year, lock, lock_digest
+    )
+  File "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/repo/research/er_action/evaluate.py", line 426, in _evaluate
+    _require(
+    ~~~~~~~~^
+        np.array_equal(archived["row_ids"], row_ids)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        and np.array_equal(archived["routes"], route),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "The recomputed outer routes differ from an archived routing matrix.",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/repo/research/er_action/evaluate.py", line 42, in _require
+    raise ValueError(message)
+ValueError: The recomputed outer routes differ from an archived routing matrix.

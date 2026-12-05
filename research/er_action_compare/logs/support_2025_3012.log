@@ -1,0 +1,1 @@
+SUPPORT DIAGNOSTICS PASSED 2025 {'base_scores': 0.0, 'fixed_global': 8.951173136040325e-16, 'matched_global': 6.414140052424244e-16, 'direct_local': 6.279698983036042e-16, 'forest_score': 1.046905617752003e-15, 'symmetric_square': 6.938893903907228e-18, 'local_additivity': 5.551115123125783e-17}

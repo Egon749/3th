@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "archive": "fdrsf_action_evidence_er_v1_20261205_public.zip",
+  "archive_sha256": "9124f38e43f54ee65c52d55befb503e26909a3075644dfaa6773d2ece9fe84da",
+  "archive_bytes": 3084447,
+  "manifest_sha256": "4c6aaa26eba92f96ef06628a998a26bd2936ea052ab9e27f652d96b23e27fb7a",
+  "archive_members": 398,
+  "member_hashes_verified": true,
+  "selection_lock_sha256": "d1bd947f973f0b8fcd3ef41b0210616eeab241563a0575c155abfc774d9dc5b1",
+  "retained_failed_job_receipts": [
+    "cache_2023_2991.json",
+    "cache_2024_2992.json",
+    "cache_2025_2993.json",
+    "evaluate_2023_3002.json",
+    "evaluate_2024_3003.json",
+    "evaluate_2025_3004.json",
+    "verify_reproduction_original.json"
+  ],
+  "retained_traceback_logs": [
+    "research/er_action_compare/logs/cache_2023_2991.log",
+    "research/er_action_compare/logs/cache_2024_2992.log",
+    "research/er_action_compare/logs/cache_2025_2993.log",
+    "research/er_action_compare/logs/evaluate_2023_3002.log",
+    "research/er_action_compare/logs/evaluate_2024_3003.log",
+    "research/er_action_compare/logs/evaluate_2025_3004.log",
+    "research/er_action_compare/logs/verify_reproduction_original.log"
+  ],
+  "source_checks": {
+    "development_sources": 7,
+    "evaluation_sources": 20,
+    "recorded_evaluation_revisions": 2,
+    "diagnostic_extensions": 2,
+    "E06": {
+      "cache_sources": 68,
+      "development_sources": 74,
+      "selection_lock_sha256": "ec58b032196eb3a4bb7d0043811490298c4c63e530a90ce250d3e8bc0e143087"
+    }
+  }
+}

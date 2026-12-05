@@ -1,0 +1,8 @@
+# Verified in the existing Lemon protected-run venv with CPython 3.13.13.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+pyarrow==25.0.1
+matplotlib==3.11.2
+cvxpy==1.6.7
+clarabel==0.11.1

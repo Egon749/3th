@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "reviewed_at_utc": "2026-12-05T07:27:23.419408+00:00",
+  "review_only": true,
+  "model_or_selection_changes": false,
+  "generated_report_sha256": "b826f5ecefb839ab42841b2d4e7e5601d657dbd58950582478279784795cf72f",
+  "reviewed_report_sha256": "79106947e293110b48b76fcabd6bee7d7479769afc128db12a956b0f4da00c7e",
+  "scores_sha256": "6f13edf9e103d44a2d7d3395e221e28681c5134b4aa0f6b8dbd6bda5461a380c",
+  "script_sha256": "9fe4132ca09061404295ca855bc3a597b3665a165e69b592f339b60f6d226d52",
+  "replacements": {
+    "所有方法保持 Pooled 的退市叶曲线，使用同一合法恢复目标和原 96 棵树等权平均。": "本轮各对照组保持 Pooled 的退市叶曲线，组内共用合法恢复目标和原 96 棵树等权平均；Recent 支线和旧历史参照另列方向。",
+    "零可用面板或不可观察动作精确回到 B。": "证据门控遇到零可用面板或不可观察动作时精确回到 B；固定全局更新对照不依赖证据激活。",
+    "跨年合计 45 家独立公司、81 个公司年度。": "跨年合计 45 家不同公司、81 个公司年度。",
+    "45 家开发公司的信息量和当前 CV 不稳定性": "45 家不同开发公司的信息量和当前 CV 不稳定性"
+  },
+  "scope": "Terminology review, existing endpoint mean table, uncertainty limits and ledger index only."
+}

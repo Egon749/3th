@@ -1,0 +1,85 @@
+Log /tmp/fd-rsf-action-initialize.dSkZVPCM.log
+PRESERVE before 6006
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_cache_2023.log
+CACHE_COMPLETE 2023
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_cache_2024.log
+CACHE_COMPLETE 2024
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_cache_2025.log
+CACHE_COMPLETE 2025
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_development_source_freeze.log
+Frozen source files 94
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_develop_2023.log
+DEVELOP_COMPLETE 2023: 2313 candidates, 1755 scored predictions, 20 bootstrap-only models
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_develop_2024.log
+DEVELOP_COMPLETE 2024: 2313 candidates, 330 scored predictions, 0 bootstrap-only models
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_develop_2025.log
+DEVELOP_COMPLETE 2025: 2313 candidates, 1766 scored predictions, 74 bootstrap-only models
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_lock.log
+SELECTION_LOCKED 2023, 2024, 2025
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_evaluate_2023.log
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_evaluate_2024.log
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_evaluate_2025.log
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_support_2023.log
+SUPPORT DIAGNOSTICS PASSED 2023 {'base_scores': 0.0, 'fixed_global': 1.2585418818211735e-15, 'matched_global': 8.604228440844963e-16, 'direct_local': 9.853229343548264e-16, 'forest_score': 1.3406701963869505e-15, 'symmetric_square': 3.144186300207963e-18, 'local_additivity': 4.85722573273506e-17}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_rule-states_2023.log
+RULE STATES PASSED 2023 28 methods
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_support_2024.log
+SUPPORT DIAGNOSTICS PASSED 2024 {'base_scores': 0.0, 'fixed_global': 0.0, 'matched_global': 0.0, 'direct_local': 0.0, 'forest_score': 0.0, 'symmetric_square': 0.0, 'local_additivity': 0.0}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_rule-states_2024.log
+RULE STATES PASSED 2024 28 methods
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_support_2025.log
+SUPPORT DIAGNOSTICS PASSED 2025 {'base_scores': 0.0, 'fixed_global': 8.951173136040325e-16, 'matched_global': 6.414140052424244e-16, 'direct_local': 6.279698983036042e-16, 'forest_score': 1.046905617752003e-15, 'symmetric_square': 6.938893903907228e-18, 'local_additivity': 5.551115123125783e-17}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_rule-states_2025.log
+RULE STATES PASSED 2025 28 methods
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_case-example.log
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_compare.log
+COMPARE PASSED 2976 scores, 6432 fixed comparisons, 96 reselection rows
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_figures.log
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_development_analysis.log
+{"status": "passed", "stage": "postscore_descriptive", "rows": 800, "outputs": {"development_transfer_summary.csv": "9e6465e659480d32edb482491c1f5892abfc053c27b063bea62b7030bea9d33e", "development_notes_zh.md": "bdf3940858ac9d13fc68bde685fabc38b6c6c623a426513f98aa193036d0a192"}}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_support_analysis.log
+SUPPORT_ANALYSIS_COMPLETE /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/analysis
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_preserve-after.log
+PRESERVE after 6006
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_context_reproduction.log
+Log /tmp/fd-rsf-e06-initialize.eUlYM7Zx.log
+E06_SOURCE_FREEZE cache_source_freeze.json 68 files
+E06_INITIALIZED 7a6c6e3a3636b0aa473e73a8f08099dacb8079c242697996fb8f1dd797c1ade2
+{"stage": "initialize", "year": "all", "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:17:08.518370+00:00", "end_utc": "2026-12-05T07:17:08.559579+00:00", "seconds": 0.04120931006036699, "exit_code": 0, "status": "passed"}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context/logs/local_cache_2023.log
+CONTEXT_CACHE_COMPLETE 2023: 7194 company-leaf rows
+{"stage": "cache", "year": 2023, "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:17:08.594830+00:00", "end_utc": "2026-12-05T07:17:15.539361+00:00", "seconds": 6.94453275098931, "exit_code": 0, "status": "passed"}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context/logs/local_cache_2024.log
+CONTEXT_CACHE_COMPLETE 2024: 4578 company-leaf rows
+{"stage": "cache", "year": 2024, "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:17:15.574480+00:00", "end_utc": "2026-12-05T07:17:22.306976+00:00", "seconds": 6.7324979699915275, "exit_code": 0, "status": "passed"}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context/logs/local_cache_2025.log
+CONTEXT_CACHE_COMPLETE 2025: 5340 company-leaf rows
+{"stage": "cache", "year": 2025, "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:17:22.341730+00:00", "end_utc": "2026-12-05T07:17:29.385511+00:00", "seconds": 7.043784469016828, "exit_code": 0, "status": "passed"}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context/logs/local_freeze-development.log
+E06_SOURCE_FREEZE development_source_freeze.json 74 files
+{"stage": "freeze-development", "year": "all", "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:17:29.420704+00:00", "end_utc": "2026-12-05T07:17:29.465094+00:00", "seconds": 0.044387023081071675, "exit_code": 0, "status": "passed"}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context/logs/local_develop_2023.log
+CONTEXT_DEVELOP_COMPLETE 2023: 656 grid candidates, 651 scored predictions, 43 bootstrap-only models
+{"stage": "develop", "year": 2023, "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:17:29.499485+00:00", "end_utc": "2026-12-05T07:17:34.304554+00:00", "seconds": 4.805072337039746, "exit_code": 0, "status": "passed"}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context/logs/local_develop_2024.log
+CONTEXT_DEVELOP_COMPLETE 2024: 656 grid candidates, 1 scored predictions, 0 bootstrap-only models
+{"stage": "develop", "year": 2024, "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:17:34.344311+00:00", "end_utc": "2026-12-05T07:17:36.389841+00:00", "seconds": 2.0455303610069677, "exit_code": 0, "status": "passed"}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context/logs/local_develop_2025.log
+CONTEXT_DEVELOP_COMPLETE 2025: 656 grid candidates, 651 scored predictions, 161 bootstrap-only models
+{"stage": "develop", "year": 2025, "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:17:36.424413+00:00", "end_utc": "2026-12-05T07:17:48.932737+00:00", "seconds": 12.508326721028425, "exit_code": 0, "status": "passed"}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context/logs/local_lock.log
+CONTEXT_SELECTION_LOCKED 2023, 2024, 2025
+{"stage": "lock", "year": "all", "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:17:48.967436+00:00", "end_utc": "2026-12-05T07:17:50.064560+00:00", "seconds": 1.0971267489949241, "exit_code": 0, "status": "passed"}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context/logs/local_evaluate_2023.log
+{"stage": "evaluate", "year": 2023, "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:17:50.099187+00:00", "end_utc": "2026-12-05T07:20:01.823305+00:00", "seconds": 131.72412205999717, "exit_code": 0, "status": "passed"}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context/logs/local_evaluate_2024.log
+{"stage": "evaluate", "year": 2024, "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:20:01.859521+00:00", "end_utc": "2026-12-05T07:20:36.303250+00:00", "seconds": 34.443730411003344, "exit_code": 0, "status": "passed"}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context/logs/local_evaluate_2025.log
+{"stage": "evaluate", "year": 2025, "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:20:36.338794+00:00", "end_utc": "2026-12-05T07:25:19.976623+00:00", "seconds": 283.6378318199422, "exit_code": 0, "status": "passed"}
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context/logs/local_compare.log
+E06 COMPARE PASSED 2208 scores, 4224 fixed pairs, 384 reselection rows
+{"stage": "compare", "year": "all", "job_id": "3027", "slurm_restart_count": "0", "start_utc": "2026-12-05T07:25:20.011415+00:00", "end_utc": "2026-12-05T07:25:33.432470+00:00", "seconds": 13.421054490027018, "exit_code": 0, "status": "passed"}
+E06 reproduction complete at /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/exploratory_context
+Log /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/logs/local_report.log
+/home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction/execution_report_zh.md
+Reproduction complete at /home/lemon/LLMworkspace/fdrsf_action_evidence_er_v1_20261205/run_reproduction

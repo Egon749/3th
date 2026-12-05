@@ -1,0 +1,155 @@
+{
+  "status": "passed",
+  "selection_lock_sha256": "d1bd947f973f0b8fcd3ef41b0210616eeab241563a0575c155abfc774d9dc5b1",
+  "all_year_evaluations_passed": true,
+  "evaluation_weeks": 8812,
+  "rows_company_observations_and_horizons_matched": true,
+  "delisting_predictions_bitwise_identical": true,
+  "company_equal_after_week_mean": true,
+  "months_zero_means_complete_observable_curve": true,
+  "unsupported_windows_left_unfilled": true,
+  "bootstrap_reps": 1000,
+  "bootstrap_seed": 202612051,
+  "fixed_model_bootstrap": "paired equal-size company resampling with replacement within each scope and window",
+  "selection_bootstrap": "one Poisson(1) weight per company and replicate across development and evaluation years",
+  "selection_bootstrap_development_weights_reproduced_exactly": true,
+  "selection_bootstrap_point_estimate": "original locked E_Strong minus D_Strong",
+  "selection_bootstrap_interval": "gate selection conditional on the original forests, B/T and evidence panels",
+  "retrospective": true,
+  "no_multiple_comparison_adjustment": true,
+  "development_cv_summary_provided": true,
+  "reported_methods": [
+    "B_Base",
+    "B_Global_h025",
+    "C_Count_h025",
+    "D_Pooled",
+    "D_Strict",
+    "E_ER",
+    "E_Cautious",
+    "D_Strong",
+    "E_Strong",
+    "Strict_at_E",
+    "ER_at_Strict",
+    "Strict_at_EStrong",
+    "Canonical_ER",
+    "Canonical_Strict",
+    "OldObj_DStrong",
+    "OldObj_EStrong",
+    "Canonical_Old_ER",
+    "Canonical_Old_Strict",
+    "Step_DStrong",
+    "Step_EStrong",
+    "Binary_DStrong",
+    "Binary_EStrong",
+    "Recent_D_Strong",
+    "Recent_E_Strong",
+    "Recent_Global_h025",
+    "Recent_Count_h025",
+    "Recent_Canonical_ER",
+    "Recent_Canonical_Strict",
+    "F_HistoricalER",
+    "F_HistoricalLinear",
+    "Pooled_reference"
+  ],
+  "development_lineage": {
+    "companies_by_year": {
+      "2023": 28,
+      "2024": 29,
+      "2025": 24
+    },
+    "company_years": 81,
+    "distinct_companies": 45
+  },
+  "bootstrap_only_method_counts": {
+    "2023": 20,
+    "2024": 0,
+    "2025": 74
+  },
+  "comparisons": 67,
+  "maturity": [
+    {
+      "year": 2023,
+      "months": 0,
+      "companies": 36,
+      "weeks": 2861
+    },
+    {
+      "year": 2023,
+      "months": 6,
+      "companies": 36,
+      "weeks": 2772
+    },
+    {
+      "year": 2023,
+      "months": 12,
+      "companies": 36,
+      "weeks": 2630
+    },
+    {
+      "year": 2023,
+      "months": 18,
+      "companies": 36,
+      "weeks": 2462
+    },
+    {
+      "year": 2023,
+      "months": 24,
+      "companies": 36,
+      "weeks": 2167
+    },
+    {
+      "year": 2024,
+      "months": 0,
+      "companies": 45,
+      "weeks": 2541
+    },
+    {
+      "year": 2024,
+      "months": 6,
+      "companies": 45,
+      "weeks": 2389
+    },
+    {
+      "year": 2024,
+      "months": 12,
+      "companies": 45,
+      "weeks": 2171
+    },
+    {
+      "year": 2024,
+      "months": 18,
+      "companies": 45,
+      "weeks": 1850
+    },
+    {
+      "year": 2024,
+      "months": 24,
+      "companies": 45,
+      "weeks": 1081
+    },
+    {
+      "year": 2025,
+      "months": 0,
+      "companies": 53,
+      "weeks": 3410
+    },
+    {
+      "year": 2025,
+      "months": 6,
+      "companies": 53,
+      "weeks": 2807
+    },
+    {
+      "year": 2025,
+      "months": 12,
+      "companies": 53,
+      "weeks": 1627
+    },
+    {
+      "year": 2025,
+      "months": 18,
+      "companies": 52,
+      "weeks": 201
+    }
+  ]
+}
