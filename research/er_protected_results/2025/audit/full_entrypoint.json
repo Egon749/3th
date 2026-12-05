@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "year": 2025,
+  "seconds": 19.506492853164673,
+  "forests_trained": 0,
+  "frozen_forests_loaded": 18,
+  "primary_D_exact": true,
+  "max_evidence_reconstruction_error": 0.0,
+  "max_q2_error": 2.4424906541753444e-15
+}

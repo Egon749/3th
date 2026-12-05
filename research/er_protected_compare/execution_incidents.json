@@ -1,0 +1,57 @@
+{
+  "record_source": "Slurm logs and captured execution-tool stderr; initialization entries are summaries, not raw-log reconstructions",
+  "incidents": [
+    {
+      "stage": "initial_real_run",
+      "job_id": 2983,
+      "error": "AssertionError: QCQP solver failed: Positive directional derivative for linesearch",
+      "action": "Retained attempt1, no acceptance, redesigned numerical solution of same convex problem"
+    },
+    {
+      "stage": "dependency_install",
+      "error": "Lemon Network is unreachable; pip terminated",
+      "action": "Downloaded binary wheels through Oliver, installed offline in project-specific venv"
+    },
+    {
+      "stage": "run_retry1_initialize_selftest",
+      "error": "TypeError: only 0-dimensional arrays can be converted to Python scalars",
+      "action": "Explicit scalar extraction in solver diagnostics; no real-data computation in this attempt"
+    },
+    {
+      "stage": "run_retry2_initialize_selftest",
+      "error": "AssertionError: Conic solver failed: optimal_inaccurate",
+      "action": "Conic output treated only as initializer; added strict SLSQP refinement and independent KKT checks"
+    },
+    {
+      "stage": "synthetic_numerical_diagnostics",
+      "error": "Attempt to modify immutable setting equilibrate_enable",
+      "action": "Fresh isolated optimization problem for each diagnostic configuration; no research parameter change"
+    },
+    {
+      "stage": "standalone_refinement_selftest",
+      "error": "AssertionError: QCQP refinement failed: Positive directional derivative for linesearch",
+      "action": "Initialize at half the segment to Pooled to avoid microscopically infeasible boundary; original solver ftol and scientific assertions retained"
+    },
+    {
+      "stage": "final_run",
+      "jobs": [
+        2985,
+        2986,
+        2987,
+        2989
+      ],
+      "status": "passed",
+      "action": "All years recomputed into new empty run_final; approximate conic initializers never accepted without refinement and KKT"
+    },
+    {
+      "stage": "scheduler_history",
+      "error": "Slurm accounting storage is disabled; original jobs already purged from controller",
+      "action": "Final jobs captured with scontrol; first-run application receipts and raw logs retained; missing accounting not fabricated"
+    },
+    {
+      "stage": "public_delivery_copy",
+      "error": "rsync destination parent directory missing for two log subdirectories",
+      "action": "Created destination directories and copied all original logs before publication; numerical outputs unaffected"
+    }
+  ]
+}

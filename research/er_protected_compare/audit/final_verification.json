@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "forests_trained": 0,
+  "no_test_selection": true,
+  "all_analysis_retrospective": true,
+  "primary_D_bitwise_identity": true,
+  "OOF_quadratics_recomputed": true
+}

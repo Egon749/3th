@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "entrypoint": "research/er_protected_delivery/reproduce.sh",
+  "job_id": 2990,
+  "job_state": "COMPLETED",
+  "exit_code": "0:0",
+  "runtime": "00:01:26",
+  "tested_zip_sha256": "c8fb9e026eafa6a188b213d249b7f525e2207c303a2b558f178a82795879d8e6",
+  "real_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "full_replay": true,
+  "compared_private_artifacts": 45,
+  "all_model_and_prediction_arrays_bitwise_equal": true,
+  "weekly_scores_bitwise_equal": true,
+  "max_array_error": 0.0,
+  "aggregate_scores_and_bootstrap_tables_exactly_equal": true,
+  "company_artifacts_remain_on_Lemon": true
+}

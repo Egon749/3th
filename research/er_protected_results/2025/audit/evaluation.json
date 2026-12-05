@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "evaluation_started_after_fit_lock": true,
+  "retrospective": true,
+  "pooled_prediction_bitwise_regression": true,
+  "pooled_weekly_score_regression": true,
+  "protected_D_bitwise_identity": true,
+  "max_score_direct_integral_error": 6.661338147750939e-16,
+  "max_equal_tree_average_error": 4.440892098500626e-16,
+  "weeks": 3410,
+  "companies": 53
+}

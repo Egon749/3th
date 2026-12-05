@@ -1,0 +1,8 @@
+job_id,collected_at_utc,query_returncode,error,application_status,application_seconds,status_source,JobName,JobState,RunTime,StartTime,EndTime,ExitCode,Reason,NodeList,checked_at_utc
+2982,2026-12-05T05:49:03.202170+00:00,1,slurm_load_jobs error: Invalid job id specified,passed,17.74978280067444,application receipt; Slurm historical accounting unavailable,,,,,,,,,
+2983,2026-12-05T05:49:03.725641+00:00,1,slurm_load_jobs error: Invalid job id specified,failed_assertion,,retained Slurm stdout/stderr; historical accounting unavailable,,,,,,,,,
+2984,2026-12-05T05:49:04.250082+00:00,1,slurm_load_jobs error: Invalid job id specified,passed,19.080657243728638,application receipt; Slurm historical accounting unavailable,,,,,,,,,
+2985,2026-12-05T05:49:04.772382+00:00,0,,,,,protected_final_2023,COMPLETED,00:00:20,2026-12-05T05:48:26,2026-12-05T05:48:46,0:0,None,lemon,
+2986,2026-12-05T05:49:05.294496+00:00,0,,,,,protected_final_2024,COMPLETED,00:00:07,2026-12-05T05:48:29,2026-12-05T05:48:36,0:0,None,lemon,
+2987,2026-12-05T05:49:05.815534+00:00,0,,,,,protected_final_2025,COMPLETED,00:00:20,2026-12-05T05:48:29,2026-12-05T05:48:49,0:0,None,lemon,
+2989,2026-12-05T05:49:06.337159+00:00,0,,,,,protected_finish,COMPLETED,00:00:33,2026-12-05T05:48:49,2026-12-05T05:49:22,0:0,None,lemon,2026-12-05T05:50:04.292828+00:00

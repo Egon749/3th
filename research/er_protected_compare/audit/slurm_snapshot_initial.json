@@ -1,0 +1,72 @@
+[
+  {
+    "job_id": 2982,
+    "collected_at_utc": "2026-12-05T05:49:03.202170+00:00",
+    "query_returncode": 1,
+    "error": "slurm_load_jobs error: Invalid job id specified"
+  },
+  {
+    "job_id": 2983,
+    "collected_at_utc": "2026-12-05T05:49:03.725641+00:00",
+    "query_returncode": 1,
+    "error": "slurm_load_jobs error: Invalid job id specified"
+  },
+  {
+    "job_id": 2984,
+    "collected_at_utc": "2026-12-05T05:49:04.250082+00:00",
+    "query_returncode": 1,
+    "error": "slurm_load_jobs error: Invalid job id specified"
+  },
+  {
+    "job_id": 2985,
+    "collected_at_utc": "2026-12-05T05:49:04.772382+00:00",
+    "query_returncode": 0,
+    "JobName": "protected_final_2023",
+    "JobState": "COMPLETED",
+    "RunTime": "00:00:20",
+    "StartTime": "2026-12-05T05:48:26",
+    "EndTime": "2026-12-05T05:48:46",
+    "ExitCode": "0:0",
+    "Reason": "None",
+    "NodeList": "lemon"
+  },
+  {
+    "job_id": 2986,
+    "collected_at_utc": "2026-12-05T05:49:05.294496+00:00",
+    "query_returncode": 0,
+    "JobName": "protected_final_2024",
+    "JobState": "COMPLETED",
+    "RunTime": "00:00:07",
+    "StartTime": "2026-12-05T05:48:29",
+    "EndTime": "2026-12-05T05:48:36",
+    "ExitCode": "0:0",
+    "Reason": "None",
+    "NodeList": "lemon"
+  },
+  {
+    "job_id": 2987,
+    "collected_at_utc": "2026-12-05T05:49:05.815534+00:00",
+    "query_returncode": 0,
+    "JobName": "protected_final_2025",
+    "JobState": "COMPLETED",
+    "RunTime": "00:00:20",
+    "StartTime": "2026-12-05T05:48:29",
+    "EndTime": "2026-12-05T05:48:49",
+    "ExitCode": "0:0",
+    "Reason": "None",
+    "NodeList": "lemon"
+  },
+  {
+    "job_id": 2989,
+    "collected_at_utc": "2026-12-05T05:49:06.337159+00:00",
+    "query_returncode": 0,
+    "JobName": "protected_finish",
+    "JobState": "RUNNING",
+    "RunTime": "00:00:17",
+    "StartTime": "2026-12-05T05:48:49",
+    "EndTime": "2026-12-05T06:48:49",
+    "ExitCode": "0:0",
+    "Reason": "None",
+    "NodeList": "lemon"
+  }
+]

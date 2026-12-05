@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "rows_matched": true,
+  "company_equal_after_week_mean": true,
+  "all_weeks": 8812,
+  "months_zero_means_complete_observable_curve": true,
+  "bootstrap_reps": 1000,
+  "descriptive_fixed_model_intervals": true,
+  "no_multiple_comparison_adjustment": true
+}

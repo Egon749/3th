@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "checks": [
+    "endpoint_cap_and_delisting_identity",
+    "zero_support_no_update",
+    "external_shrinkage_not_normalized_away",
+    "scalar_component_constraint",
+    "convex_quadratic_and_double_gain",
+    "baseline_always_feasible"
+  ]
+}

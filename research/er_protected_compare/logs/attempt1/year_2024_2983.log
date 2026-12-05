@@ -1,0 +1,17 @@
+FROZEN_CONTEXT 2024 -1 support_reconstruction_error 0.0
+FROZEN_CONTEXT 2024 0 support_reconstruction_error 0.0
+FROZEN_CONTEXT 2024 1 support_reconstruction_error 0.0
+FROZEN_CONTEXT 2024 2 support_reconstruction_error 0.0
+FROZEN_CONTEXT 2024 3 support_reconstruction_error 0.0
+FROZEN_CONTEXT 2024 4 support_reconstruction_error 0.0
+Traceback (most recent call last):
+  File "/home/lemon/LLMworkspace/fdrsf_er_protected_increment_v1_20261205/repo/research/er_protected/pipeline.py", line 251, in <module>
+    elif a.command=='year':year(a.v1_root,a.previous,a.run,a.year)
+                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lemon/LLMworkspace/fdrsf_er_protected_increment_v1_20261205/repo/research/er_protected/pipeline.py", line 179, in year
+    wm,mm=simplex_fit(L0,b,G,maximin=True);js(out/'audit/constrained_fit.json',dict(status='passed',year=y,fit=qr,maximin=mm,OOF_companies=sum(nc),L0=L0.tolist(),b=b.tolist(),G=G.tolist(),empirical_not_independent_validation=True))
+          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lemon/LLMworkspace/fdrsf_er_protected_increment_v1_20261205/repo/research/er_protected/math_core.py", line 67, in simplex_fit
+    assert res.success, f'QCQP solver failed: {res.message}'
+           ^^^^^^^^^^^
+AssertionError: QCQP solver failed: Positive directional derivative for linesearch

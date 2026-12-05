@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "max_identity_error": 2.3418766925686896e-16,
+  "allocation": "inner product of each panel-count direction with total direction; cross-products split symmetrically",
+  "not_causal_attribution": true,
+  "unit_direction_not_used_for_test_selection": true
+}

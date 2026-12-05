@@ -1,0 +1,88 @@
+{
+  "frozen_at_utc": "2026-12-05T05:48:10.759318+00:00",
+  "base_commit": "89ad32ef50189f016fd35166391d7494fe5aad33",
+  "files": [
+    {
+      "path": "README_ZH.md",
+      "sha256": "b528878b58414dd01b09a6b08eeb71d40790403886c91f65637936c5896e0819"
+    },
+    {
+      "path": "finish.py",
+      "sha256": "417bfa1f406275d5d371ced0f619984a1a9c75d8bbe8a6a8ab56558693c87fe1"
+    },
+    {
+      "path": "math_core.py",
+      "sha256": "03b70b462398f4612991adfa104d04c433a7ed4764f7f902c4ba8f5793d0fe6e"
+    },
+    {
+      "path": "pipeline.py",
+      "sha256": "a886e5b15629f1259336a8a9b9cafcf98d64a18bc1fe9ec8d60b29ded304cd55"
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "cb43937e5b1e48b94290ec533291c176925a3a1f5fb240a4c8b4f8ee2daf0973"
+    },
+    {
+      "path": "reproduce.sh",
+      "sha256": "df16c46eb20593d9df61128203643fa01ae87eac4fb00a421b927e331e0533d6"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "c22525cb9576162c99ab034ba48962629e140cb9dd8cab165b6bde7add09613b"
+    },
+    {
+      "path": "revisions/attempt1_math_core.py",
+      "sha256": "0aee6480cce01b94e1befec81287e4111b8133df6236ef5bb7c89decee94a7ba"
+    },
+    {
+      "path": "run_year.slurm",
+      "sha256": "e553d24b00fc698d06a62b4222a00a926c52c97b20812f20cdef843bc9da7816"
+    },
+    {
+      "path": "selftest.py",
+      "sha256": "72c0c37ee6b335580b38a173b5cd886e1bd24cd4750a5eca0d1039b62a296250"
+    }
+  ],
+  "protocol": {
+    "version": "fdrsf_er_protected_increment_v1_20261205",
+    "base_commit": "89ad32ef50189f016fd35166391d7494fe5aad33",
+    "solver_revision": "CLARABEL initializer, then SLSQP refinement at original ftol=1e-13 and independently computed convex KKT residuals; do not accept a conic approximate optimum without refinement. Original SLSQP maximin failure and all initialization failures retained. Objectives, constraints, c, cohorts and scientific verification tolerances unchanged.",
+    "years": [
+      2023,
+      2024,
+      2025
+    ],
+    "shrinkage_c": 5.0,
+    "shrinkage": "n/(n+5), n is distinct OOB recent companies in nonvacuous active panels of the frozen selected ER; zero active evidence gives zero update",
+    "candidates": "reuse frozen selected raw Linear_curve and ER_shared_curve, not old Tuned outputs; no change to selected r,tau or ordinary source weights",
+    "primary": "full observable-curve joint IBS on existing predeployment tune companies; company mean of weekly time-normalized IBS, then equal companies",
+    "primary_constraints": "pointwise D equals Pooled for all four primary methods; scalar joint minimization additionally requires recovery tune IBS no worse than the preceding baseline",
+    "primary_methods": [
+      "Pooled_AJ",
+      "Protected_linear",
+      "Protected_ER_increment",
+      "Protected_linear_increment"
+    ],
+    "matched_control": "same n, same c, same endpoint cap formula, one scalar, same data and constraints, but residual targets frozen ordinary candidate instead of ER candidate",
+    "secondary": "four-expert global simplex on existing five-fold recent-company OOF predictions, joint IBS minimized subject D and R each no worse than OOF Pooled; then one ER or matched ordinary residual scalar on the same OOF objective, each constrained D and R no worse than constrained base",
+    "secondary_methods": [
+      "Constrained_linear4",
+      "Constrained_ER_increment",
+      "Constrained_linear_increment"
+    ],
+    "frontier": "fixed eleven objectives eta*D+(1-eta)*R, eta=0,.1,...,1 under same component constraints; additional maximize minimum absolute D/R gain diagnostic",
+    "fit_horizon": "each record min(calendar predeployment followup, common frozen context support); no truncation to 6 or 12 months",
+    "evaluation": "retrospective; complete observable curve plus all 6,12,18,24 natural-month mature horizons; all years, 2024on, each year; no horizon selection",
+    "old_certify_sample": "already viewed, retrospective only, not an independent acceptance test; do not replace previous Guarded_ER decision",
+    "single_panel": "report 0/1/2 active module leaf and route fractions; direction square/cross contributions split by path module count, assigning cross-products symmetrically; companies and weeks never independent paths",
+    "bootstrap_reps": 1000,
+    "bootstrap_seed": 20261205,
+    "probability_tolerance": 1e-12,
+    "objective_tolerance": 1e-10,
+    "decomposition_tolerance": 1e-10,
+    "no_training": true,
+    "no_new_r_tau_search": true,
+    "no_test_selection": true,
+    "publication": "code, aggregate CSV/JSON/MD, plots, logs, lightweight ZIP only; private models, company records, predictions and routes remain Lemon"
+  }
+}

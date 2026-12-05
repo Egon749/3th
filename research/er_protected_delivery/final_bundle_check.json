@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "final_zip_sha256": "c584d513bb1573a06bd06e2ccb385d84384b1b76b8313f752e9f33d85ccdbc44",
+  "fully_replayed_zip_sha256": "c8fb9e026eafa6a188b213d249b7f525e2207c303a2b558f178a82795879d8e6",
+  "all_executable_and_dependency_sources_identical": true,
+  "source_files_checked": 77,
+  "changed_files": [
+    "research/er_protected_compare/execution_incidents.json"
+  ],
+  "added_files": [
+    "research/er_protected_compare/audit/zip_full_replay_check.json",
+    "research/er_protected_compare/audit/zip_selftest.json",
+    "research/er_protected_compare/logs/attempt1/year_2023_2982.log",
+    "research/er_protected_compare/logs/attempt1/year_2024_2983.log",
+    "research/er_protected_compare/logs/attempt1/year_2025_2984.log",
+    "research/er_protected_compare/logs/final/finish_2989.log",
+    "research/er_protected_compare/logs/final/year_2023_2985.log",
+    "research/er_protected_compare/logs/final/year_2024_2986.log",
+    "research/er_protected_compare/logs/final/year_2025_2987.log",
+    "research/er_protected_compare/logs/zip_reproduction_2990.log"
+  ],
+  "full_replay_check": "../er_protected_compare/audit/zip_full_replay_check.json"
+}

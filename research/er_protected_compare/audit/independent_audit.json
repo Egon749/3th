@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "years": [
+    {
+      "year": 2023,
+      "weighted_OOF_loss_error": 4.163336342344337e-17,
+      "independent_integral_error": 6.245004513516506e-16,
+      "OOF_companies": 71
+    },
+    {
+      "year": 2024,
+      "weighted_OOF_loss_error": 2.7755575615628914e-17,
+      "independent_integral_error": 5.551115123125783e-16,
+      "OOF_companies": 51
+    },
+    {
+      "year": 2025,
+      "weighted_OOF_loss_error": 1.1102230246251565e-16,
+      "independent_integral_error": 4.996003610813204e-16,
+      "OOF_companies": 53
+    }
+  ],
+  "code_unchanged_during_fit": true,
+  "secondary_losses_directly_recomputed": true
+}
